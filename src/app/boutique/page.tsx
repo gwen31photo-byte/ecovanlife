@@ -21,7 +21,7 @@ const shareImage = {
 export const metadata: Metadata = {
   title: "La boutique — Guides & Packs ebooks",
   description:
-    "Quatre manuels illustrés et deux packs à tarif réduit pour voyager sobrement, gérer l’eau, produire votre énergie et ancrer un camp de base nomade.",
+    "Quatre manuels illustrés et deux packs à tarif réduit pour voyager sobrement, gérer l’eau, produire votre énergie et ancrer un camp de base nomade. Paiement sécurisé CB ou PayPal.",
   alternates: { canonical: "/boutique" },
   openGraph: {
     type: "website",
@@ -37,17 +37,18 @@ export const metadata: Metadata = {
 
 export default async function BoutiquePage() {
   const readiness = await checkShopCheckoutReadiness();
-  const stripeEnabled = readiness.ready;
+  const stripeMode = readiness.ready ? readiness.stripeMode : "disabled";
 
   if (!readiness.ready && !readiness.disabled) {
     console.warn(
-      `[boutique] Stripe Checkout activé mais prérequis incomplets — repli sur Economade : ${readiness.reasons.join(" | ")}`
+      `[boutique] Stripe Checkout activé mais prérequis incomplets : ${readiness.reasons.join(" | ")}`
     );
   }
 
-  const introDescription = stripeEnabled
-    ? "Quatre manuels illustrés et deux packs complets sur la sobriété, l’eau, l’énergie 12 V et le camp de base. Mode TEST Stripe actif pour validation interne."
-    : "Quatre manuels illustrés et deux packs à tarif réduit : sobriété, eau, énergie et camp de base. La commande et le PDF se règlent sur Economade, qui édite ces guides.";
+  const introDescription =
+    stripeMode === "disabled"
+      ? "Quatre manuels illustrés et deux packs complets sur la sobriété, l’eau, l’énergie 12 V et le camp de base. Le paiement en ligne par CB et PayPal est en cours d’activation sur EcoVanLife."
+      : "Quatre manuels illustrés et deux packs complets sur la sobriété, l’eau, l’énergie 12 V et le camp de base. Paiement sécurisé par carte bancaire ou PayPal et téléchargement PDF immédiat.";
 
   return (
     <>
@@ -59,11 +60,10 @@ export default async function BoutiquePage() {
       />
 
       <section className="section listing">
-        {stripeEnabled && (
+        {stripeMode === "test" && (
           <div className={styles.testBanner} role="status">
-            <strong>Boutique en mode TEST Stripe</strong> — Parcours en cours de
-            validation interne (aucun débit bancaire réel ; mode Stripe LIVE
-            désactivé).
+            <strong>Boutique en mode TEST Stripe</strong> — Les paiements par
+            CB et PayPal sont en mode test (aucun débit réel).
           </div>
         )}
 
@@ -136,9 +136,8 @@ export default async function BoutiquePage() {
                     <PurchaseAction
                       slug={pack.slug}
                       price={pack.price}
-                      economadeHref={pack.economadeHref}
-                      stripeEnabled={stripeEnabled}
-                      fullWidth={stripeEnabled}
+                      stripeMode={stripeMode}
+                      fullWidth
                     />
                     <Link
                       className={styles.detailLink}
@@ -190,8 +189,7 @@ export default async function BoutiquePage() {
                   <PurchaseAction
                     slug={ebook.slug}
                     price={ebook.price}
-                    economadeHref={ebook.economadeHref}
-                    stripeEnabled={stripeEnabled}
+                    stripeMode={stripeMode}
                     fullWidth
                   />
                   <Link
@@ -230,19 +228,20 @@ export default async function BoutiquePage() {
             </p>
           </div>
           <div className={styles.reassuranceItem}>
-            <h3>Paiement sécurisé</h3>
+            <h3>CB & PayPal sécurisés</h3>
             <p>
-              {stripeEnabled
-                ? "Règlement chiffré via Stripe Checkout (mode TEST). Aucune donnée bancaire n’est conservée sur EcoVanLife."
-                : "Commande, facturation et livraison PDF gérées directement sur la boutique Economade."}
+              Règlement chiffré par carte bancaire ou PayPal via Stripe. Aucune
+              coordonnée bancaire n’est conservée sur EcoVanLife.
             </p>
           </div>
         </div>
 
         <p className={styles.shopFootnote}>
-          {stripeEnabled ? (
+          {stripeMode !== "disabled" ? (
             <>
-              Environnement de test interne Stripe. Consultez aussi nos{" "}
+              Avant de commander, consultez nos{" "}
+              <Link href="/cgv">Conditions générales de vente</Link>. Envie de
+              découvrir notre approche gratuitement ? Accédez aux{" "}
               <Link href="/guides">
                 3 ebooks gratuits et 7 simulateurs en ligne
               </Link>
@@ -250,9 +249,7 @@ export default async function BoutiquePage() {
             </>
           ) : (
             <>
-              EcoVanLife ne prend pas le paiement dans cette version. Le prix,
-              la facture et le téléchargement du PDF sont ceux de la fiche
-              Economade. Découvrez aussi nos{" "}
+              En attendant l’activation du règlement CB / PayPal, découvrez nos{" "}
               <Link href="/guides">
                 3 guides gratuits et 7 simulateurs en ligne
               </Link>

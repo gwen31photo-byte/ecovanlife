@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import {
   WITHDRAWAL_CONSENT_TEXT,
   WITHDRAWAL_CONSENT_VERSION,
@@ -13,8 +13,7 @@ import styles from "./boutique.module.css";
 type PurchaseActionProps = {
   slug: ShopProductSlug;
   price: string;
-  economadeHref: string;
-  stripeEnabled: boolean;
+  stripeMode: "test" | "live" | "disabled";
   fullWidth?: boolean;
   label?: string;
 };
@@ -22,8 +21,7 @@ type PurchaseActionProps = {
 export function PurchaseAction({
   slug,
   price,
-  economadeHref,
-  stripeEnabled,
+  stripeMode,
   fullWidth = false,
   label,
 }: PurchaseActionProps) {
@@ -36,18 +34,18 @@ export function PurchaseAction({
     ? `${styles.buyButton} ${styles.buyButtonFull}`
     : styles.buyButton;
 
-  if (!stripeEnabled) {
+  if (stripeMode === "disabled") {
     return (
       <div className={styles.buyWrapper}>
-        <a
+        <button
+          type="button"
           className={buttonClass}
-          href={economadeHref}
-          target="_blank"
-          rel="noopener noreferrer"
+          disabled
+          aria-disabled="true"
         >
-          <span>{label ?? `Acheter sur Economade · ${price}`}</span>
-          <ArrowUpRight size={15} aria-hidden="true" />
-        </a>
+          <Lock size={14} aria-hidden="true" />
+          <span>Paiement CB / PayPal bientôt activé · {price}</span>
+        </button>
       </div>
     );
   }
@@ -92,7 +90,10 @@ export function PurchaseAction({
     }
   }
 
-  const defaultLabel = `Tester l’achat (${price} · mode TEST)`;
+  const defaultLabel =
+    stripeMode === "test"
+      ? `Tester l’achat CB / PayPal (${price} · mode TEST)`
+      : `Payer par CB ou PayPal · ${price}`;
 
   return (
     <div className={styles.buyWrapper}>
@@ -109,7 +110,7 @@ export function PurchaseAction({
           />
           <span>
             {WITHDRAWAL_CONSENT_TEXT}{" "}
-            <Link href="/cgv">Consulter le brouillon de CGV (mode test)</Link>.
+            <Link href="/cgv">Consulter les CGV</Link>.
           </span>
         </label>
       </div>
@@ -122,9 +123,13 @@ export function PurchaseAction({
       >
         <Lock size={14} aria-hidden="true" />
         <span>
-          {loading ? "Redirection vers Stripe…" : (label ?? defaultLabel)}
+          {loading ? "Redirection vers le paiement…" : (label ?? defaultLabel)}
         </span>
       </button>
+
+      <p className={styles.legalMicro}>
+        Carte bancaire (CB, Visa, Mastercard) ou PayPal · Paiement sécurisé Stripe
+      </p>
 
       {error && (
         <p className={styles.buyError} role="alert">

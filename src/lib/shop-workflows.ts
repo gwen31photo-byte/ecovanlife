@@ -24,12 +24,13 @@ import {
 } from "@/lib/order-store";
 import {
   getDownloadTokenTtlDays,
+  getStripeKeyMode,
   maskEmail,
 } from "@/lib/shop-config";
 import { checkShopCheckoutReadiness } from "@/lib/shop-readiness";
 import {
-  assertStripeTestObject,
-  StripeLiveForbiddenError,
+  assertStripeObjectMatchesMode,
+  StripeModeMismatchError,
 } from "@/lib/stripe";
 
 export type StripeCheckoutClient = {
@@ -56,7 +57,7 @@ export type CreateCheckoutResult =
       sessionId: string;
       receiptSecret: string;
       isHttps: boolean;
-      testMode: true;
+      testMode: boolean;
     }
   | {
       ok: false;
@@ -92,15 +93,15 @@ export async function createCheckoutWorkflow(
         ok: false,
         httpStatus: 403,
         error:
-          "Le paiement direct sur EcoVanLife n’est pas encore activé. Utilisez le lien Economade.",
+          "Le paiement en ligne sur EcoVanLife est en cours d’activation.",
       };
     }
-    if (readiness.liveForbidden) {
+    if (readiness.liveNotAllowed) {
       return {
         ok: false,
         httpStatus: 403,
         error:
-          "Le mode Stripe LIVE est interdit pendant la phase de développement et de test.",
+          "Clé Stripe LIVE détectée sans STRIPE_ALLOW_LIVE=true dans la configuration serveur.",
         reasons: readiness.reasons,
       };
     }
@@ -143,6 +144,8 @@ export async function createCheckoutWorkflow(
 
   try {
     const stripe = deps.stripeClient();
+    // Laisser Stripe gérer automatiquement les moyens de paiement (CB + PayPal
+    // activés depuis le tableau de bord Stripe en devise EUR).
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       locale: "fr",
@@ -179,14 +182,14 @@ export async function createCheckoutWorkflow(
       custom_text: {
         submit: {
           message:
-            "Livraison PDF immédiate après paiement. Votre consentement préalable à l’exécution immédiate et au renoncement au droit de rétractation (art. L221-28, 13°) sera confirmé par e-mail sur support durable.",
+            "Paiement sécurisé par carte bancaire ou PayPal. Livraison PDF immédiate après paiement et confirmation sur support durable par e-mail (art. L221-28, 13°).",
         },
       },
       success_url: `${readiness.origin}/boutique/merci?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${readiness.origin}/boutique/${product.slug}?checkout=annule`,
     });
 
-    assertStripeTestObject(session);
+    assertStripeObjectMatchesMode(session);
 
     if (!session.url) {
       throw new Error("Stripe n’a pas renvoyé d’URL de session Checkout.");
@@ -228,10 +231,10 @@ export async function createCheckoutWorkflow(
       sessionId: session.id,
       receiptSecret,
       isHttps: readiness.isHttps,
-      testMode: true,
+      testMode: !session.livemode,
     };
   } catch (error) {
-    if (error instanceof StripeLiveForbiddenError) {
+    if (error instanceof StripeModeMismatchError) {
       return {
         ok: false,
         httpStatus: 403,
@@ -274,7 +277,9 @@ function buildConsentFromMetadata(
     text: WITHDRAWAL_CONSENT_TEXT,
     acceptedAt:
       session.metadata?.waiverAcceptedAt ||
-      new Date((session.created ?? Math.floor(Date.now() / 1000)) * 1000).toISOString(),
+      new Date(
+        (session.created ?? Math.floor(Date.now() / 1000)) * 1000
+      ).toISOString(),
   };
 }
 
@@ -288,7 +293,7 @@ export async function processStripeWebhookEvent(
   }
 ): Promise<WebhookProcessResult> {
   try {
-    assertStripeTestObject(event);
+    assertStripeObjectMatchesMode(event);
   } catch (error) {
     return {
       httpStatus: 403,
@@ -296,7 +301,7 @@ export async function processStripeWebhookEvent(
         error:
           error instanceof Error
             ? error.message
-            : "Événement Stripe LIVE rejeté.",
+            : "Événement Stripe incompatible avec le mode configuré.",
       },
     };
   }
@@ -316,7 +321,7 @@ export async function processStripeWebhookEvent(
     event.type === "checkout.session.async_payment_succeeded"
   ) {
     const session = event.data.object as Stripe.Checkout.Session;
-    assertStripeTestObject(session);
+    assertStripeObjectMatchesMode(session);
 
     if (session.payment_status !== "paid") {
       await deps.store.markStripeEventProcessed(event.id, event.type);
@@ -330,7 +335,10 @@ export async function processStripeWebhookEvent(
         `[webhook/stripe] Produit inconnu "${productSlug ?? ""}" pour session ${session.id}.`
       );
       await deps.store.markStripeEventProcessed(event.id, event.type);
-      return { httpStatus: 200, body: { received: true, ignored: "unknown_product" } };
+      return {
+        httpStatus: 200,
+        body: { received: true, ignored: "unknown_product" },
+      };
     }
 
     const existingOrder = await deps.store.getOrder(session.id);
@@ -388,7 +396,8 @@ export async function processStripeWebhookEvent(
 
     try {
       const expiresAt =
-        order.expiresAt ?? (order.paidAt ?? now) + getDownloadTokenTtlDays() * 86_400;
+        order.expiresAt ??
+        (order.paidAt ?? now) + getDownloadTokenTtlDays() * 86_400;
       const downloads = includedEbooks.map((ebook) => {
         const token = createDownloadToken({
           sessionId: session.id,
@@ -439,14 +448,17 @@ export async function processStripeWebhookEvent(
       });
       return {
         httpStatus: 500,
-        body: { error: "Échec d’envoi de l’e-mail de livraison (retry Stripe requis)." },
+        body: {
+          error:
+            "Échec d’envoi de l’e-mail de livraison (retry Stripe requis).",
+        },
       };
     }
   }
 
   if (event.type === "charge.refunded") {
     const charge = event.data.object as Stripe.Charge;
-    assertStripeTestObject(charge);
+    assertStripeObjectMatchesMode(charge);
 
     const isFullRefund =
       charge.refunded === true ||
@@ -469,12 +481,15 @@ export async function processStripeWebhookEvent(
     }
 
     await deps.store.markStripeEventProcessed(event.id, event.type);
-    return { httpStatus: 200, body: { received: true, handled: "charge.refunded" } };
+    return {
+      httpStatus: 200,
+      body: { received: true, handled: "charge.refunded" },
+    };
   }
 
   if (event.type === "charge.dispute.created") {
     const dispute = event.data.object as Stripe.Dispute;
-    assertStripeTestObject(dispute);
+    assertStripeObjectMatchesMode(dispute);
 
     const paymentIntentId = extractPaymentIntentId(dispute.payment_intent);
     if (paymentIntentId) {
@@ -504,6 +519,7 @@ export type MerciOrderView =
   | {
       status: "paid";
       sessionId: string;
+      isTestMode: boolean;
       maskedEmail: string;
       amountCents: number;
       expiresAt: number;
@@ -520,7 +536,7 @@ export type MerciOrderView =
   | { status: "missing" }
   | { status: "error"; message: string };
 
-const TEST_SESSION_ID_PATTERN = /^cs_test_[a-zA-Z0-9]+$/;
+const SESSION_ID_PATTERN = /^cs_(test|live)_[a-zA-Z0-9]+$/;
 
 export async function resolveMerciOrderView(params: {
   sessionId?: string;
@@ -533,19 +549,29 @@ export async function resolveMerciOrderView(params: {
   const { sessionId, receiptCookieValue, store, origin } = params;
   const now = params.nowUnixSec ?? Math.floor(Date.now() / 1000);
 
-  if (!sessionId) {
+  if (!sessionId || !SESSION_ID_PATTERN.test(sessionId)) {
     return { status: "missing" };
   }
 
-  if (sessionId.startsWith("cs_live_")) {
+  const keyMode = getStripeKeyMode();
+  if (keyMode === "test" && sessionId.startsWith("cs_live_")) {
     return {
       status: "error",
-      message: "Les sessions Stripe LIVE sont désactivées dans cette version.",
+      message: "Session Stripe LIVE refusée en mode TEST.",
     };
   }
-
-  if (!TEST_SESSION_ID_PATTERN.test(sessionId)) {
-    return { status: "missing" };
+  if (keyMode === "live" && sessionId.startsWith("cs_test_")) {
+    return {
+      status: "error",
+      message: "Session Stripe TEST refusée en mode LIVE.",
+    };
+  }
+  if (keyMode === "live_not_allowed") {
+    return {
+      status: "error",
+      message:
+        "Clé Stripe LIVE détectée sans STRIPE_ALLOW_LIVE=true dans la configuration.",
+    };
   }
 
   let order = await store.getOrder(sessionId);
@@ -559,12 +585,12 @@ export async function resolveMerciOrderView(params: {
     return { status: "unauthorized" };
   }
 
-  // Si la commande est encore "pending" (webhook pas encore arrivé), on peut
-  // synchroniser son statut auprès de Stripe tout en conservant le contrôle du cookie.
+  // Si la commande est encore "pending" (webhook pas encore arrivé), on synchronise
+  // son statut auprès de Stripe tout en conservant le contrôle du cookie.
   if (order.status === "pending" && params.retrieveStripeSession) {
     try {
       const session = await params.retrieveStripeSession(sessionId);
-      assertStripeTestObject(session);
+      assertStripeObjectMatchesMode(session);
 
       if (session.payment_status === "paid") {
         const product = getShopProductBySlug(order.productSlug);
@@ -589,7 +615,7 @@ export async function resolveMerciOrderView(params: {
         }
       }
     } catch (error) {
-      if (error instanceof StripeLiveForbiddenError) {
+      if (error instanceof StripeModeMismatchError) {
         return { status: "error", message: error.message };
       }
       console.error("[boutique/merci] Synchronisation Stripe échouée :", error);
@@ -640,6 +666,7 @@ export async function resolveMerciOrderView(params: {
   return {
     status: "paid",
     sessionId: order.sessionId,
+    isTestMode: order.sessionId.startsWith("cs_test_"),
     maskedEmail: order.maskedCustomerEmail ?? "votre adresse e-mail",
     amountCents: order.amountTotalCents,
     expiresAt: order.expiresAt,

@@ -92,10 +92,12 @@ export default async function BoutiqueMerciPage({
       <div className={styles.merciCard}>
         {view.status === "paid" && (
           <>
-            <div className={styles.testBanner} role="status">
-              <strong>Commande de test (Stripe mode TEST)</strong> — Aucun
-              montant réel n’a été débité.
-            </div>
+            {view.isTestMode && (
+              <div className={styles.testBanner} role="status">
+                <strong>Commande de test (Stripe mode TEST)</strong> — Aucun
+                montant réel n’a été débité.
+              </div>
+            )}
 
             <p className="eyebrow">
               <CheckCircle2

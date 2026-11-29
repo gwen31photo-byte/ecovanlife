@@ -69,7 +69,7 @@ function buildProductJsonLd(product: ShopProduct) {
     image: `${siteUrl}${product.image}`,
     brand: {
       "@type": "Brand",
-      name: "EcoVanLife / Economade",
+      name: "EcoVanLife",
     },
     offers: {
       "@type": "Offer",
@@ -92,11 +92,11 @@ export default async function BoutiqueProductPage({
   }
 
   const readiness = await checkShopCheckoutReadiness({ product });
-  const stripeEnabled = readiness.ready;
+  const stripeMode = readiness.ready ? readiness.stripeMode : "disabled";
 
   if (!readiness.ready && !readiness.disabled) {
     console.warn(
-      `[boutique/${product.slug}] Prérequis Stripe incomplets — repli sur Economade : ${readiness.reasons.join(" | ")}`
+      `[boutique/${product.slug}] Prérequis Stripe incomplets : ${readiness.reasons.join(" | ")}`
     );
   }
 
@@ -139,11 +139,10 @@ export default async function BoutiqueProductPage({
         <span>{product.title}</span>
       </nav>
 
-      {stripeEnabled && (
+      {stripeMode === "test" && (
         <div className={styles.testBanner} role="status">
           <strong>Mode TEST Stripe actif</strong> — Vous pouvez tester le
-          parcours d’achat et la livraison PDF sans débit réel (mode LIVE
-          désactivé).
+          paiement CB / PayPal et la livraison PDF sans débit réel.
         </div>
       )}
 
@@ -198,8 +197,7 @@ export default async function BoutiqueProductPage({
             <PurchaseAction
               slug={product.slug}
               price={product.price}
-              economadeHref={product.economadeHref}
-              stripeEnabled={stripeEnabled}
+              stripeMode={stripeMode}
               fullWidth
             />
 
@@ -228,17 +226,10 @@ export default async function BoutiqueProductPage({
                   style={{ display: "inline", verticalAlign: "-2px", marginRight: 6 }}
                   aria-hidden="true"
                 />
-                {stripeEnabled
-                  ? "Lien personnel envoyé par e-mail (support durable) + accès direct sur la page de confirmation"
-                  : "Commande, facturation et livraison PDF assurées par Economade"}
+                Lien personnel envoyé par e-mail (support durable) + accès
+                direct sur la page de confirmation
               </li>
             </ul>
-
-            <p className={styles.legalMicro}>
-              {stripeEnabled
-                ? "Parcours de test interne Stripe : votre consentement préalable exprès est enregistré et confirmé par e-mail sur support durable."
-                : "EcoVanLife ne prend pas le paiement : ce bouton ouvre la fiche officielle sur economade.net."}
-            </p>
           </div>
         </div>
       </section>

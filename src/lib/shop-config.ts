@@ -1,15 +1,14 @@
 const DEFAULT_TOKEN_TTL_DAYS = 30;
 const DEFAULT_SUPPORT_EMAIL = "contact@ecovanlife.fr";
 
-/**
- * Verrou explicite interdisant le mode Stripe LIVE pendant la phase de
- * développement et de test (avant immatriculation SIREN/SIRET et validation juridique).
- */
-export const STRIPE_LIVE_DISABLED = true;
-
 export const RECEIPT_COOKIE_NAME = "ecovanlife_order_receipt";
 
-export type StripeKeyMode = "test" | "live_forbidden" | "invalid" | "unconfigured";
+export type StripeKeyMode =
+  | "test"
+  | "live"
+  | "live_not_allowed"
+  | "invalid"
+  | "unconfigured";
 
 const PLACEHOLDER_PATTERNS = [
   "replace_me",
@@ -30,13 +29,21 @@ export function isStripeCheckoutEnabled(): boolean {
   return process.env.STRIPE_CHECKOUT_ENABLED?.trim().toLowerCase() === "true";
 }
 
+/**
+ * Sécurité contre l’activation accidentelle d’une clé LIVE en dev :
+ * il faut explicitement STRIPE_ALLOW_LIVE=true en plus d’une clé sk_live_...
+ */
+export function isStripeLiveAllowed(): boolean {
+  return process.env.STRIPE_ALLOW_LIVE?.trim().toLowerCase() === "true";
+}
+
 export function getStripeKeyMode(): StripeKeyMode {
   const key = process.env.STRIPE_SECRET_KEY?.trim() ?? "";
   if (!key || isPlaceholderSecret(key)) {
     return "unconfigured";
   }
   if (key.startsWith("sk_live_") || key.startsWith("rk_live_")) {
-    return "live_forbidden";
+    return isStripeLiveAllowed() ? "live" : "live_not_allowed";
   }
   if (key.startsWith("sk_test_") || key.startsWith("rk_test_")) {
     return "test";
@@ -60,6 +67,32 @@ export function getDownloadTokenTtlDays(): number {
 
 export function getSupportEmail(): string {
   return process.env.SHOP_SUPPORT_EMAIL?.trim() || DEFAULT_SUPPORT_EMAIL;
+}
+
+export type LegalVendorInfo = {
+  vendorName: string;
+  siret: string | null;
+  address: string | null;
+  vatMention: string | null;
+  mediator: string | null;
+};
+
+/**
+ * Permet de renseigner les informations légales (SIRET, adresse, médiateur)
+ * par variables d’environnement dès leur réception, sans jamais rien inventer.
+ */
+export function getLegalVendorInfo(): LegalVendorInfo {
+  const clean = (value?: string) => {
+    const trimmed = value?.trim();
+    return trimmed && !isPlaceholderSecret(trimmed) ? trimmed : null;
+  };
+  return {
+    vendorName: clean(process.env.SHOP_VENDOR_NAME) ?? "EcoVanLife",
+    siret: clean(process.env.SHOP_SIRET),
+    address: clean(process.env.SHOP_VENDOR_ADDRESS),
+    vatMention: clean(process.env.SHOP_VAT_MENTION),
+    mediator: clean(process.env.SHOP_MEDIATOR),
+  };
 }
 
 export type BaseUrlValidationResult =
