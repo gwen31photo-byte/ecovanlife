@@ -5,3 +5,5 @@ out/
 .env*
 !.env.example
 .DS_Store
+private-ebooks/
+private-shop-data/

@@ -52,7 +52,7 @@ Toutes les données narratives, durées et étapes sont des exemples, pas des it
 
 Le formulaire utilise la validation e-mail du navigateur et affiche un message explicite. Aucune adresse n’est envoyée ou enregistrée ; il ne prétend pas avoir inscrit le visiteur. Pour l’activer, ajouter une route serveur avec validation, protection contre les abus et intégration d’un prestataire. Conserver les clés uniquement côté serveur et adapter la confidentialité au service choisi.
 
-Les guides et produits sont annoncés comme à venir. Il n’y a aucun panier, faux téléchargement, commande ou paiement.
+La boutique (`/boutique` et `/boutique/[slug]`) présente les 4 ebooks à l’unité et les 2 packs. Par défaut (`STRIPE_CHECKOUT_ENABLED=false`), les 6 achats redirigent vers Economade ; lorsque l’interrupteur est activé et que tous les prérequis sont prêts, Stripe Checkout en mode TEST uniquement (mode LIVE bloqué dans le code), le stockage durable des commandes (`SHOP_DATA_DIR`), la page protégée `/boutique/merci`, le webhook e-mail (SMTP Hostinger ou Resend) avec révocation sur remboursement et le téléchargement sécurisé depuis `EBOOKS_STORAGE_DIR` (hors Git) prennent le relais. Voir [docs/GUIDE-MISE-EN-PLACE-BOUTIQUE.md](docs/GUIDE-MISE-EN-PLACE-BOUTIQUE.md) et `npm test`.
 
 ## Déployer chez Hostinger sur une offre Node.js
 
