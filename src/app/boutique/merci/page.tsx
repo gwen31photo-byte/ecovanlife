@@ -1,30 +1,24 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Download, Mail } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Download, Lock, Mail } from "lucide-react";
+import { formatEuroFromCents } from "@/content/ebooks";
+import { getOrderStore } from "@/lib/order-store";
 import {
-  formatEuroFromCents,
-  getIncludedEbooks,
-  getShopProductBySlug,
-  type PaidEbook,
-  type ShopProduct,
-} from "@/content/ebooks";
-import { buildDownloadUrl, createDownloadToken } from "@/lib/download-tokens";
-import { checkPaidEbookAvailability } from "@/lib/ebook-storage";
-import {
-  getAppOrigin,
-  getDownloadTokenTtlDays,
-  getStripeKeyMode,
   getSupportEmail,
+  getValidatedShopBaseUrl,
+  RECEIPT_COOKIE_NAME,
 } from "@/lib/shop-config";
+import { resolveMerciOrderView, type MerciOrderView } from "@/lib/shop-workflows";
 import { getStripeClient } from "@/lib/stripe";
 import styles from "../boutique.module.css";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Merci pour votre commande",
+  title: "Confirmation de commande",
   description:
-    "Confirmation de votre commande et accès sécurisé au téléchargement de vos guides PDF EcoVanLife.",
+    "Accès sécurisé au téléchargement de vos guides PDF EcoVanLife.",
   robots: { index: false, follow: false },
 };
 
@@ -32,118 +26,55 @@ type MerciPageProps = {
   searchParams: Promise<{ session_id?: string }>;
 };
 
-type ResolvedOrder =
-  | {
-      status: "paid";
-      sessionId: string;
-      isTestMode: boolean;
-      customerEmail: string | null;
-      amountCents: number;
-      product: ShopProduct;
-      downloads: Array<{
-        ebook: PaidEbook;
-        downloadUrl: string | null;
-        fileAvailable: boolean;
-      }>;
-      tokenSecretMissing: boolean;
-    }
-  | { status: "pending"; sessionId: string }
-  | { status: "missing" }
-  | { status: "error"; message: string };
-
-const SESSION_ID_PATTERN = /^cs_(test|live)_[a-zA-Z0-9]+$/;
-
-async function resolveCheckoutOrder(
-  sessionId?: string
-): Promise<ResolvedOrder> {
-  if (!sessionId || !SESSION_ID_PATTERN.test(sessionId)) {
-    return { status: "missing" };
-  }
-
-  if (getStripeKeyMode() === "unconfigured") {
-    return {
-      status: "error",
-      message:
-        "Le service Stripe n’est pas configuré sur cet environnement.",
-    };
-  }
-
-  try {
-    const stripe = getStripeClient();
-    const session = await stripe.checkout.sessions.retrieve(sessionId);
-
-    if (session.payment_status !== "paid") {
-      return { status: "pending", sessionId: session.id };
-    }
-
-    const productSlug = session.metadata?.productSlug;
-    const product = productSlug ? getShopProductBySlug(productSlug) : undefined;
-    if (!product) {
-      return {
-        status: "error",
-        message:
-          "Commande confirmée, mais le produit associé n’a pas pu être identifié automatiquement.",
-      };
-    }
-
-    const customerEmail =
-      session.customer_details?.email || session.customer_email || null;
-    const includedEbooks = getIncludedEbooks(product);
-    const origin = getAppOrigin();
-
-    let tokenSecretMissing = false;
-    const downloads = await Promise.all(
-      includedEbooks.map(async (ebook) => {
-        const fileAvailable = await checkPaidEbookAvailability(ebook.slug);
-        try {
-          const token = createDownloadToken({
-            sessionId: session.id,
-            ebookSlug: ebook.slug,
-            customerEmail,
-          });
-          return {
-            ebook,
-            downloadUrl: buildDownloadUrl(origin, ebook.slug, token),
-            fileAvailable,
-          };
-        } catch {
-          tokenSecretMissing = true;
-          return {
-            ebook,
-            downloadUrl: null,
-            fileAvailable,
-          };
-        }
-      })
-    );
-
-    return {
-      status: "paid",
-      sessionId: session.id,
-      isTestMode: !session.livemode,
-      customerEmail,
-      amountCents: session.amount_total ?? product.priceCents,
-      product,
-      downloads,
-      tokenSecretMissing,
-    };
-  } catch (error) {
-    console.error("[boutique/merci] Erreur récupération session Stripe :", error);
-    return {
-      status: "error",
-      message:
-        "Nous n’avons pas pu vérifier votre commande auprès de Stripe pour le moment.",
-    };
-  }
+function formatFrenchExpiry(unixSec: number): string {
+  return new Intl.DateTimeFormat("fr-FR", {
+    dateStyle: "long",
+    timeStyle: "short",
+    timeZone: "Europe/Paris",
+  }).format(new Date(unixSec * 1000));
 }
 
 export default async function BoutiqueMerciPage({
   searchParams,
 }: MerciPageProps) {
-  const { session_id: sessionId } = await searchParams;
-  const order = await resolveCheckoutOrder(sessionId);
+  const [{ session_id: sessionId }, cookieStore] = await Promise.all([
+    searchParams,
+    cookies(),
+  ]);
+  const receiptCookieValue = cookieStore.get(RECEIPT_COOKIE_NAME)?.value;
   const supportEmail = getSupportEmail();
-  const ttlDays = getDownloadTokenTtlDays();
+
+  let view: MerciOrderView;
+  if (!sessionId) {
+    view = { status: "missing" };
+  } else {
+    const baseUrl = getValidatedShopBaseUrl();
+    if (!baseUrl.ok) {
+      view = {
+        status: "error",
+        message: "La boutique directe n’est pas configurée sur cet environnement.",
+      };
+    } else {
+      try {
+        const store = await getOrderStore();
+        view = await resolveMerciOrderView({
+          sessionId,
+          receiptCookieValue,
+          store,
+          origin: baseUrl.origin,
+          retrieveStripeSession: async (id) =>
+            getStripeClient().checkout.sessions.retrieve(id),
+        });
+      } catch (error) {
+        console.error("[boutique/merci] Erreur résolution commande :", error);
+        view = {
+          status: "error",
+          message:
+            "Impossible de vérifier votre commande pour le moment. Utilisez les liens reçus par e-mail.",
+        };
+      }
+    }
+  }
 
   return (
     <div className={styles.merciWrap}>
@@ -159,14 +90,12 @@ export default async function BoutiqueMerciPage({
       </nav>
 
       <div className={styles.merciCard}>
-        {order.status === "paid" && (
+        {view.status === "paid" && (
           <>
-            {order.isTestMode && (
-              <div className={styles.testBanner} role="status">
-                <strong>Commande de test (Stripe mode TEST)</strong> — Aucun
-                montant réel n’a été débité.
-              </div>
-            )}
+            <div className={styles.testBanner} role="status">
+              <strong>Commande de test (Stripe mode TEST)</strong> — Aucun
+              montant réel n’a été débité.
+            </div>
 
             <p className="eyebrow">
               <CheckCircle2
@@ -191,15 +120,15 @@ export default async function BoutiqueMerciPage({
             <dl className={styles.merciSummary}>
               <div>
                 <dt>Produit</dt>
-                <dd>{order.product.title}</dd>
+                <dd>{view.product.title}</dd>
               </div>
               <div>
                 <dt>Montant réglé</dt>
-                <dd>{formatEuroFromCents(order.amountCents)}</dd>
+                <dd>{formatEuroFromCents(view.amountCents)}</dd>
               </div>
               <div>
                 <dt>E-mail de livraison</dt>
-                <dd>{order.customerEmail ?? "Fourni sur Stripe"}</dd>
+                <dd>{view.maskedEmail}</dd>
               </div>
             </dl>
 
@@ -207,41 +136,22 @@ export default async function BoutiqueMerciPage({
               Télécharger vos fichiers PDF
             </h2>
 
-            {order.tokenSecretMissing && (
-              <div className={styles.cancelBanner} role="alert">
-                Configuration serveur incomplète : la variable{" "}
-                <code>DOWNLOAD_TOKEN_SECRET</code> doit être définie pour
-                générer les liens sécurisés.
-              </div>
-            )}
-
             <div className={styles.downloadList}>
-              {order.downloads.map(({ ebook, downloadUrl, fileAvailable }) => (
+              {view.downloads.map(({ ebook, downloadUrl }) => (
                 <article key={ebook.slug} className={styles.downloadItem}>
                   <div>
                     <h3>{ebook.title}</h3>
                     <p>Fichier : {ebook.pdfFileName} · PDF illustré sans DRM</p>
-                    {!fileAvailable && (
-                      <p className={styles.storageWarning}>
-                        Fichier PDF pas encore déposé dans{" "}
-                        <code>EBOOKS_STORAGE_DIR</code> sur ce serveur.
-                      </p>
-                    )}
                   </div>
-                  {downloadUrl ? (
-                    <a
-                      className={styles.buyButton}
-                      href={downloadUrl}
-                      download={ebook.pdfFileName}
-                    >
-                      <Download size={15} aria-hidden="true" />
-                      <span>Télécharger le PDF</span>
-                    </a>
-                  ) : (
-                    <span className={styles.priceSavings}>
-                      Lien indisponible
-                    </span>
-                  )}
+                  <a
+                    className={styles.buyButton}
+                    href={downloadUrl}
+                    download={ebook.pdfFileName}
+                    rel="noreferrer"
+                  >
+                    <Download size={15} aria-hidden="true" />
+                    <span>Télécharger le PDF</span>
+                  </a>
                 </article>
               ))}
             </div>
@@ -257,15 +167,15 @@ export default async function BoutiqueMerciPage({
                   }}
                   aria-hidden="true"
                 />
-                Un e-mail contenant ces mêmes liens de téléchargement (valables{" "}
-                <strong>{ttlDays} jours</strong>) est également envoyé à{" "}
-                <strong>{order.customerEmail ?? "votre adresse"}</strong>.
+                Un e-mail récapitulatif contenant ces liens personnels (valables
+                jusqu’au <strong>{formatFrenchExpiry(view.expiresAt)}</strong>)
+                est envoyé à <strong>{view.maskedEmail}</strong>.
               </p>
               <p style={{ margin: 0 }}>
-                Référence de commande : <code>{order.sessionId}</code>
+                Référence de commande : <code>{view.sessionId}</code>
               </p>
               <p style={{ margin: 0 }}>
-                Un souci de téléchargement ou un lien expiré ? Écrivez à{" "}
+                Un souci de téléchargement ? Écrivez à{" "}
                 <a
                   href={`mailto:${supportEmail}`}
                   style={{ textDecoration: "underline", color: "var(--ink)" }}
@@ -278,38 +188,127 @@ export default async function BoutiqueMerciPage({
           </>
         )}
 
-        {order.status === "pending" && (
+        {view.status === "revoked" && (
+          <>
+            <p className="eyebrow">ACCÈS DÉSACTIVÉ</p>
+            <h1 style={{ fontSize: "clamp(28px, 4vw, 40px)", marginBottom: 14 }}>
+              Téléchargements révoqués
+            </h1>
+            <p>
+              {view.reason === "refunded"
+                ? "Cette commande a fait l’objet d’un remboursement. Les liens de téléchargement associés ont été désactivés."
+                : "Cette commande fait l’objet d’une contestation bancaire. Les liens de téléchargement associés ont été suspendus."}
+            </p>
+            <p>
+              Pour toute question, contactez{" "}
+              <a
+                href={`mailto:${supportEmail}`}
+                style={{ textDecoration: "underline", color: "var(--ink)" }}
+              >
+                {supportEmail}
+              </a>
+              .
+            </p>
+            <Link className={styles.buyButton} href="/boutique">
+              Retourner à la boutique
+            </Link>
+          </>
+        )}
+
+        {view.status === "expired" && (
+          <>
+            <p className="eyebrow">LIENS EXPIRÉS</p>
+            <h1 style={{ fontSize: "clamp(28px, 4vw, 40px)", marginBottom: 14 }}>
+              La période de téléchargement est terminée
+            </h1>
+            <p>
+              Les liens de téléchargement de cette commande ont expiré le{" "}
+              <strong>{formatFrenchExpiry(view.expiresAt)}</strong>. Si vous
+              avez perdu vos fichiers PDF, écrivez à{" "}
+              <a
+                href={`mailto:${supportEmail}`}
+                style={{ textDecoration: "underline", color: "var(--ink)" }}
+              >
+                {supportEmail}
+              </a>{" "}
+              avec votre référence de commande.
+            </p>
+            <Link className={styles.buyButton} href="/boutique">
+              Retourner à la boutique
+            </Link>
+          </>
+        )}
+
+        {view.status === "pending" && (
           <>
             <p className="eyebrow">CONFIRMATION EN COURS</p>
             <h1 style={{ fontSize: "clamp(28px, 4vw, 40px)", marginBottom: 14 }}>
               Paiement en cours de validation
             </h1>
             <p>
-              Votre banque finalise encore la validation de la transaction (
-              <code>{order.sessionId}</code>). Actualisez cette page dans
-              quelques instants : vos liens de téléchargement apparaîtront
-              automatiquement et vous seront également envoyés par e-mail.
+              La validation de la transaction est encore en cours. Actualisez
+              cette page dans quelques instants : vos liens de téléchargement
+              apparaîtront automatiquement et vous seront également envoyés par
+              e-mail.
             </p>
             <Link
               className={styles.buyButton}
-              href={`/boutique/merci?session_id=${encodeURIComponent(order.sessionId)}`}
+              href={`/boutique/merci?session_id=${encodeURIComponent(view.sessionId)}`}
             >
               Actualiser le statut
             </Link>
           </>
         )}
 
-        {order.status === "missing" && (
+        {view.status === "unauthorized" && (
+          <>
+            <p className="eyebrow">
+              <Lock
+                size={13}
+                style={{
+                  display: "inline",
+                  verticalAlign: "-2px",
+                  marginRight: 6,
+                }}
+                aria-hidden="true"
+              />
+              ACCÈS PROTÉGÉ
+            </p>
+            <h1 style={{ fontSize: "clamp(28px, 4vw, 40px)", marginBottom: 14 }}>
+              Accès réservé au navigateur de commande
+            </h1>
+            <p>
+              Pour protéger vos données personnelles et vos fichiers, cette page
+              n’est accessible que depuis le navigateur ayant initié le paiement
+              juste après la commande.
+            </p>
+            <p>
+              Retrouvez vos liens personnels de téléchargement dans l’e-mail de
+              confirmation envoyé après votre achat, ou contactez{" "}
+              <a
+                href={`mailto:${supportEmail}`}
+                style={{ textDecoration: "underline", color: "var(--ink)" }}
+              >
+                {supportEmail}
+              </a>
+              .
+            </p>
+            <Link className={styles.buyButton} href="/boutique">
+              Retourner à la boutique
+            </Link>
+          </>
+        )}
+
+        {view.status === "missing" && (
           <>
             <p className="eyebrow">ACCÈS À VOS GUIDES</p>
             <h1 style={{ fontSize: "clamp(28px, 4vw, 40px)", marginBottom: 14 }}>
-              Aucune session de commande trouvée
+              Aucune commande active à afficher
             </h1>
             <p>
-              Cette page s’affiche automatiquement après un achat sur la
-              boutique EcoVanLife. Si vous avez déjà commandé, retrouvez vos
-              liens de téléchargement dans l’e-mail de confirmation reçu après
-              votre paiement, ou écrivez à{" "}
+              Cette page s’affiche automatiquement juste après un achat. Si vous
+              avez déjà commandé, utilisez les liens reçus dans votre e-mail de
+              confirmation, ou contactez{" "}
               <a
                 href={`mailto:${supportEmail}`}
                 style={{ textDecoration: "underline", color: "var(--ink)" }}
@@ -324,23 +323,22 @@ export default async function BoutiqueMerciPage({
           </>
         )}
 
-        {order.status === "error" && (
+        {view.status === "error" && (
           <>
             <p className="eyebrow">VÉRIFICATION IMPOSSIBLE</p>
             <h1 style={{ fontSize: "clamp(28px, 4vw, 40px)", marginBottom: 14 }}>
-              Nous n’avons pas pu afficher vos liens
+              Nous n’avons pas pu afficher cette commande
             </h1>
-            <p>{order.message}</p>
+            <p>{view.message}</p>
             <p>
-              Vérifiez votre boîte e-mail (y compris les courriers indésirables)
-              ou contactez-nous à{" "}
+              Vérifiez votre boîte e-mail ou contactez{" "}
               <a
                 href={`mailto:${supportEmail}`}
                 style={{ textDecoration: "underline", color: "var(--ink)" }}
               >
                 {supportEmail}
-              </a>{" "}
-              avec votre justificatif Stripe.
+              </a>
+              .
             </p>
             <Link className={styles.buyButton} href="/boutique">
               Retourner à la boutique

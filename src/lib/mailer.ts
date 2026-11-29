@@ -1,6 +1,10 @@
 import nodemailer from "nodemailer";
 import { formatEuroFromCents, type ShopProduct } from "@/content/ebooks";
-import { getDownloadTokenTtlDays, getSupportEmail } from "@/lib/shop-config";
+import type { OrderConsentProof } from "@/lib/order-store";
+import {
+  getSupportEmail,
+  isPlaceholderSecret,
+} from "@/lib/shop-config";
 
 export type OrderDownloadItem = {
   title: string;
@@ -16,34 +20,172 @@ export type OrderConfirmationEmailInput = {
   sessionId: string;
   isTestMode: boolean;
   origin: string;
+  expiresAt: number;
+  consent: OrderConsentProof;
   downloads: OrderDownloadItem[];
 };
 
-export type EmailSendResult =
-  | { sent: true; provider: "smtp" | "resend"; messageId?: string }
-  | { sent: false; provider: "none"; reason: string };
+export type EmailSendResult = {
+  sent: true;
+  provider: "smtp" | "resend";
+  messageId?: string;
+};
 
-type EmailProvider = "smtp" | "resend" | "none";
+export type EmailConfigValidation =
+  | {
+      ok: true;
+      provider: "smtp" | "resend";
+      from: string;
+      replyTo: string;
+    }
+  | { ok: false; reason: string };
 
-function detectEmailProvider(): EmailProvider {
-  const configured = process.env.EMAIL_PROVIDER?.trim().toLowerCase();
+export type EmailSenderFn = (
+  input: OrderConfirmationEmailInput
+) => Promise<EmailSendResult>;
 
-  if (configured === "none") return "none";
-  if (configured === "resend") return "resend";
-  if (configured === "smtp") return "smtp";
+let cachedSmtpVerify: { checkedAt: number; ok: boolean; reason?: string } | null =
+  null;
+const SMTP_VERIFY_CACHE_MS = 60_000;
 
-  if (process.env.RESEND_API_KEY?.trim()) {
-    return "resend";
+function isValidEmailAddressLike(value: string): boolean {
+  return /[^\s@]+@[^\s@]+\.[^\s@]+/.test(value);
+}
+
+export function validateEmailConfig(): EmailConfigValidation {
+  const configured = process.env.EMAIL_PROVIDER?.trim().toLowerCase() || "auto";
+  const from =
+    process.env.EMAIL_FROM?.trim() || `EcoVanLife <${getSupportEmail()}>`;
+  const replyTo = process.env.EMAIL_REPLY_TO?.trim() || getSupportEmail();
+
+  if (!isValidEmailAddressLike(from)) {
+    return {
+      ok: false,
+      reason: "Variable EMAIL_FROM invalide.",
+    };
   }
+
+  if (configured === "none") {
+    return {
+      ok: false,
+      reason:
+        "EMAIL_PROVIDER=none interdit : un service d’envoi d’e-mails opérationnel (SMTP Hostinger ou Resend) est requis avant d’accepter un paiement.",
+    };
+  }
+
+  const resendKey = process.env.RESEND_API_KEY?.trim() ?? "";
+  const smtpHost = process.env.SMTP_HOST?.trim() ?? "";
+  const smtpUser = process.env.SMTP_USER?.trim() ?? "";
+  const smtpPass = process.env.SMTP_PASS?.trim() ?? "";
+
+  const resendReady =
+    Boolean(resendKey) &&
+    resendKey.startsWith("re_") &&
+    !isPlaceholderSecret(resendKey);
+
+  const smtpReady =
+    Boolean(smtpHost) &&
+    Boolean(smtpUser) &&
+    Boolean(smtpPass) &&
+    !isPlaceholderSecret(smtpPass);
+
+  if (configured === "resend") {
+    if (!resendReady) {
+      return {
+        ok: false,
+        reason:
+          "EMAIL_PROVIDER=resend mais RESEND_API_KEY est absente, invalide ou non remplacée.",
+      };
+    }
+    return { ok: true, provider: "resend", from, replyTo };
+  }
+
+  if (configured === "smtp") {
+    if (!smtpReady) {
+      return {
+        ok: false,
+        reason:
+          "EMAIL_PROVIDER=smtp mais SMTP_HOST, SMTP_USER ou SMTP_PASS est manquant ou invalide.",
+      };
+    }
+    return { ok: true, provider: "smtp", from, replyTo };
+  }
+
+  if (configured === "auto") {
+    if (resendReady) {
+      return { ok: true, provider: "resend", from, replyTo };
+    }
+    if (smtpReady) {
+      return { ok: true, provider: "smtp", from, replyTo };
+    }
+    return {
+      ok: false,
+      reason:
+        "Aucun service d’envoi d’e-mails configuré (configurez SMTP_* pour Hostinger ou RESEND_API_KEY pour Resend).",
+    };
+  }
+
+  return {
+    ok: false,
+    reason: `EMAIL_PROVIDER inconnu : "${configured}". Utilisez "smtp", "resend" ou "auto".`,
+  };
+}
+
+function createSmtpTransporter() {
+  const host = process.env.SMTP_HOST?.trim() || "smtp.hostinger.com";
+  const port = Number(process.env.SMTP_PORT ?? 465);
+  const secureEnv = process.env.SMTP_SECURE?.trim().toLowerCase();
+  const secure = secureEnv !== undefined ? secureEnv === "true" : port === 465;
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS?.trim();
+
+  if (!user || !pass) {
+    throw new Error("SMTP_USER ou SMTP_PASS manquant pour l’envoi SMTP.");
+  }
+
+  return nodemailer.createTransport({
+    host,
+    port,
+    secure,
+    connectionTimeout: 8_000,
+    greetingTimeout: 8_000,
+    auth: { user, pass },
+  });
+}
+
+export function resetEmailVerifyCache(): void {
+  cachedSmtpVerify = null;
+}
+
+export async function verifyEmailServiceOperational(options?: {
+  skipNetworkVerify?: boolean;
+}): Promise<{ ok: true; provider: "smtp" | "resend" } | { ok: false; reason: string }> {
+  const config = validateEmailConfig();
+  if (!config.ok) return config;
+
+  if (config.provider === "resend" || options?.skipNetworkVerify) {
+    return { ok: true, provider: config.provider };
+  }
+
   if (
-    process.env.SMTP_HOST?.trim() &&
-    process.env.SMTP_USER?.trim() &&
-    process.env.SMTP_PASS?.trim()
+    cachedSmtpVerify &&
+    Date.now() - cachedSmtpVerify.checkedAt < SMTP_VERIFY_CACHE_MS
   ) {
-    return "smtp";
+    return cachedSmtpVerify.ok
+      ? { ok: true, provider: "smtp" }
+      : { ok: false, reason: cachedSmtpVerify.reason ?? "SMTP indisponible." };
   }
 
-  return "none";
+  try {
+    const transporter = createSmtpTransporter();
+    await transporter.verify();
+    cachedSmtpVerify = { checkedAt: Date.now(), ok: true };
+    return { ok: true, provider: "smtp" };
+  } catch (error) {
+    const reason = `Connexion SMTP impossible : ${error instanceof Error ? error.message : "erreur inconnue"}`;
+    cachedSmtpVerify = { checkedAt: Date.now(), ok: false, reason };
+    return { ok: false, reason };
+  }
 }
 
 function escapeHtml(value: string): string {
@@ -55,20 +197,41 @@ function escapeHtml(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
-function buildEmailContent(input: OrderConfirmationEmailInput): {
+function formatFrenchDateTime(unixSec: number): string {
+  return new Intl.DateTimeFormat("fr-FR", {
+    dateStyle: "long",
+    timeStyle: "short",
+    timeZone: "Europe/Paris",
+  }).format(new Date(unixSec * 1000));
+}
+
+function formatIsoFrenchDateTime(iso: string): string {
+  const parsed = Date.parse(iso);
+  if (!Number.isFinite(parsed)) return iso;
+  return new Intl.DateTimeFormat("fr-FR", {
+    dateStyle: "long",
+    timeStyle: "short",
+    timeZone: "Europe/Paris",
+  }).format(new Date(parsed));
+}
+
+export function buildOrderConfirmationEmailContent(
+  input: OrderConfirmationEmailInput
+): {
   subject: string;
   text: string;
   html: string;
 } {
-  const ttlDays = getDownloadTokenTtlDays();
   const supportEmail = getSupportEmail();
   const amountFormatted = formatEuroFromCents(input.amountTotalCents);
+  const expiryLabel = formatFrenchDateTime(input.expiresAt);
+  const consentDateLabel = formatIsoFrenchDateTime(input.consent.acceptedAt);
   const testPrefix = input.isTestMode ? "[TEST] " : "";
   const greeting = input.customerName
     ? `Bonjour ${input.customerName},`
     : "Bonjour,";
 
-  const subject = `${testPrefix}Vos guides EcoVanLife sont prêts — ${input.product.title}`;
+  const subject = `${testPrefix}Confirmation et téléchargement — ${input.product.title} | EcoVanLife`;
 
   const textLinks = input.downloads
     .map((item) => `- ${item.title} (${item.fileName}) :\n  ${item.downloadUrl}`)
@@ -81,21 +244,25 @@ function buildEmailContent(input: OrderConfirmationEmailInput): {
       ? "Ceci est une commande de test effectuée en mode Stripe TEST (aucun débit réel)."
       : "Merci pour votre commande sur EcoVanLife.",
     "",
-    `Commande : ${input.product.title}`,
-    `Montant réglé : ${amountFormatted}`,
-    `Référence : ${input.sessionId}`,
+    "RÉCAPITULATIF DE COMMANDE (CONFIRMATION SUR SUPPORT DURABLE)",
+    `- Produit : ${input.product.title}`,
+    `- Montant réglé : ${amountFormatted}`,
+    `- Référence : ${input.sessionId}`,
+    `- Date limite des liens de téléchargement : ${expiryLabel}`,
     "",
-    "Vos liens personnels de téléchargement (PDF illustrés, sans DRM) :",
+    "VOS LIENS PERSONNELS DE TÉLÉCHARGEMENT (PDF SANS DRM) :",
     "",
     textLinks,
     "",
-    `Ces liens restent valables ${ttlDays} jours. Pensez à enregistrer vos fichiers PDF sur votre ordinateur, tablette ou téléphone pour les consulter hors ligne sur la route.`,
+    "CONFIRMATION DE CONSENTEMENT PRÉALABLE (ART. L221-13 ET L221-28, 13° DU CODE DE LA CONSOMMATION) :",
+    `Le ${consentDateLabel}, avant paiement, vous avez expressément confirmé :`,
+    `« ${input.consent.text} » (version ${input.consent.version}).`,
     "",
-    `Un souci avec le téléchargement ? Répondez simplement à cet e-mail ou écrivez à ${supportEmail}.`,
-    `Conditions générales de vente : ${input.origin}/cgv`,
+    "Pensez à enregistrer vos fichiers PDF sur votre ordinateur, tablette ou téléphone pour les consulter hors ligne.",
+    `Un souci avec le téléchargement ? Écrivez à ${supportEmail} avec votre référence de commande.`,
     "",
     "Bonne route,",
-    "L’équipe EcoVanLife",
+    "EcoVanLife",
     input.origin,
   ].join("\n");
 
@@ -151,15 +318,17 @@ function buildEmailContent(input: OrderConfirmationEmailInput): {
                   ${htmlDownloadCards}
                 </table>
                 <p style="margin: 12px 0 16px; font-size: 13px; color: #5e655b;">
-                  Ces liens personnels restent valables <strong>${ttlDays} jours</strong>. Pensez à enregistrer vos fichiers PDF localement afin de pouvoir les consulter hors ligne en voyage.
+                  Ces liens personnels sont valables jusqu’au <strong style="color: #263c32;">${escapeHtml(expiryLabel)}</strong>. Enregistrez vos fichiers PDF sur vos appareils pour les consulter hors ligne.
                 </p>
+                <div style="background: #f7f6f2; border: 1px solid #dedfd5; padding: 14px 16px; margin: 18px 0; font-size: 12px; color: #5e655b;">
+                  <strong style="color: #263c32; display: block; margin-bottom: 6px;">Confirmation sur support durable — Renoncement au droit de rétractation</strong>
+                  Le ${escapeHtml(consentDateLabel)}, vous avez expressément confirmé avant validation du paiement :
+                  <em>« ${escapeHtml(input.consent.text)} »</em> (version ${escapeHtml(input.consent.version)}).
+                </div>
                 <div style="border-top: 1px solid #dedfd5; padding-top: 16px; margin-top: 20px; font-size: 12px; color: #5e655b;">
                   <div>Référence de commande : <span style="color: #263c32;">${escapeHtml(input.sessionId)}</span></div>
                   <div style="margin-top: 6px;">
                     Besoin d’aide ? Contactez-nous à <a href="mailto:${escapeHtml(supportEmail)}" style="color: #8a5138;">${escapeHtml(supportEmail)}</a>.
-                  </div>
-                  <div style="margin-top: 6px;">
-                    <a href="${escapeHtml(input.origin)}/cgv" style="color: #5e655b;">Conditions générales de vente</a> · <a href="${escapeHtml(input.origin)}/guides" style="color: #5e655b;">Simulateurs gratuits EcoVanLife</a>
                   </div>
                 </div>
               </td>
@@ -176,7 +345,7 @@ function buildEmailContent(input: OrderConfirmationEmailInput): {
 
 async function sendViaResend(params: {
   from: string;
-  replyTo?: string;
+  replyTo: string;
   to: string;
   subject: string;
   text: string;
@@ -196,7 +365,7 @@ async function sendViaResend(params: {
     body: JSON.stringify({
       from: params.from,
       to: [params.to],
-      ...(params.replyTo ? { reply_to: params.replyTo } : {}),
+      reply_to: params.replyTo,
       subject: params.subject,
       text: params.text,
       html: params.html,
@@ -214,35 +383,17 @@ async function sendViaResend(params: {
 
 async function sendViaSmtp(params: {
   from: string;
-  replyTo?: string;
+  replyTo: string;
   to: string;
   subject: string;
   text: string;
   html: string;
 }): Promise<EmailSendResult> {
-  const host = process.env.SMTP_HOST?.trim() || "smtp.hostinger.com";
-  const port = Number(process.env.SMTP_PORT ?? 465);
-  const secureEnv = process.env.SMTP_SECURE?.trim().toLowerCase();
-  const secure =
-    secureEnv !== undefined ? secureEnv === "true" : port === 465;
-  const user = process.env.SMTP_USER?.trim();
-  const pass = process.env.SMTP_PASS?.trim();
-
-  if (!user || !pass) {
-    throw new Error("SMTP_USER ou SMTP_PASS manquant pour l’envoi SMTP.");
-  }
-
-  const transporter = nodemailer.createTransport({
-    host,
-    port,
-    secure,
-    auth: { user, pass },
-  });
-
+  const transporter = createSmtpTransporter();
   const info = await transporter.sendMail({
     from: params.from,
     to: params.to,
-    ...(params.replyTo ? { replyTo: params.replyTo } : {}),
+    replyTo: params.replyTo,
     subject: params.subject,
     text: params.text,
     html: params.html,
@@ -254,34 +405,25 @@ async function sendViaSmtp(params: {
 export async function sendOrderConfirmationEmail(
   input: OrderConfirmationEmailInput
 ): Promise<EmailSendResult> {
-  const provider = detectEmailProvider();
-  if (provider === "none") {
-    return {
-      sent: false,
-      provider: "none",
-      reason:
-        "Aucun fournisseur e-mail configuré (configurez SMTP_* pour Hostinger ou RESEND_API_KEY pour Resend).",
-    };
+  const config = validateEmailConfig();
+  if (!config.ok) {
+    throw new Error(config.reason);
   }
 
-  const from =
-    process.env.EMAIL_FROM?.trim() ||
-    `EcoVanLife <${getSupportEmail()}>`;
-  const replyTo = process.env.EMAIL_REPLY_TO?.trim() || getSupportEmail();
-  const content = buildEmailContent(input);
+  const content = buildOrderConfirmationEmailContent(input);
 
-  if (provider === "resend") {
+  if (config.provider === "resend") {
     return sendViaResend({
-      from,
-      replyTo,
+      from: config.from,
+      replyTo: config.replyTo,
       to: input.to,
       ...content,
     });
   }
 
   return sendViaSmtp({
-    from,
-    replyTo,
+    from: config.from,
+    replyTo: config.replyTo,
     to: input.to,
     ...content,
   });

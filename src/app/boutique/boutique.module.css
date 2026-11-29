@@ -314,6 +314,33 @@
   color: #8a3a2a;
 }
 
+.consentBox {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+}
+
+.consentLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.consentLabel input[type="checkbox"] {
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: var(--ink);
+}
+
+.consentLabel a {
+  color: var(--rust);
+  text-decoration: underline;
+}
+
 .reassuranceGrid {
   margin-top: 64px;
   padding: 32px;

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageIntro } from "@/components/ui";
 import { ebookPacks, getIncludedEbooks, paidEbooks } from "@/content/ebooks";
-import { isStripeCheckoutEnabled, isStripeTestMode } from "@/lib/shop-config";
+import { checkShopCheckoutReadiness } from "@/lib/shop-readiness";
 import { PackCoverStack } from "./pack-cover-stack";
 import { PurchaseAction } from "./purchase-action";
 import styles from "./boutique.module.css";
@@ -35,13 +35,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BoutiquePage() {
-  const stripeEnabled = isStripeCheckoutEnabled();
-  const isTestMode = isStripeTestMode();
+export default async function BoutiquePage() {
+  const readiness = await checkShopCheckoutReadiness();
+  const stripeEnabled = readiness.ready;
+
+  if (!readiness.ready && !readiness.disabled) {
+    console.warn(
+      `[boutique] Stripe Checkout activé mais prérequis incomplets — repli sur Economade : ${readiness.reasons.join(" | ")}`
+    );
+  }
 
   const introDescription = stripeEnabled
-    ? "Quatre manuels illustrés et deux packs complets sur la sobriété, l’eau, l’énergie 12 V et le camp de base. Paiement sécurisé et téléchargement PDF immédiat."
-    : "Quatre manuels illustrés et deux packs à tarif réduit : sobriété, eau, énergie et camp de base. Tant que le paiement direct EcoVanLife n’est pas activé, la commande se règle sur Economade.";
+    ? "Quatre manuels illustrés et deux packs complets sur la sobriété, l’eau, l’énergie 12 V et le camp de base. Mode TEST Stripe actif pour validation interne."
+    : "Quatre manuels illustrés et deux packs à tarif réduit : sobriété, eau, énergie et camp de base. La commande et le PDF se règlent sur Economade, qui édite ces guides.";
 
   return (
     <>
@@ -53,10 +59,11 @@ export default function BoutiquePage() {
       />
 
       <section className="section listing">
-        {stripeEnabled && isTestMode && (
+        {stripeEnabled && (
           <div className={styles.testBanner} role="status">
-            <strong>Boutique en mode TEST Stripe</strong> — Les paiements
-            directs sont en cours de validation (aucun débit bancaire réel).
+            <strong>Boutique en mode TEST Stripe</strong> — Parcours en cours de
+            validation interne (aucun débit bancaire réel ; mode Stripe LIVE
+            désactivé).
           </div>
         )}
 
@@ -131,7 +138,7 @@ export default function BoutiquePage() {
                       price={pack.price}
                       economadeHref={pack.economadeHref}
                       stripeEnabled={stripeEnabled}
-                      isTestMode={isTestMode}
+                      fullWidth={stripeEnabled}
                     />
                     <Link
                       className={styles.detailLink}
@@ -185,7 +192,6 @@ export default function BoutiquePage() {
                     price={ebook.price}
                     economadeHref={ebook.economadeHref}
                     stripeEnabled={stripeEnabled}
-                    isTestMode={isTestMode}
                     fullWidth
                   />
                   <Link
@@ -227,8 +233,8 @@ export default function BoutiquePage() {
             <h3>Paiement sécurisé</h3>
             <p>
               {stripeEnabled
-                ? "Règlement chiffré via Stripe Checkout. Aucune coordonnée bancaire n’est conservée sur EcoVanLife."
-                : "Commande et facturation gérées directement sur la boutique partenaire Economade."}
+                ? "Règlement chiffré via Stripe Checkout (mode TEST). Aucune donnée bancaire n’est conservée sur EcoVanLife."
+                : "Commande, facturation et livraison PDF gérées directement sur la boutique Economade."}
             </p>
           </div>
         </div>
@@ -236,9 +242,7 @@ export default function BoutiquePage() {
         <p className={styles.shopFootnote}>
           {stripeEnabled ? (
             <>
-              Avant de commander, consultez nos{" "}
-              <Link href="/cgv">Conditions générales de vente</Link>. Envie de
-              tester notre approche d’abord ? Découvrez nos{" "}
+              Environnement de test interne Stripe. Consultez aussi nos{" "}
               <Link href="/guides">
                 3 ebooks gratuits et 7 simulateurs en ligne
               </Link>
@@ -246,11 +250,13 @@ export default function BoutiquePage() {
             </>
           ) : (
             <>
-              Le paiement direct sur EcoVanLife est en cours de préparation.
-              Actuellement, le prix, la facture et le téléchargement du PDF sont
-              ceux de la fiche Economade. Consultez aussi nos{" "}
-              <Link href="/cgv">CGV</Link> et nos{" "}
-              <Link href="/guides">guides gratuits</Link>.
+              EcoVanLife ne prend pas le paiement dans cette version. Le prix,
+              la facture et le téléchargement du PDF sont ceux de la fiche
+              Economade. Découvrez aussi nos{" "}
+              <Link href="/guides">
+                3 guides gratuits et 7 simulateurs en ligne
+              </Link>
+              .
             </>
           )}
         </p>

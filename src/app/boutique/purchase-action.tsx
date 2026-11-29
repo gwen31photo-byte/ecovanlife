@@ -1,7 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Lock } from "lucide-react";
+import {
+  WITHDRAWAL_CONSENT_TEXT,
+  WITHDRAWAL_CONSENT_VERSION,
+} from "@/content/consent";
 import type { ShopProductSlug } from "@/content/ebooks";
 import styles from "./boutique.module.css";
 
@@ -10,7 +15,6 @@ type PurchaseActionProps = {
   price: string;
   economadeHref: string;
   stripeEnabled: boolean;
-  isTestMode: boolean;
   fullWidth?: boolean;
   label?: string;
 };
@@ -20,10 +24,11 @@ export function PurchaseAction({
   price,
   economadeHref,
   stripeEnabled,
-  isTestMode,
   fullWidth = false,
   label,
 }: PurchaseActionProps) {
+  const checkboxId = useId();
+  const [waiverAccepted, setWaiverAccepted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -48,13 +53,24 @@ export function PurchaseAction({
   }
 
   async function handleStripeCheckout() {
+    if (!waiverAccepted) {
+      setError(
+        "Merci de cocher la case de consentement avant de lancer le paiement."
+      );
+      return;
+    }
+
     setLoading(true);
     setError(null);
     try {
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug }),
+        body: JSON.stringify({
+          slug,
+          withdrawalWaiverAccepted: true,
+          consentVersion: WITHDRAWAL_CONSENT_VERSION,
+        }),
       });
 
       const data = (await response.json()) as { url?: string; error?: string };
@@ -76,21 +92,40 @@ export function PurchaseAction({
     }
   }
 
-  const defaultLabel = isTestMode
-    ? `Tester l’achat (${price} · mode test)`
-    : `Acheter et télécharger · ${price}`;
+  const defaultLabel = `Tester l’achat (${price} · mode TEST)`;
 
   return (
     <div className={styles.buyWrapper}>
+      <div className={styles.consentBox}>
+        <label className={styles.consentLabel} htmlFor={checkboxId}>
+          <input
+            id={checkboxId}
+            type="checkbox"
+            checked={waiverAccepted}
+            onChange={(event) => {
+              setWaiverAccepted(event.target.checked);
+              if (event.target.checked) setError(null);
+            }}
+          />
+          <span>
+            {WITHDRAWAL_CONSENT_TEXT}{" "}
+            <Link href="/cgv">Consulter le brouillon de CGV (mode test)</Link>.
+          </span>
+        </label>
+      </div>
+
       <button
         type="button"
         className={buttonClass}
         onClick={handleStripeCheckout}
-        disabled={loading}
+        disabled={loading || !waiverAccepted}
       >
         <Lock size={14} aria-hidden="true" />
-        <span>{loading ? "Redirection vers Stripe…" : (label ?? defaultLabel)}</span>
+        <span>
+          {loading ? "Redirection vers Stripe…" : (label ?? defaultLabel)}
+        </span>
       </button>
+
       {error && (
         <p className={styles.buyError} role="alert">
           {error}

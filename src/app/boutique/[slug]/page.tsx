@@ -12,7 +12,7 @@ import {
 } from "@/content/ebooks";
 import { simulators } from "@/app/guides/simulators";
 import { siteUrl } from "@/content/site";
-import { isStripeCheckoutEnabled, isStripeTestMode } from "@/lib/shop-config";
+import { checkShopCheckoutReadiness } from "@/lib/shop-readiness";
 import { PackCoverStack } from "../pack-cover-stack";
 import { PurchaseAction } from "../purchase-action";
 import styles from "../boutique.module.css";
@@ -91,8 +91,15 @@ export default async function BoutiqueProductPage({
     notFound();
   }
 
-  const stripeEnabled = isStripeCheckoutEnabled();
-  const isTestMode = isStripeTestMode();
+  const readiness = await checkShopCheckoutReadiness({ product });
+  const stripeEnabled = readiness.ready;
+
+  if (!readiness.ready && !readiness.disabled) {
+    console.warn(
+      `[boutique/${product.slug}] Prérequis Stripe incomplets — repli sur Economade : ${readiness.reasons.join(" | ")}`
+    );
+  }
+
   const checkoutCancelled = query.checkout === "annule";
   const includedEbooks = getIncludedEbooks(product);
   const matchingPacks =
@@ -132,10 +139,11 @@ export default async function BoutiqueProductPage({
         <span>{product.title}</span>
       </nav>
 
-      {stripeEnabled && isTestMode && (
+      {stripeEnabled && (
         <div className={styles.testBanner} role="status">
           <strong>Mode TEST Stripe actif</strong> — Vous pouvez tester le
-          parcours d’achat et la livraison PDF sans débit réel.
+          parcours d’achat et la livraison PDF sans débit réel (mode LIVE
+          désactivé).
         </div>
       )}
 
@@ -192,7 +200,6 @@ export default async function BoutiqueProductPage({
               price={product.price}
               economadeHref={product.economadeHref}
               stripeEnabled={stripeEnabled}
-              isTestMode={isTestMode}
               fullWidth
             />
 
@@ -222,26 +229,15 @@ export default async function BoutiqueProductPage({
                   aria-hidden="true"
                 />
                 {stripeEnabled
-                  ? "Lien personnel envoyé par e-mail + accès direct sur la page de confirmation"
+                  ? "Lien personnel envoyé par e-mail (support durable) + accès direct sur la page de confirmation"
                   : "Commande, facturation et livraison PDF assurées par Economade"}
               </li>
             </ul>
 
             <p className={styles.legalMicro}>
-              {stripeEnabled ? (
-                <>
-                  Contenu numérique livré immédiatement après paiement. En
-                  validant la commande, vous acceptez nos{" "}
-                  <Link href="/cgv">CGV</Link> et renoncez expressément au droit
-                  de rétractation (art. L221-28 du Code de la consommation).
-                </>
-              ) : (
-                <>
-                  Le paiement direct EcoVanLife n’est pas encore activé : ce
-                  bouton ouvre la fiche officielle sur economade.net.{" "}
-                  <Link href="/cgv">Voir les CGV</Link>.
-                </>
-              )}
+              {stripeEnabled
+                ? "Parcours de test interne Stripe : votre consentement préalable exprès est enregistré et confirmé par e-mail sur support durable."
+                : "EcoVanLife ne prend pas le paiement : ce bouton ouvre la fiche officielle sur economade.net."}
             </p>
           </div>
         </div>
@@ -254,9 +250,7 @@ export default async function BoutiqueProductPage({
           <ol className={styles.chapterList}>
             {product.chapters.map((chapter, index) => (
               <li key={chapter}>
-                <span className={styles.chapterNumber}>
-                  0{index + 1}
-                </span>
+                <span className={styles.chapterNumber}>0{index + 1}</span>
                 <span>{chapter}</span>
               </li>
             ))}
@@ -328,7 +322,10 @@ export default async function BoutiqueProductPage({
                 <h3>{pack.title}</h3>
                 <p style={{ margin: 0, fontSize: 13 }}>{pack.subtitle}</p>
                 <div className={styles.priceRow}>
-                  <span className={styles.priceCurrent} style={{ fontSize: 24 }}>
+                  <span
+                    className={styles.priceCurrent}
+                    style={{ fontSize: 24 }}
+                  >
                     {pack.price}
                   </span>
                   <span className={styles.priceRegular}>
@@ -404,7 +401,12 @@ export default async function BoutiqueProductPage({
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
-          <div className={styles.ebooksGrid} style={{ gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))" }}>
+          <div
+            className={styles.ebooksGrid}
+            style={{
+              gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+            }}
+          >
             {otherEbooks.map((ebook) => (
               <article key={ebook.slug} className={styles.ebookCard}>
                 <Link
