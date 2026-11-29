@@ -685,8 +685,8 @@ export function Heating() {
       </div>
       {heat.batteryWh === 0 && <p className="tool-note" aria-live="polite">Aucune consommation électrique à transférer.</p>}
       <p className="tool-links">
-        <a href="https://economade.net/schema-electrique-van-amenage-12v/" target="_blank" rel="noopener noreferrer">Schéma électrique 12 V</a>
-        <a href="https://economade.net/fiche-memo-12v-batterie-solaire/" target="_blank" rel="noopener noreferrer">Fiche mémo 12 V</a>
+        <Link href="/boutique/produire-son-energie">Guide Produire son énergie</Link>
+        <Link href="/guides/simulateurs/electricite">Simulateur Électricité 12 V</Link>
       </p>
       <div className="tool-faq">
         <details>

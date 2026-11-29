@@ -1,26 +1,28 @@
 import Stripe from "stripe";
-import { getStripeKeyMode, STRIPE_LIVE_DISABLED } from "@/lib/shop-config";
+import { getStripeKeyMode } from "@/lib/shop-config";
 
 let cachedStripe: Stripe | null = null;
 let cachedSecretKey: string | null = null;
 
-export class StripeLiveForbiddenError extends Error {
+export class StripeModeMismatchError extends Error {
   constructor(
-    message = "Mode Stripe LIVE explicitement interdit pendant la phase de développement et de test (immatriculation SIREN/SIRET requise avant activation)."
+    message = "Clé ou événement Stripe incompatible avec le mode configuré (définissez STRIPE_ALLOW_LIVE=true pour autoriser le mode LIVE)."
   ) {
     super(message);
-    this.name = "StripeLiveForbiddenError";
+    this.name = "StripeModeMismatchError";
   }
 }
 
 export function getStripeClient(): Stripe {
   const mode = getStripeKeyMode();
-  if (mode === "live_forbidden" && STRIPE_LIVE_DISABLED) {
-    throw new StripeLiveForbiddenError();
+  if (mode === "live_not_allowed") {
+    throw new StripeModeMismatchError(
+      "Clé Stripe LIVE détectée sans STRIPE_ALLOW_LIVE=true. Ajoutez STRIPE_ALLOW_LIVE=true pour activer les paiements réels."
+    );
   }
-  if (mode !== "test") {
+  if (mode !== "test" && mode !== "live") {
     throw new Error(
-      "Variable STRIPE_SECRET_KEY manquante ou invalide : seule une clé Stripe TEST (sk_test_...) est autorisée dans cette version."
+      "Variable STRIPE_SECRET_KEY manquante ou invalide (clé sk_test_... ou sk_live_... attendue)."
     );
   }
 
@@ -35,15 +37,39 @@ export function getStripeClient(): Stripe {
   return cachedStripe;
 }
 
-export function assertStripeTestObject(obj: {
+/**
+ * Vérifie que l’objet Stripe (session, événement webhook, charge) correspond
+ * bien au mode actif (TEST vs LIVE) pour éviter tout mélange d’environnements.
+ */
+export function assertStripeObjectMatchesMode(obj: {
   livemode?: boolean | null;
   id?: string | null;
 }): void {
-  if (!STRIPE_LIVE_DISABLED) return;
+  const mode = getStripeKeyMode();
 
-  if (obj.livemode === true || obj.id?.startsWith("cs_live_")) {
-    throw new StripeLiveForbiddenError(
-      "Objet ou événement Stripe LIVE rejeté : seul le mode TEST est autorisé dans cette version."
+  if (mode === "live_not_allowed") {
+    throw new StripeModeMismatchError(
+      "Mode Stripe LIVE non autorisé sans STRIPE_ALLOW_LIVE=true."
     );
   }
+
+  if (mode === "test") {
+    if (obj.livemode === true || obj.id?.startsWith("cs_live_")) {
+      throw new StripeModeMismatchError(
+        "Objet ou événement Stripe LIVE rejeté : la boutique est configurée en mode TEST."
+      );
+    }
+    return;
+  }
+
+  if (mode === "live") {
+    if (obj.livemode === false || obj.id?.startsWith("cs_test_")) {
+      throw new StripeModeMismatchError(
+        "Objet ou événement Stripe TEST rejeté : la boutique est configurée en mode LIVE."
+      );
+    }
+    return;
+  }
+
+  throw new StripeModeMismatchError("Stripe n’est pas configuré.");
 }

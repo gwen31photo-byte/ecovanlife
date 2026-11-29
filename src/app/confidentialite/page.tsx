@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/ui";
+import { getSupportEmail } from "@/lib/shop-config";
 
 export const metadata: Metadata = {
   title: "Confidentialité",
@@ -9,12 +10,14 @@ export const metadata: Metadata = {
 };
 
 export default function ConfidentialitePage() {
+  const supportEmail = getSupportEmail();
+
   return (
     <>
       <PageIntro
         eyebrow="VOS DONNÉES"
         title="Politique de confidentialité"
-        description="Le fonctionnement actuel d’ecovanlife.fr, dans le respect de votre vie privée."
+        description="Comment ecovanlife.fr traite le strict minimum de données nécessaires à la navigation et à la livraison des ebooks."
         showDemoNote={false}
       />
       <div className="article-body">
@@ -27,21 +30,33 @@ export default function ConfidentialitePage() {
           entièrement dans votre navigateur sans transmettre vos saisies.
         </p>
 
-        <h2>Liens vers la boutique Economade</h2>
+        <h2>Commandes, paiements CB / PayPal et livraison PDF</h2>
         <p>
-          Dans la version actuellement publiée, <strong>ecovanlife.fr</strong>{" "}
-          ne collecte aucune donnée de paiement ni de commande : les achats
-          d’ebooks redirigent vers les fiches produits d’
-          <strong>Economade</strong> (economade.net), soumises à la politique
-          de confidentialité d’Economade.
+          Lors d’un achat sur <Link href="/boutique">/boutique</Link>, le
+          paiement par carte bancaire ou PayPal est traité par{" "}
+          <strong>Stripe Payments Europe Ltd.</strong> EcoVanLife ne stocke
+          aucune donnée bancaire.
+        </p>
+        <p>
+          Un cookie technique strictement nécessaire (<code>HttpOnly</code>,
+          valable 1 heure) protège l’accès à la page de confirmation{" "}
+          <code>/boutique/merci</code>. Votre adresse e-mail sert uniquement à
+          vous transmettre vos liens personnels de téléchargement PDF (valables
+          30 jours) et à assurer le suivi après-vente.
         </p>
 
         <h2>Journaux techniques d’hébergement</h2>
         <p>
           L’hébergeur (Hostinger International Ltd.) peut traiter des journaux
           techniques serveur strictement nécessaires à la sécurité et à la
-          disponibilité du service. Cette page sera mise à jour avant toute
-          activation de paiements directs ou de newsletter sur ecovanlife.fr.
+          disponibilité du service.
+        </p>
+
+        <h2>Vos droits (RGPD)</h2>
+        <p>
+          Conformément au RGPD, vous pouvez demander l’accès, la rectification
+          ou l’effacement de vos données en écrivant à{" "}
+          <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.
         </p>
       </div>
     </>

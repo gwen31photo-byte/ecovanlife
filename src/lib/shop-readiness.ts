@@ -13,12 +13,12 @@ import {
   getValidatedShopBaseUrl,
   isPlaceholderSecret,
   isStripeCheckoutEnabled,
-  STRIPE_LIVE_DISABLED,
 } from "@/lib/shop-config";
 
 export type ShopReadinessResult =
   | {
       ready: true;
+      stripeMode: "test" | "live";
       origin: string;
       isHttps: boolean;
       dataDir: string;
@@ -27,7 +27,7 @@ export type ShopReadinessResult =
   | {
       ready: false;
       disabled: boolean;
-      liveForbidden: boolean;
+      liveNotAllowed: boolean;
       reasons: string[];
     };
 
@@ -39,23 +39,23 @@ export async function checkShopCheckoutReadiness(options?: {
     return {
       ready: false,
       disabled: true,
-      liveForbidden: false,
+      liveNotAllowed: false,
       reasons: ["STRIPE_CHECKOUT_ENABLED n’est pas activé."],
     };
   }
 
   const reasons: string[] = [];
-  let liveForbidden = false;
+  let liveNotAllowed = false;
 
   const keyMode = getStripeKeyMode();
-  if (keyMode === "live_forbidden" && STRIPE_LIVE_DISABLED) {
-    liveForbidden = true;
+  if (keyMode === "live_not_allowed") {
+    liveNotAllowed = true;
     reasons.push(
-      "Mode Stripe LIVE explicitement interdit pendant la phase de développement et de test."
+      "Clé Stripe LIVE détectée sans STRIPE_ALLOW_LIVE=true. Ajoutez STRIPE_ALLOW_LIVE=true pour autoriser les paiements réels."
     );
-  } else if (keyMode !== "test") {
+  } else if (keyMode !== "test" && keyMode !== "live") {
     reasons.push(
-      "STRIPE_SECRET_KEY manquante ou invalide (clé TEST sk_test_... requise)."
+      "STRIPE_SECRET_KEY manquante ou invalide (sk_test_... ou sk_live_...)."
     );
   }
 
@@ -107,17 +107,24 @@ export async function checkShopCheckoutReadiness(options?: {
     reasons.push(emailCheck.reason);
   }
 
-  if (reasons.length > 0 || !baseUrl.ok || !dataDirCheck.ok || !emailCheck.ok) {
+  if (
+    reasons.length > 0 ||
+    !baseUrl.ok ||
+    !dataDirCheck.ok ||
+    !emailCheck.ok ||
+    (keyMode !== "test" && keyMode !== "live")
+  ) {
     return {
       ready: false,
       disabled: false,
-      liveForbidden,
+      liveNotAllowed,
       reasons,
     };
   }
 
   return {
     ready: true,
+    stripeMode: keyMode,
     origin: baseUrl.origin,
     isHttps: baseUrl.isHttps,
     dataDir: dataDirCheck.dir,

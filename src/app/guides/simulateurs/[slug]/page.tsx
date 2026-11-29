@@ -63,8 +63,8 @@ export default async function SimulatorPage({ params }: Props) {
       </h1>
       <Tool />
       <p className="tools-source">
-        Méthode reprise des simulateurs Economade : tables d’ensoleillement France,
-        marge batterie × 1,3, prix carburant au 5 novembre 2026.
+        Méthode EcoVanLife : tables d’ensoleillement France, marge batterie ×
+        1,3, prix carburant au 5 novembre 2026.
       </p>
     </section>
   );

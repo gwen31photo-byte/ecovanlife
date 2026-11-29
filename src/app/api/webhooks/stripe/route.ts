@@ -6,7 +6,7 @@ import {
   isPlaceholderSecret,
 } from "@/lib/shop-config";
 import { processStripeWebhookEvent } from "@/lib/shop-workflows";
-import { getStripeClient, StripeLiveForbiddenError } from "@/lib/stripe";
+import { getStripeClient, StripeModeMismatchError } from "@/lib/stripe";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     const stripe = getStripeClient();
     event = stripe.webhooks.constructEvent(rawBody, signature, webhookSecret);
   } catch (error) {
-    if (error instanceof StripeLiveForbiddenError) {
+    if (error instanceof StripeModeMismatchError) {
       return NextResponse.json(
         { error: error.message },
         { status: 403, headers: { "Cache-Control": "no-store" } }

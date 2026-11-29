@@ -35,13 +35,14 @@ import {
   resolveMerciOrderView,
   type StripeCheckoutClient,
 } from "@/lib/shop-workflows";
-import { getStripeClient, StripeLiveForbiddenError } from "@/lib/stripe";
+import { getStripeClient, StripeModeMismatchError } from "@/lib/stripe";
 
 const VALID_TOKEN_SECRET =
   "9f8e7d6c5b4a39281716151413121110fedcba9876543210abcdef0123456789";
 
 const ENV_KEYS = [
   "STRIPE_CHECKOUT_ENABLED",
+  "STRIPE_ALLOW_LIVE",
   "STRIPE_SECRET_KEY",
   "STRIPE_WEBHOOK_SECRET",
   "DOWNLOAD_TOKEN_SECRET",
@@ -199,18 +200,15 @@ afterEach(() => {
   }
 });
 
-describe("Catalogue et liens Economade", () => {
-  it("conserve les 6 fiches (4 ebooks + 2 packs) et les 6 liens Economade valides", () => {
+describe("Catalogue autonome sans lien externe", () => {
+  it("conserve les 6 fiches (4 ebooks + 2 packs) avec liens internes uniquement (aucun lien economade.net)", () => {
     assert.equal(paidEbooks.length, 4);
     assert.equal(ebookPacks.length, 2);
     assert.equal(shopProducts.length, 6);
 
     for (const product of shopProducts) {
-      assert.ok(
-        product.economadeHref.startsWith("https://economade.net/product/"),
-        `Lien Economade invalide pour ${product.slug}`
-      );
-      assert.equal(product.href, product.economadeHref);
+      assert.equal(product.href, `/boutique/${product.slug}`);
+      assert.equal(JSON.stringify(product).includes("economade.net"), false);
     }
 
     const pack3 = ebookPacks.find((p) => p.slug === "pack-autonomie-complete");
@@ -225,22 +223,23 @@ describe("Catalogue et liens Economade", () => {
   });
 });
 
-describe("Verrou Stripe LIVE et contrôles préalables (preflight)", () => {
-  it("interdit explicitement toute clé Stripe LIVE (sk_live_...)", async () => {
+describe("Mode Stripe TEST/LIVE et contrôles préalables (preflight)", () => {
+  it("bloque une clé LIVE sans STRIPE_ALLOW_LIVE=true, puis autorise CB + PayPal en LIVE quand STRIPE_ALLOW_LIVE=true", async () => {
     configureReadyTestEnv();
-    process.env.STRIPE_SECRET_KEY = ["sk", "live", "forbidden_unit_test_0001"].join("_");
+    process.env.STRIPE_SECRET_KEY = ["sk", "live", "unit_optin_0001"].join("_");
 
-    assert.throws(() => getStripeClient(), StripeLiveForbiddenError);
+    // 1. Sans STRIPE_ALLOW_LIVE=true -> bloqué
+    assert.throws(() => getStripeClient(), StripeModeMismatchError);
 
-    const readiness = await checkShopCheckoutReadiness({
+    const blockedReadiness = await checkShopCheckoutReadiness({
       skipEmailNetworkVerify: true,
     });
-    assert.equal(readiness.ready, false);
-    if (!readiness.ready) {
-      assert.equal(readiness.liveForbidden, true);
+    assert.equal(blockedReadiness.ready, false);
+    if (!blockedReadiness.ready) {
+      assert.equal(blockedReadiness.liveNotAllowed, true);
     }
 
-    const checkout = await createCheckoutWorkflow(
+    const blockedCheckout = await createCheckoutWorkflow(
       {
         slug: "voyager-sobrement",
         withdrawalWaiverAccepted: true,
@@ -248,10 +247,105 @@ describe("Verrou Stripe LIVE et contrôles préalables (preflight)", () => {
       },
       { stripeClient: () => createFakeStripeClient(), skipEmailNetworkVerify: true }
     );
-    assert.equal(checkout.ok, false);
-    if (!checkout.ok) {
-      assert.equal(checkout.httpStatus, 403);
+    assert.equal(blockedCheckout.ok, false);
+    if (!blockedCheckout.ok) {
+      assert.equal(blockedCheckout.httpStatus, 403);
     }
+
+    // 2. Avec STRIPE_ALLOW_LIVE=true -> mode LIVE autorisé (CB + PayPal automatiques)
+    process.env.STRIPE_ALLOW_LIVE = "true";
+    const liveReadiness = await checkShopCheckoutReadiness({
+      skipEmailNetworkVerify: true,
+    });
+    assert.equal(liveReadiness.ready, true);
+    if (liveReadiness.ready) {
+      assert.equal(liveReadiness.stripeMode, "live");
+    }
+
+    const capturedLive: Stripe.Checkout.SessionCreateParams[] = [];
+    const fakeLiveStripe: StripeCheckoutClient = {
+      checkout: {
+        sessions: {
+          create: async (params) => {
+            capturedLive.push(params);
+            return {
+              id: "cs_live_mockSession0001",
+              url: "https://checkout.stripe.com/c/pay/cs_live_mockSession0001",
+              livemode: true,
+            };
+          },
+        },
+      },
+    };
+
+    const liveCheckout = await createCheckoutWorkflow(
+      {
+        slug: "voyager-sobrement",
+        withdrawalWaiverAccepted: true,
+        consentVersion: WITHDRAWAL_CONSENT_VERSION,
+      },
+      { stripeClient: () => fakeLiveStripe, skipEmailNetworkVerify: true }
+    );
+    assert.equal(liveCheckout.ok, true);
+    if (!liveCheckout.ok) return;
+
+    assert.equal(liveCheckout.testMode, false);
+    // Vérifie qu’on ne restreint pas les moyens de paiement (laisse CB + PayPal actifs)
+    assert.equal("payment_method_types" in capturedLive[0], false);
+
+    const store = new OrderStore(dataDir);
+    const livePaidAt = 1_800_500_000;
+    const liveWebhookRes = await processStripeWebhookEvent(
+      buildCompletedSessionEvent({
+        eventId: "evt_live_paid_1",
+        sessionId: liveCheckout.sessionId,
+        paymentIntentId: "pi_live_0001",
+        productSlug: "voyager-sobrement",
+        amountTotalCents: 1900,
+        customerEmail: "client@example.fr",
+        created: livePaidAt,
+        livemode: true,
+      }),
+      {
+        store,
+        origin: "https://ecovanlife.fr",
+        nowUnixSec: livePaidAt,
+        sendEmail: async () => ({ sent: true, provider: "resend", messageId: "live_1" }),
+      }
+    );
+    assert.equal(liveWebhookRes.httpStatus, 200);
+
+    const liveMerci = await resolveMerciOrderView({
+      sessionId: liveCheckout.sessionId,
+      receiptCookieValue: liveCheckout.receiptSecret,
+      store,
+      origin: "https://ecovanlife.fr",
+      nowUnixSec: livePaidAt + 30,
+    });
+    assert.equal(liveMerci.status, "paid");
+    if (liveMerci.status === "paid") {
+      assert.equal(liveMerci.isTestMode, false);
+    }
+
+    // En mode LIVE, un événement TEST (livemode: false) est rejeté
+    const strayTestRes = await processStripeWebhookEvent(
+      buildCompletedSessionEvent({
+        eventId: "evt_test_stray_1",
+        sessionId: "cs_test_stray_1",
+        paymentIntentId: "pi_test_stray_1",
+        productSlug: "voyager-sobrement",
+        amountTotalCents: 1900,
+        customerEmail: "test@example.fr",
+        created: livePaidAt + 60,
+        livemode: false,
+      }),
+      {
+        store,
+        origin: "https://ecovanlife.fr",
+        nowUnixSec: livePaidAt + 60,
+      }
+    );
+    assert.equal(strayTestRes.httpStatus, 403);
   });
 
   it("refuse le paiement si un PDF manque, si un secret manque ou si l’e-mail est désactivé", async () => {

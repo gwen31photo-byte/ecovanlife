@@ -15,9 +15,8 @@ export type PaidEbook = {
   image: string;
   alt: string;
   pdfFileName: string;
-  /** Lien Economade conservé tant que STRIPE_CHECKOUT_ENABLED n’est pas actif. */
+  /** Lien interne vers la fiche produit EcoVanLife. */
   href: string;
-  economadeHref: string;
   relatedSimulators: readonly SimulatorSlug[];
 };
 
@@ -41,9 +40,8 @@ export type EbookPack = {
   /** Image principale pour les partages sociaux (Open Graph / Twitter). */
   image: string;
   alt: string;
-  /** Lien Economade conservé tant que STRIPE_CHECKOUT_ENABLED n’est pas actif. */
+  /** Lien interne vers la fiche pack EcoVanLife. */
   href: string;
-  economadeHref: string;
   relatedSimulators: readonly SimulatorSlug[];
 };
 
@@ -82,8 +80,7 @@ export const paidEbooks: readonly PaidEbook[] = [
     image: "/images/ebooks/voyager-sobrement.jpg",
     alt: "Fourgon blanc garé au bord d’un champ au coucher du soleil, couverture de Voyager sobrement",
     pdfFileName: "voyager-sobrement.pdf",
-    href: "https://economade.net/product/voyager-sobrement/",
-    economadeHref: "https://economade.net/product/voyager-sobrement/",
+    href: "/boutique/voyager-sobrement",
     relatedSimulators: ["carburant", "poids", "chauffage"],
   },
   {
@@ -108,8 +105,7 @@ export const paidEbooks: readonly PaidEbook[] = [
     image: "/images/ebooks/gerer-chaque-goutte.jpg",
     alt: "Couverture du guide Gérer chaque goutte",
     pdfFileName: "gerer-chaque-goutte.pdf",
-    href: "https://economade.net/product/gerer-chaque-goutte/",
-    economadeHref: "https://economade.net/product/gerer-chaque-goutte/",
+    href: "/boutique/gerer-chaque-goutte",
     relatedSimulators: ["eau", "poids"],
   },
   {
@@ -134,8 +130,7 @@ export const paidEbooks: readonly PaidEbook[] = [
     image: "/images/ebooks/produire-son-energie.jpg",
     alt: "Couverture du guide Produire son énergie",
     pdfFileName: "produire-son-energie.pdf",
-    href: "https://economade.net/product/produire-son-energie/",
-    economadeHref: "https://economade.net/product/produire-son-energie/",
+    href: "/boutique/produire-son-energie",
     relatedSimulators: ["electricite", "solaire", "chauffage"],
   },
   {
@@ -160,8 +155,7 @@ export const paidEbooks: readonly PaidEbook[] = [
     image: "/images/ebooks/camp-de-base-nomade.jpg",
     alt: "Module bois, fourgon et hangar : camp de base nomade",
     pdfFileName: "camp-de-base-nomade.pdf",
-    href: "https://economade.net/product/camp-de-base-nomade/",
-    economadeHref: "https://economade.net/product/camp-de-base-nomade/",
+    href: "/boutique/camp-de-base-nomade",
     relatedSimulators: ["solaire", "eau", "electricite"],
   },
 ] as const;
@@ -191,8 +185,7 @@ export const ebookPacks: readonly EbookPack[] = [
     ],
     image: "/images/social/boutique-ecovanlife.jpg",
     alt: "Pack Autonomie Complète : Produire son énergie, Gérer chaque goutte et Voyager sobrement",
-    href: "https://economade.net/product/pack-autonomie-complete-ebooks/",
-    economadeHref: "https://economade.net/product/pack-autonomie-complete-ebooks/",
+    href: "/boutique/pack-autonomie-complete",
     relatedSimulators: ["electricite", "solaire", "eau", "carburant", "poids"],
   },
   {
@@ -220,8 +213,7 @@ export const ebookPacks: readonly EbookPack[] = [
     ],
     image: "/images/social/boutique-ecovanlife.jpg",
     alt: "L’Intégrale EcoVanLife : les 4 guides illustrés complets",
-    href: "https://economade.net/product/integrale-economade-4-ebooks/",
-    economadeHref: "https://economade.net/product/integrale-economade-4-ebooks/",
+    href: "/boutique/integrale-ecovanlife",
     relatedSimulators: ["electricite", "solaire", "eau", "carburant", "poids", "chauffage"],
   },
 ] as const;

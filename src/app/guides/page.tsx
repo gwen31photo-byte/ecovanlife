@@ -81,8 +81,12 @@ export default function Page() {
           ))}
         </div>
         <p className="demo-note centered">
-          Trois PDF gratuits, sans inscription. Les guides payants restent sur
-          Economade.
+          Trois PDF gratuits, sans inscription. Retrouvez nos 4 guides complets
+          et nos 2 packs dans{" "}
+          <Link href="/boutique" style={{ textDecoration: "underline" }}>
+            la boutique EcoVanLife
+          </Link>
+          .
         </p>
       </section>
       {newsletterEnabled && <Newsletter />}
