@@ -153,6 +153,7 @@ export function Footer() {
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} EcoVanLife — Photographies et contenus tous droits réservés.</span>
         <div>
+          <Link href="/cgv">CGV</Link>
           <Link href="/mentions-legales">Mentions légales</Link>
           <Link href="/confidentialite">Confidentialité</Link>
         </div>
