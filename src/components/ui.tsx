@@ -1,3 +1,4 @@
+import { shopUrl } from "@/content/ebooks";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
@@ -133,7 +134,7 @@ export function Footer() {
         <div>
           <p className="eyebrow">L’AVENTURE CONTINUE</p>
           <Link href="/guides">Guides & Ebooks</Link>
-          <Link href="/boutique">La boutique</Link>
+          <Link href={shopUrl}>La boutique</Link>
           <Link href="/a-propos">À propos</Link>
         </div>
         <div>

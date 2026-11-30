@@ -1,7 +1,8 @@
+import { shopUrl } from "@/content/ebooks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/ui";
-import { getLegalVendorInfo, getSupportEmail } from "@/lib/shop-config";
+import { getLegalVendorInfo, getSupportEmail } from "@/lib/legal-info";
 
 export const dynamic = "force-dynamic";
 
@@ -64,14 +65,9 @@ export default function MentionsLegalesPage() {
           ).
         </p>
 
-        <h2>Boutique et paiement sécurisé</h2>
+        <h2>Boutique EcoVanLife</h2>
         <p>
-          Les guides illustrés au format PDF et packs présentés sur{" "}
-          <Link href="/boutique">/boutique</Link> sont proposés directement sur{" "}
-          <strong>ecovanlife.fr</strong>. Les paiements par carte bancaire et
-          PayPal sont traités de manière sécurisée par{" "}
-          <strong>Stripe Payments Europe Ltd.</strong> Aucune coordonnée
-          bancaire n’est conservée sur EcoVanLife.
+          La boutique EcoVanLife est accessible sur <Link href={shopUrl}>boutique.ecovanlife.fr</Link>.
         </p>
 
         <h2>Propriété intellectuelle</h2>
@@ -84,7 +80,7 @@ export default function MentionsLegalesPage() {
 
         <h2>Données personnelles</h2>
         <p>
-          Les informations relatives aux données techniques et aux commandes
+          Les informations relatives aux données techniques et à la vie privée
           sont précisées sur la page{" "}
           <Link href="/confidentialite">Confidentialité</Link>.
         </p>

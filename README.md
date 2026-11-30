@@ -34,7 +34,7 @@ Dans l’environnement de création, Node.js système est en version 16. Un runt
 - `public/fonts/` : DM Sans et Manrope hébergées localement, licences OFL jointes.
 - `next.config.ts` : sortie Node.js standalone, sans dépendance à Vercel.
 
-Pages : `/`, `/voyages`, `/voyages/[slug]`, `/vanlife`, `/photos`, `/guides`, `/boutique`, `/a-propos`, `/mentions-legales`, `/confidentialite`, et page 404.
+Pages : `/`, `/voyages`, `/voyages/[slug]`, `/vanlife`, `/photos`, `/guides`, `/a-propos`, `/mentions-legales`, `/confidentialite`, et page 404.
 
 ## Modifier les contenus
 
@@ -42,7 +42,7 @@ Pages : `/`, `/voyages`, `/voyages/[slug]`, `/vanlife`, `/photos`, `/guides`, `/
 2. Modifier les titres, descriptions, textes alternatifs et chemins d’image dans `src/content/site.ts`. Les photographies sont des illustrations : les destinations fictives ne garantissent pas le lieu photographié.
 3. Ajouter un objet à `adventures` pour créer un nouveau voyage : son slug produit automatiquement `/voyages/votre-slug` et son entrée dans le sitemap. Les étapes sont dans `stops`. Adapter `src/app/voyages/[slug]/page.tsx` pour enrichir la structure des récits, ou brancher ultérieurement un CMS/MDX.
 4. Ajouter des entrées à `photos` pour étendre la galerie. Les filtres disponibles sont déclarés dans `src/components/gallery.tsx` ; les catégories initiales sont Nature, Montagne et Océan.
-5. Modifier `guides` pour les maquettes d’ebooks. Les concepts boutique se trouvent dans `src/app/boutique/page.tsx`.
+5. Modifier `guides` pour les maquettes d’ebooks. Les destinations des ebooks payants sont définies dans `src/content/ebooks.ts`.
 6. Personnaliser la présentation dans `src/app/a-propos/page.tsx`, puis les textes de l’accueil dans `src/app/page.tsx`.
 7. Adapter les couleurs, espacements et typographies dans les variables de `src/app/globals.css`.
 
@@ -52,7 +52,7 @@ Toutes les données narratives, durées et étapes sont des exemples, pas des it
 
 Le formulaire utilise la validation e-mail du navigateur et affiche un message explicite. Aucune adresse n’est envoyée ou enregistrée ; il ne prétend pas avoir inscrit le visiteur. Pour l’activer, ajouter une route serveur avec validation, protection contre les abus et intégration d’un prestataire. Conserver les clés uniquement côté serveur et adapter la confidentialité au service choisi.
 
-La boutique (`/boutique` et `/boutique/[slug]`) présente les 4 ebooks à l’unité et les 2 packs sans aucun lien externe : lorsque `STRIPE_CHECKOUT_ENABLED=true` et que tous les prérequis sont prêts, les paiements par **CB et PayPal via Stripe Checkout** (en mode TEST par défaut, ou en mode LIVE avec `STRIPE_ALLOW_LIVE=true`), le stockage durable des commandes (`SHOP_DATA_DIR`), la page protégée `/boutique/merci`, le webhook e-mail (SMTP Hostinger ou Resend) avec révocation sur remboursement et le téléchargement sécurisé depuis `EBOOKS_STORAGE_DIR` (hors Git) sont actifs. Voir [docs/GUIDE-MISE-EN-PLACE-BOUTIQUE.md](docs/GUIDE-MISE-EN-PLACE-BOUTIQUE.md) et `npm test`.
+La [boutique EcoVanLife](https://boutique.ecovanlife.fr/) présente les quatre ebooks payants et les deux packs. Les anciennes URL du catalogue et des fiches sont redirigées vers la boutique. Les trois ebooks gratuits restent téléchargeables depuis `/guides`.
 
 ## Déployer chez Hostinger sur une offre Node.js
 

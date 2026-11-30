@@ -1,7 +1,8 @@
+import { shopUrl } from "@/content/ebooks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/ui";
-import { getSupportEmail } from "@/lib/shop-config";
+import { getSupportEmail } from "@/lib/legal-info";
 
 export const metadata: Metadata = {
   title: "Confidentialité",
@@ -17,7 +18,7 @@ export default function ConfidentialitePage() {
       <PageIntro
         eyebrow="VOS DONNÉES"
         title="Politique de confidentialité"
-        description="Comment ecovanlife.fr traite le strict minimum de données nécessaires à la navigation et à la livraison des ebooks."
+        description="Comment ecovanlife.fr traite le strict minimum de données nécessaires à la navigation."
         showDemoNote={false}
       />
       <div className="article-body">
@@ -30,19 +31,9 @@ export default function ConfidentialitePage() {
           entièrement dans votre navigateur sans transmettre vos saisies.
         </p>
 
-        <h2>Commandes, paiements CB / PayPal et livraison PDF</h2>
+        <h2>Boutique EcoVanLife</h2>
         <p>
-          Lors d’un achat sur <Link href="/boutique">/boutique</Link>, le
-          paiement par carte bancaire ou PayPal est traité par{" "}
-          <strong>Stripe Payments Europe Ltd.</strong> EcoVanLife ne stocke
-          aucune donnée bancaire.
-        </p>
-        <p>
-          Un cookie technique strictement nécessaire (<code>HttpOnly</code>,
-          valable 1 heure) protège l’accès à la page de confirmation{" "}
-          <code>/boutique/merci</code>. Votre adresse e-mail sert uniquement à
-          vous transmettre vos liens personnels de téléchargement PDF (valables
-          30 jours) et à assurer le suivi après-vente.
+          La boutique EcoVanLife est accessible sur <Link href={shopUrl}>boutique.ecovanlife.fr</Link>.
         </p>
 
         <h2>Journaux techniques d’hébergement</h2>

@@ -1,3 +1,4 @@
+import { shopUrl } from "@/content/ebooks";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -83,7 +84,7 @@ export default function Page() {
         <p className="demo-note centered">
           Trois PDF gratuits, sans inscription. Retrouvez nos 4 guides complets
           et nos 2 packs dans{" "}
-          <Link href="/boutique" style={{ textDecoration: "underline" }}>
+          <Link href={shopUrl} style={{ textDecoration: "underline" }}>
             la boutique EcoVanLife
           </Link>
           .
