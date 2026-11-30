@@ -1,21 +1,19 @@
 import type { SimulatorSlug } from "@/app/guides/simulators";
 
+export const shopUrl = "https://boutique.ecovanlife.fr/";
+
 export type PaidEbook = {
   kind: "ebook";
   slug: EbookSlug;
-  sku: string;
   title: string;
   subtitle: string;
   price: string;
-  priceCents: number;
   description: string;
   lead: string;
   chapters: readonly string[];
   format: string;
   image: string;
   alt: string;
-  pdfFileName: string;
-  /** Lien interne vers la fiche produit EcoVanLife. */
   href: string;
   relatedSimulators: readonly SimulatorSlug[];
 };
@@ -23,14 +21,11 @@ export type PaidEbook = {
 export type EbookPack = {
   kind: "pack";
   slug: PackSlug;
-  sku: string;
   title: string;
   subtitle: string;
   badge: string;
   price: string;
-  priceCents: number;
   regularPrice: string;
-  regularPriceCents: number;
   savingsLabel: string;
   discountPercent: number;
   description: string;
@@ -40,7 +35,6 @@ export type EbookPack = {
   /** Image principale pour les partages sociaux (Open Graph / Twitter). */
   image: string;
   alt: string;
-  /** Lien interne vers la fiche pack EcoVanLife. */
   href: string;
   relatedSimulators: readonly SimulatorSlug[];
 };
@@ -55,17 +49,19 @@ export type PackSlug = "pack-autonomie-complete" | "integrale-ecovanlife";
 
 export type ShopProductSlug = EbookSlug | PackSlug;
 
+export function shopProductUrl(slug: ShopProductSlug): string {
+  return `${shopUrl}product/${slug}/`;
+}
+
 export type ShopProduct = PaidEbook | EbookPack;
 
 export const paidEbooks: readonly PaidEbook[] = [
   {
     kind: "ebook",
     slug: "voyager-sobrement",
-    sku: "ECO-017",
     title: "Voyager sobrement",
     subtitle: "Sobriété, masse, PTAC et budget réel sur la route",
     price: "19 €",
-    priceCents: 1900,
     description:
       "Manuel illustré pour baisser les kilomètres, les litres et les kilos : mesurer, alléger, stationner, manger, tenir un carnet.",
     lead: "La sobriété n’est pas une esthétique de fourgon vide. C’est un écart mesurable entre ce que le véhicule brûle, ce que vous achetez, et ce dont vous avez besoin pour tenir une saison.",
@@ -79,18 +75,15 @@ export const paidEbooks: readonly PaidEbook[] = [
     format: "PDF illustré sans DRM · téléchargement immédiat",
     image: "/images/ebooks/voyager-sobrement.jpg",
     alt: "Fourgon blanc garé au bord d’un champ au coucher du soleil, couverture de Voyager sobrement",
-    pdfFileName: "voyager-sobrement.pdf",
-    href: "/boutique/voyager-sobrement",
+    href: shopProductUrl("voyager-sobrement"),
     relatedSimulators: ["carburant", "poids", "chauffage"],
   },
   {
     kind: "ebook",
     slug: "gerer-chaque-goutte",
-    sku: "ECO-018",
     title: "Gérer chaque goutte",
     subtitle: "Autonomie en eau potable, filtration et étapes isolées",
     price: "19 €",
-    priceCents: 1900,
     description:
       "Manuel illustré pour tenir 12 à 25 L par personne et par jour : stock propre, filtration, eaux grises, toilettes, gel et canicule.",
     lead: "En fourgon, l’eau pèse 1 kg par litre et raconte si vous pourrez revenir. Ce manuel dimensionne le stock sur trois jours, pas sur la peur.",
@@ -104,18 +97,15 @@ export const paidEbooks: readonly PaidEbook[] = [
     format: "PDF illustré sans DRM · téléchargement immédiat",
     image: "/images/ebooks/gerer-chaque-goutte.jpg",
     alt: "Couverture du guide Gérer chaque goutte",
-    pdfFileName: "gerer-chaque-goutte.pdf",
-    href: "/boutique/gerer-chaque-goutte",
+    href: shopProductUrl("gerer-chaque-goutte"),
     relatedSimulators: ["eau", "poids"],
   },
   {
     kind: "ebook",
     slug: "produire-son-energie",
-    sku: "ECO-019",
     title: "Produire son énergie",
     subtitle: "Bilan Wh/jour, solaire 200–400 Wc, LiFePO4 et 12 V propre",
     price: "19 €",
-    priceCents: 1900,
     description:
       "Manuel illustré : bilan en wattheures par jour, 400 Wc, batterie LiFePO4, installation 12 V, hiver et budget sobre.",
     lead: "On n’achète pas 800 W « pour être tranquille ». On additionne les wattheures, puis on pose le toit, la batterie et les fusibles.",
@@ -129,18 +119,15 @@ export const paidEbooks: readonly PaidEbook[] = [
     format: "PDF illustré sans DRM · téléchargement immédiat",
     image: "/images/ebooks/produire-son-energie.jpg",
     alt: "Couverture du guide Produire son énergie",
-    pdfFileName: "produire-son-energie.pdf",
-    href: "/boutique/produire-son-energie",
+    href: shopProductUrl("produire-son-energie"),
     relatedSimulators: ["electricite", "solaire", "chauffage"],
   },
   {
     kind: "ebook",
     slug: "camp-de-base-nomade",
-    sku: "EBOOK-CAMP-BASE",
     title: "Camp de base nomade",
     subtitle: "Terrain, module bois < 20 m², habitat réversible et hangar partagé",
     price: "29 €",
-    priceCents: 2900,
     description:
       "Manuel illustré pour ancrer un camp de base nomade en France : terrain, module bois, habitat réversible et hangar partagé.",
     lead: "Un ancrage n’est pas un parking. Ce manuel décrit comment choisir un terrain tenable en France, poser un module bois de moins de 20 m², et s’appuyer sur un hangar ou un local partagé sans figer le sol.",
@@ -154,8 +141,7 @@ export const paidEbooks: readonly PaidEbook[] = [
     format: "PDF illustré sans DRM · téléchargement immédiat",
     image: "/images/ebooks/camp-de-base-nomade.jpg",
     alt: "Module bois, fourgon et hangar : camp de base nomade",
-    pdfFileName: "camp-de-base-nomade.pdf",
-    href: "/boutique/camp-de-base-nomade",
+    href: shopProductUrl("camp-de-base-nomade"),
     relatedSimulators: ["solaire", "eau", "electricite"],
   },
 ] as const;
@@ -164,14 +150,11 @@ export const ebookPacks: readonly EbookPack[] = [
   {
     kind: "pack",
     slug: "pack-autonomie-complete",
-    sku: "PACK-AUTONOMIE-3",
     title: "Pack Autonomie Complète",
     subtitle: "3 ebooks essentiels · Énergie, eau et sobriété",
     badge: "−21 % · 12 € d’économie",
     price: "45 €",
-    priceCents: 4500,
     regularPrice: "57 €",
-    regularPriceCents: 5700,
     savingsLabel: "Vous économisez 12 €",
     discountPercent: 21,
     description:
@@ -185,20 +168,17 @@ export const ebookPacks: readonly EbookPack[] = [
     ],
     image: "/images/social/boutique-ecovanlife.jpg",
     alt: "Pack Autonomie Complète : Produire son énergie, Gérer chaque goutte et Voyager sobrement",
-    href: "/boutique/pack-autonomie-complete",
+    href: shopProductUrl("pack-autonomie-complete"),
     relatedSimulators: ["electricite", "solaire", "eau", "carburant", "poids"],
   },
   {
     kind: "pack",
     slug: "integrale-ecovanlife",
-    sku: "PACK-INTEGRALE-4",
     title: "L’Intégrale EcoVanLife",
     subtitle: "4 ebooks complets · De la route au camp de base",
     badge: "Meilleure offre · −24 %",
     price: "65 €",
-    priceCents: 6500,
     regularPrice: "86 €",
-    regularPriceCents: 8600,
     savingsLabel: "Vous économisez 21 €",
     discountPercent: 24,
     description:
@@ -213,7 +193,7 @@ export const ebookPacks: readonly EbookPack[] = [
     ],
     image: "/images/social/boutique-ecovanlife.jpg",
     alt: "L’Intégrale EcoVanLife : les 4 guides illustrés complets",
-    href: "/boutique/integrale-ecovanlife",
+    href: shopProductUrl("integrale-ecovanlife"),
     relatedSimulators: ["electricite", "solaire", "eau", "carburant", "poids", "chauffage"],
   },
 ] as const;
@@ -222,34 +202,3 @@ export const shopProducts: readonly ShopProduct[] = [
   ...paidEbooks,
   ...ebookPacks,
 ];
-
-export function getPaidEbookBySlug(slug: string): PaidEbook | undefined {
-  return paidEbooks.find((ebook) => ebook.slug === slug);
-}
-
-export function getPackBySlug(slug: string): EbookPack | undefined {
-  return ebookPacks.find((pack) => pack.slug === slug);
-}
-
-export function getShopProductBySlug(slug: string): ShopProduct | undefined {
-  return shopProducts.find((product) => product.slug === slug);
-}
-
-export function getIncludedEbooks(product: ShopProduct): PaidEbook[] {
-  if (product.kind === "ebook") {
-    return [product];
-  }
-  return product.includedSlugs
-    .map((slug) => getPaidEbookBySlug(slug))
-    .filter((ebook): ebook is PaidEbook => Boolean(ebook));
-}
-
-export function formatEuroFromCents(amountCents: number): string {
-  const euros = amountCents / 100;
-  return new Intl.NumberFormat("fr-FR", {
-    style: "currency",
-    currency: "EUR",
-    minimumFractionDigits: amountCents % 100 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  }).format(euros);
-}

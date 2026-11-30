@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { shopProductUrl } from "@/content/ebooks";
 import { useRouter } from "next/navigation";
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import {
@@ -685,7 +686,7 @@ export function Heating() {
       </div>
       {heat.batteryWh === 0 && <p className="tool-note" aria-live="polite">Aucune consommation électrique à transférer.</p>}
       <p className="tool-links">
-        <Link href="/boutique/produire-son-energie">Guide Produire son énergie</Link>
+        <Link href={shopProductUrl("produire-son-energie")}>Guide Produire son énergie</Link>
         <Link href="/guides/simulateurs/electricite">Simulateur Électricité 12 V</Link>
       </p>
       <div className="tool-faq">

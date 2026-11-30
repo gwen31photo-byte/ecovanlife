@@ -1,12 +1,11 @@
-import { vanlifeEnabled } from "./features";
+import { shopUrl } from "./ebooks";
 
 export const navigation = [
   { href: "/", label: "Accueil" },
   { href: "/voyages", label: "Voyages" },
-  ...(vanlifeEnabled ? [{ href: "/vanlife", label: "Vanlife" }] : []),
   { href: "/photos", label: "Photos" },
   { href: "/guides", label: "Guides & Ebooks" },
-  { href: "/boutique", label: "Boutique" },
+  { href: shopUrl, label: "Boutique" },
   { href: "/a-propos", label: "À propos" },
 ];
 export type Adventure = {

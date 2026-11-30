@@ -1,28 +1,21 @@
 import type { NextConfig } from "next";
+import { shopProducts, shopUrl } from "./src/content/ebooks";
 import { vanlifeEnabled } from "./src/content/features";
 
 const config: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
-  serverExternalPackages: ["stripe", "nodemailer"],
   async redirects() {
-    return vanlifeEnabled
-      ? []
-      : [{ source: "/vanlife", destination: "/", permanent: false }];
-  },
-  async headers() {
     return [
-      {
-        source: "/boutique/merci",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "private, no-store, no-cache, must-revalidate",
-          },
-          { key: "Referrer-Policy", value: "no-referrer" },
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
-        ],
-      },
+      { source: "/boutique", destination: shopUrl, permanent: true },
+      ...shopProducts.map(({ slug, href }) => ({
+        source: `/boutique/${slug}`,
+        destination: href,
+        permanent: true,
+      })),
+      ...(vanlifeEnabled
+        ? []
+        : [{ source: "/vanlife", destination: "/", permanent: false }]),
     ];
   },
 };

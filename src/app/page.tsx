@@ -10,7 +10,7 @@ import { photographs } from "./photos/catalog";
 import { newsletterEnabled, vanlifeEnabled } from "@/content/features";
 import { siteUrl } from "@/content/site";
 import { freeEbooks } from "@/content/free-ebooks";
-import { paidEbooks } from "@/content/ebooks";
+import { paidEbooks, shopUrl } from "@/content/ebooks";
 import styles from "./home-ebooks.module.css";
 
 const title = "EcoVanLife — Voyages en van, carnets de route et photographies";
@@ -222,7 +222,7 @@ export default function Home() {
               Des guides illustrés pour voyager plus sobrement, gérer l’eau,
               produire votre énergie et aménager un camp de base.
             </p>
-            <TextLink href="/boutique">Découvrir la boutique</TextLink>
+            <TextLink href={shopUrl}>Découvrir la boutique</TextLink>
           </div>
         </div>
       </section>
