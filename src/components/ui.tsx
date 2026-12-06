@@ -2,7 +2,7 @@ import { shopUrl } from "@/content/ebooks";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { adventures, guides, navigation, type Adventure } from "@/content/site";
+import { guides, navigation, publishedAdventures, type Adventure } from "@/content/site";
 import { newsletterEnabled } from "@/content/features";
 export function TextLink({
   href,
@@ -46,7 +46,7 @@ export function AdventureCard({ adventure }: { adventure: Adventure }) {
 export function AdventureGrid() {
   return (
     <div className="adventure-grid">
-      {adventures.map((a) => (
+      {publishedAdventures.map((a) => (
         <AdventureCard key={a.slug} adventure={a} />
       ))}
     </div>

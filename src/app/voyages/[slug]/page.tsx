@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { adventures } from "@/content/site";
+import { publishedAdventures } from "@/content/site";
 import { TextLink } from "@/components/ui";
 export function generateStaticParams() {
-  return adventures.map((a) => ({ slug: a.slug }));
+  return publishedAdventures.map((a) => ({ slug: a.slug }));
 }
 export const dynamicParams = false;
 export async function generateMetadata({
@@ -12,14 +12,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const a = adventures.find((a) => a.slug === slug);
+  const a = publishedAdventures.find((a) => a.slug === slug);
+  if (!a) notFound();
   return {
-    title: a?.title ?? "Voyage introuvable",
-    description: a?.description,
+    title: a.title,
+    description: a.description,
     alternates: { canonical: `/voyages/${slug}` },
-    ...(["dolomites", "cote-sauvage", "norvege"].includes(slug)
-      ? { robots: { index: false, follow: true } }
-      : {}),
+    robots: { index: false, follow: true },
   };
 }
 export default async function Page({
@@ -28,7 +27,7 @@ export default async function Page({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const a = adventures.find((a) => a.slug === slug);
+  const a = publishedAdventures.find((a) => a.slug === slug);
   if (!a) notFound();
   return (
     <article>

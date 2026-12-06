@@ -10,6 +10,7 @@ export const navigation = [
 ];
 export type Adventure = {
   slug: string;
+  published: boolean;
   title: string;
   region: string;
   category: string;
@@ -22,6 +23,7 @@ export type Adventure = {
 export const adventures: Adventure[] = [
   {
     slug: "dolomites",
+    published: false,
     title: "Les Dolomites, au-delà des sommets",
     region: "ITALIE",
     category: "Road trip",
@@ -38,6 +40,7 @@ export const adventures: Adventure[] = [
   },
   {
     slug: "cote-sauvage",
+    published: false,
     title: "La Bretagne, au rythme des marées",
     region: "FRANCE",
     category: "Échappée nature",
@@ -54,6 +57,7 @@ export const adventures: Adventure[] = [
   },
   {
     slug: "norvege",
+    published: false,
     title: "La Norvège, la liberté plein nord",
     region: "NORVÈGE",
     category: "Voyage en van",
@@ -69,6 +73,7 @@ export const adventures: Adventure[] = [
     ],
   },
 ];
+export const publishedAdventures = adventures.filter(({ published }) => published);
 export const photos = [
   {
     src: "/images/coast.jpg",
