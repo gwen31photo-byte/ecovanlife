@@ -1,0 +1,54 @@
+.detour {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-block: clamp(48px, 7vw, 96px);
+}
+
+.detour h1 {
+  margin-bottom: 20px;
+  font-size: clamp(36px, 4.5vw, 64px);
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 38ch;
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.65;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.links a {
+  min-height: 44px;
+  max-width: 100%;
+  gap: 12px;
+  font-size: 0.875rem;
+  white-space: normal;
+}
+
+.links svg {
+  flex-shrink: 0;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .detour {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
