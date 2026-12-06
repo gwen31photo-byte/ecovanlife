@@ -110,11 +110,36 @@ import saintMarinTourRemparts from "../../../../public/images/voyages/de-toulous
 import modeneArriveeAireCampingCar from "../../../../public/images/voyages/de-toulouse-a-litalie/modene-arrivee-aire-camping-car.jpg";
 import modeneVanSoiree from "../../../../public/images/voyages/de-toulouse-a-litalie/modene-van-soiree.jpg";
 
+const title = "De Toulouse à l’Italie";
+const description =
+  "De Monaco aux Cinque Terre, de Florence à Venise, puis des grands lacs aux Alpes : 15 jours et 14 nuits sur les routes, au rythme de notre van.";
+const canonical = "/voyages/de-toulouse-a-l-italie";
+const shareImage = {
+  url: "/images/social/de-toulouse-a-l-italie.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Maisons colorées des Cinque Terre sur une falaise au-dessus de la mer.",
+};
+
 export const metadata: Metadata = {
-  title: "De Toulouse à l’Italie",
-  description:
-    "De Monaco aux Cinque Terre, de Florence à Venise, puis des grands lacs aux Alpes : 15 jours et 14 nuits sur les routes, au rythme de notre van.",
-  alternates: { canonical: "/voyages/de-toulouse-a-l-italie" },
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    title: `${title} | EcoVanLife`,
+    description,
+    url: canonical,
+    siteName: "EcoVanLife",
+    locale: "fr_FR",
+    type: "website",
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} | EcoVanLife`,
+    description,
+    images: [shareImage],
+  },
 };
 
 // Local photographs are detected at build time. Rebuild after adding the originals.

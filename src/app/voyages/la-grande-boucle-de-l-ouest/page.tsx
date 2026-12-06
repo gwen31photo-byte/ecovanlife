@@ -18,11 +18,36 @@ import ChenonceauChapter from "./chenonceau-chapter";
 import PremiersKilometresChapter from "./premiers-kilometres-chapter";
 import styles from "./page.module.css";
 
+const title = "La grande boucle de l’Ouest";
+const description =
+  "Notre road trip en van dans l'Ouest de la France : dune du Pilat, côte atlantique, Puy du Fou, Mont-Saint-Michel et plages du Débarquement.";
+const canonical = "/voyages/la-grande-boucle-de-l-ouest";
+const shareImage = {
+  url: "/images/social/la-grande-boucle-de-l-ouest.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Falaises de Meschers-sur-Gironde, avec leurs cavités et passerelles au-dessus de l’estuaire.",
+};
+
 export const metadata: Metadata = {
-  title: "La grande boucle de l’Ouest",
-  description:
-    "Notre road trip en van dans l'Ouest de la France : dune du Pilat, côte atlantique, Puy du Fou, Mont-Saint-Michel et plages du Débarquement.",
-  alternates: { canonical: "/voyages/la-grande-boucle-de-l-ouest" },
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    title: `${title} | EcoVanLife`,
+    description,
+    url: canonical,
+    siteName: "EcoVanLife",
+    locale: "fr_FR",
+    type: "website",
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} | EcoVanLife`,
+    description,
+    images: [shareImage],
+  },
 };
 
 export default function OuestFrancePage() {
