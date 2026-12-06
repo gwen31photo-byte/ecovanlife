@@ -4,7 +4,7 @@ export const roadTrips = [
     href: "/voyages/la-grande-boucle-de-l-ouest",
     region: "France",
     category: "Road trip",
-    duration: "17 jours",
+    duration: "16 jours",
     country: "France",
     description:
       "De l’Atlantique à la Normandie, entre océan, patrimoine et détours imprévus.",
@@ -20,7 +20,7 @@ export const roadTrips = [
     duration: "15 jours",
     country: "France — Italie",
     description:
-      "Des routes du Sud aux villes italiennes, en passant par la Méditerranée : plusieurs semaines au rythme du van.",
+      "Des routes du Sud aux villes italiennes, en passant par la Méditerranée : 15 jours et 14 nuits au rythme du van.",
     image: "/images/voyages/de-toulouse-a-litalie/cinque-terre-arrivee-cote.jpg",
     alt: "Maisons colorées des Cinque Terre sur une falaise au-dessus de la mer",
   },

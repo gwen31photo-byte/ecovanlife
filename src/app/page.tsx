@@ -69,7 +69,7 @@ export default function Home() {
       <section className="hero">
         <Image
           src="/images/van-hero.jpg"
-          alt="Sommets majestueux dans la lumière, invitation au voyage"
+          alt="Merlou, notre Volkswagen T4 rouge et blanc, sur une route bordée de prairies et de bois."
           fill
           priority
           sizes="100vw"
@@ -96,7 +96,6 @@ export default function Home() {
           <a href="#aventures">
             <ArrowDown size={16} /> L’AVENTURE COMMENCE ICI
           </a>
-          <span>PHOTOGRAPHIE D’ILLUSTRATION</span>
         </div>
         <span className="hero-side">PRENDRE LA ROUTE · SE SENTIR VIVANT</span>
       </section>
