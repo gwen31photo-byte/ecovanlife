@@ -1,0 +1,113 @@
+.story {
+  width: min(1040px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-bottom: clamp(56px, 8vw, 104px);
+}
+
+.story img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chapter {
+  margin-top: clamp(56px, 9vw, 112px);
+}
+
+.prose {
+  max-width: 65ch;
+  margin-inline: auto;
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.archive,
+.merlou,
+.photography {
+  display: grid;
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+}
+
+.archive {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  margin-block: clamp(28px, 5vw, 60px);
+}
+
+.archive figure {
+  margin: 0;
+}
+
+.archive figcaption {
+  max-width: 54ch;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.merlou {
+  grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
+  max-width: 880px;
+  margin: clamp(28px, 5vw, 60px) auto 0;
+}
+
+.landscapes {
+  display: grid;
+  gap: clamp(14px, 2vw, 24px);
+}
+
+.photography {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+}
+
+.origin {
+  padding: clamp(24px, 5vw, 64px);
+  background: var(--sand);
+}
+
+.planet {
+  padding-inline-start: clamp(14px, 3vw, 24px);
+  border-inline-start: 2px solid var(--rust);
+  color: var(--ink);
+  font-size: 1.15em;
+}
+
+.prose + img {
+  margin-top: clamp(28px, 5vw, 60px);
+}
+
+.photography .prose + img {
+  margin-top: 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 32px;
+  margin-top: 28px;
+}
+
+@media (max-width: 700px) {
+  .archive,
+  .merlou,
+  .photography {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .merlou > img {
+    width: min(100%, 360px);
+    justify-self: center;
+  }
+
+  .links {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
