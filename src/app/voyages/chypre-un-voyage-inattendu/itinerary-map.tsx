@@ -7,7 +7,7 @@ import local from "./itinerary-map.module.css";
 import MobileItinerary from "./mobile-itinerary";
 import { countries } from "./trip-map-geography";
 import styles from "../la-grande-boucle-de-l-ouest/itinerary-map.module.css";
-import { points, regions, stops, routeSegments } from "./itinerary-data";
+import { points, regions, stops, routeSegments, cyprusSteps } from "./itinerary-data";
 const chronology = stops;
 
 export default function ItineraryMap() {
@@ -70,6 +70,14 @@ export default function ItineraryMap() {
           setView(view === "overview" ? "cyprus" : "overview");
         }}>{view === "overview" ? "🔎 Explorer Chypre" : "← Vue générale"}</button>
       </div>
+      <nav className={local.chapterIndex} aria-label="Sommaire du carnet">
+        <ol>
+          <li><a href="#etape-1-title" onClick={jumpToStep}>01 · Manchester</a></li>
+          {cyprusSteps.map((step) => <li key={step.key}>
+            <a href={`#${step.anchor}`} onClick={jumpToStep}>{step.chapter} · {step.title}</a>
+          </li>)}
+        </ol>
+      </nav>
       <div id="chypre-map-view">
         {view === "cyprus" ? <CyprusItinerary onNavigate={jumpToStep} /> : <div className={local.overview}>
           <div className={styles.frame} onKeyDown={(event) => {

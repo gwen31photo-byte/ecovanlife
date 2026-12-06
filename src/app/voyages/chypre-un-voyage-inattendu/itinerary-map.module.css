@@ -70,3 +70,59 @@
 @media (prefers-reduced-motion: reduce) {
   .overview, .detail { animation: none; }
 }
+
+.island .walking {
+  stroke: #176f98;
+  stroke-width: 4;
+  stroke-dasharray: 1 1;
+}
+
+:is([data-place="saint-nicolas-des-chats"], [data-place="my-mall"]) .paphos {
+  left: -22px;
+  transform: none;
+}
+
+:is([data-place="saint-nicolas-des-chats"], [data-place="my-mall"]) .pin {
+  position: absolute;
+  left: 15px;
+}
+
+[data-place="saint-nicolas-des-chats"] .paphos { top: 0; }
+[data-place="saint-nicolas-des-chats"] .pin { top: -7.5px; }
+[data-place="saint-nicolas-des-chats"] .pinLabel {
+  top: 13px;
+  left: 22px;
+  transform: translateX(-50%);
+}
+
+[data-place="my-mall"] .paphos { bottom: 0; }
+[data-place="my-mall"] .pin { bottom: -7.5px; }
+[data-place="my-mall"] .pinLabel {
+  top: auto;
+  bottom: 11px;
+  left: 23px;
+}
+
+.chapterIndex ol {
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  list-style: none;
+  font-size: 13px;
+}
+
+.walkingDetail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #176f98;
+}
+
+.walkingDetail svg { fill: currentColor; }
+.walkingPreview { stroke: currentColor; stroke-width: .13; stroke-dasharray: .3 .2; }
+
+@media (max-width: 700px) {
+  .chapterIndex ol { display: grid; }
+}

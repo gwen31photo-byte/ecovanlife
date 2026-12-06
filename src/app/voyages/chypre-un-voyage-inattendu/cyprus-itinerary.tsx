@@ -12,6 +12,9 @@ export default function CyprusItinerary({ onNavigate }: {
   const pin = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
 
+  const hotel = cyprusPlaces.find((place) => place.key === "carina-hotel")!.position;
+  const beach = cyprusPlaces.find((place) => place.key === "nissi-beach")!.position;
+
   function closePanel() {
     setSelectedPlace(null);
     pin.current?.focus({ preventScroll: true });
@@ -28,7 +31,7 @@ export default function CyprusItinerary({ onNavigate }: {
       <div className={styles.islandCanvas}>
         <svg viewBox="0 0 900 562.5" className={styles.island} role="img" aria-labelledby="cyprus-detail-title cyprus-detail-description">
           <title id="cyprus-detail-title">Notre séjour à Chypre</title>
-          <desc id="cyprus-detail-description">Les repères ouvrent le récit de Paphos, de Cape Aspro, du monastère de Kykkos et de Throni. Les flèches indiquent les liaisons schématiques de Paphos vers Cape Aspro et vers Kykkos.</desc>
+          <desc id="cyprus-detail-description">Les repères ouvrent le récit. Les flèches indiquent les liaisons schématiques, dont les haltes entre Paphos et Ayia Napa. Le pointillé bleu indique la promenade à pied jusqu’à Nissi Beach.</desc>
           <defs>
             <marker id="cyprus-transfer-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
               <path d="M2 2L7 5L2 8" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -40,9 +43,9 @@ export default function CyprusItinerary({ onNavigate }: {
               const from = cyprusPlaces.find((place) => place.key === transfer.from)!.position;
               const to = cyprusPlaces.find((place) => place.key === transfer.to)!.position;
               // Terminer la flèche avant le repère, pour garder le sens visible.
-              return <path key={transfer.key} data-transfer={transfer.key}
+              return <path key={transfer.key} data-transfer={transfer.key} className={transfer.walking ? styles.walking : undefined}
                 d={`M${from.x},${from.y}L${from.x + (to.x - from.x) * 0.7},${from.y + (to.y - from.y) * 0.7}L${to.x},${to.y}`}
-                markerMid="url(#cyprus-transfer-arrow)" />;
+                markerMid={transfer.walking ? undefined : "url(#cyprus-transfer-arrow)"} />;
             })}
           </g>
           <g aria-hidden="true">
@@ -50,7 +53,7 @@ export default function CyprusItinerary({ onNavigate }: {
             <text x="490" y="520" className={styles.sea}>Méditerranée</text>
           </g>
         </svg>
-        {cyprusPlaces.map((place) => {
+        {cyprusPlaces.filter((place) => place.key !== "nissi-beach").map((place) => {
           const directLink = place.key === "kykkos" || place.key === "throni"
             ? cyprusPanelLinks.find((link) => link.placeKey === place.key)
             : undefined;
@@ -66,7 +69,7 @@ export default function CyprusItinerary({ onNavigate }: {
                 requestAnimationFrame(() => panel.current?.focus({ preventScroll: true }));
               }}>
               <span className={styles.pin} aria-hidden="true" />
-              {!directLink && <span className={styles.pinLabel}>{place.name}</span>}
+              {!directLink && <span className={styles.pinLabel}>{place.key === "carina-hotel" ? "Ayia Napa" : place.name}</span>}
             </button>
             {directLink && <a className={styles.pinLabel} href={`#${directLink.anchor}`} onClick={onNavigate}>{place.name}</a>}
           </div>;
@@ -93,6 +96,16 @@ export default function CyprusItinerary({ onNavigate }: {
       </div>}
     </div>
     <div className={styles.detailCaption}>
+      <div className={styles.walkingDetail}>
+        <svg viewBox={`${beach.x - 1} ${beach.y - 1} ${hotel.x - beach.x + 2} 2`} width="92" height="32"
+          role="img" aria-label="Liaison piétonne schématique du Carina Hotel Apartment à Nissi Beach">
+          <path d={`M${hotel.x},${hotel.y}L${beach.x},${beach.y}`} className={styles.walkingPreview} />
+          <circle cx={hotel.x} cy={hotel.y} r=".18" />
+          <circle cx={beach.x} cy={beach.y} r=".18" />
+        </svg>
+        <span>Carina Hotel Apartment → Nissi Beach</span>
+      </div>
+      <p>Étape 05 · Flèches : liaisons en voiture. Pointillé bleu : promenade à pied jusqu’à Nissi Beach. Liaisons schématiques.</p>
       <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Fond : Natural Earth · 1:10m</a>
     </div>
   </div>;

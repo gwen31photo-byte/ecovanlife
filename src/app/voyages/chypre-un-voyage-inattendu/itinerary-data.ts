@@ -62,6 +62,15 @@ export const cyprusSteps: CyprusStep[] = [{
   additionalPlaceKeys: ["throni"],
   title: "Kykkos, un monastère aux mille couleurs",
   anchor: "etape-4-title",
+}, {
+  key: "etape-05",
+  chapter: "05",
+  date: "2026-04-26",
+  dateLabel: "26 avril 2026",
+  placeKey: "carina-hotel",
+  additionalPlaceKeys: ["paphos", "saint-nicolas-des-chats", "my-mall"],
+  title: "Des petits chats aux lumières d’Ayia Napa",
+  anchor: "etape-5-header",
 }];
 // Aucun trajet routier ou sentier précis représenté sans tracé documenté.
 
@@ -75,6 +84,10 @@ export const cyprusPlaces = [
   { key: "cape-aspro", name: "Cape Aspro", longitude: 32.72, latitude: 34.64, position: { x: 201.5, y: 469.744 }, description: "Repère général du secteur côtier de Cape Aspro, près de Pissouri. Il ne désigne ni notre plage exacte ni un départ de randonnée." },
   { key: "kykkos", name: "Monastère de Kykkos", longitude: 32.741299, latitude: 34.98334, position: { x: 208.422, y: 333.834 } },
   { key: "throni", name: "Throni", longitude: 32.73117, latitude: 34.98248, position: { x: 205.130, y: 334.176 } },
+  { key: "saint-nicolas-des-chats", name: "Monastère Saint-Nicolas-des-Chats", longitude: 32.987017, latitude: 34.599653, position: { x: 288.281, y: 485.678 }, source: "https://www.visitcyprus.com/discover-cyprus/rural/sites-monuments/agios-nikolaos-ton-gaton-convent-st-nicholas-of-the-cats-convent-2/" },
+  { key: "my-mall", name: "MY MALL de Limassol", longitude: 32.99703, latitude: 34.65274, position: { x: 291.535, y: 464.711 }, source: "https://mapcarta.com/W24158409" },
+  { key: "carina-hotel", name: "Carina Hotel Apartment", longitude: 33.982628, latitude: 34.988705, position: { x: 611.854, y: 331.706 }, source: "https://hotelcarinaapartmentsayianapa.cy-hotels.net/en/" },
+  { key: "nissi-beach", name: "Nissi Beach", longitude: 33.9712, latitude: 34.98829, position: { x: 608.140, y: 331.871 }, source: "https://www.visitcyprus.com/discover-cyprus/sun-sea/beaches/nissi-beach-blue-flag/" },
 ];
 
 // Visites regroupées dans les panneaux : les trois sites de Paphos ne sont séparés
@@ -127,7 +140,17 @@ export const cyprusVisits = [
 
 // Liaison entre les repères généraux existants : jamais un itinéraire GPS.
 // Les deux vues utilisent les mêmes extrémités et la même légende.
-export const cyprusTransfers = [{
+type CyprusTransfer = {
+  key: string;
+  stepKey: string;
+  from: string;
+  to: string;
+  label: string;
+  note: string;
+  walking?: boolean;
+};
+
+export const cyprusTransfers: CyprusTransfer[] = [{
   key: "paphos-cape-aspro", stepKey: "etape-03", from: "paphos", to: "cape-aspro",
   label: "Paphos → Cape Aspro · l’après-midi",
   note: "Liaison schématique entre les secteurs, sans tracé routier ni itinéraire de randonnée.",
@@ -135,12 +158,30 @@ export const cyprusTransfers = [{
   key: "paphos-kykkos", stepKey: "etape-04", from: "paphos", to: "kykkos",
   label: "Paphos → Kykkos · étape 04",
   note: "Liaison schématique entre Paphos et le secteur de Kykkos et Throni.",
+}, {
+  key: "paphos-saint-nicolas-des-chats", stepKey: "etape-05", from: "paphos", to: "saint-nicolas-des-chats",
+  label: "Paphos → Monastère Saint-Nicolas-des-Chats", note: "Liaison automobile schématique.",
+}, {
+  key: "saint-nicolas-des-chats-my-mall", stepKey: "etape-05", from: "saint-nicolas-des-chats", to: "my-mall",
+  label: "Monastère Saint-Nicolas-des-Chats → MY MALL", note: "Liaison automobile schématique.",
+}, {
+  key: "my-mall-carina-hotel", stepKey: "etape-05", from: "my-mall", to: "carina-hotel",
+  label: "MY MALL → Carina Hotel Apartment", note: "Liaison automobile schématique.",
+}, {
+  key: "carina-hotel-nissi-beach", stepKey: "etape-05", from: "carina-hotel", to: "nissi-beach",
+  label: "Carina Hotel Apartment → Nissi Beach", note: "Liaison piétonne schématique.", walking: true,
 }];
 
 // Libellés compacts communs aux encadrés de l’île et aux rubriques mobiles.
 // Réutiliser les ancres du récit et les numéros d’étapes existants.
 export const cyprusPanelLinks = [
   { key: "paphos-arrival", placeKey: "paphos", label: "02 · Arrivée à Paphos", anchor: cyprusSteps.find((step) => step.key === "etape-02")!.anchor },
+  { key: "etape-05-depart", placeKey: "paphos", label: "05 · Des petits chats aux lumières d’Ayia Napa", anchor: "etape-5-header" },
+  { key: "etape-05-monastere", placeKey: "saint-nicolas-des-chats", label: "05 · Le monastère Saint-Nicolas-des-Chats", anchor: "saint-nicolas-des-chats-title" },
+  { key: "etape-05-limassol", placeKey: "my-mall", label: "05 · Le MY MALL de Limassol", anchor: "my-mall-title" },
+  { key: "etape-05-ayia-napa", placeKey: "carina-hotel", label: "05 · Des petits chats aux lumières d’Ayia Napa", anchor: "etape-5-header" },
+  { key: "etape-05-littoral", placeKey: "carina-hotel", label: "05 · Nos premiers pas à Ayia Napa", anchor: "littoral-ayia-napa-title" },
+  { key: "etape-05-nissi", placeKey: "carina-hotel", label: "05 · La promenade à pied jusqu’à Nissi Beach", anchor: "nissi-beach" },
   ...cyprusVisits.map((visit) => {
     const step = cyprusSteps.find((item) => item.key === visit.stepKey)!;
     return { key: visit.key, placeKey: visit.placeKey, label: `${step.chapter} · ${visit.mapLabel}`, anchor: visit.anchor };
@@ -151,5 +192,5 @@ export const mobileRegions = [
     name: region.name,
     links: stops.filter((stop) => region.keys.includes(stop.key)).map((stop) => ({ key: stop.key, label: `${stop.chapter} · ${stop.name}`, anchor: stop.anchor })),
   })),
-  ...cyprusPlaces.map((place) => ({ name: place.name, links: cyprusPanelLinks.filter((link) => link.placeKey === place.key) })),
+  ...cyprusPlaces.filter((place) => place.key !== "nissi-beach").map((place) => ({ name: place.name, links: cyprusPanelLinks.filter((link) => link.placeKey === place.key) })),
 ];
