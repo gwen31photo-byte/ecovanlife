@@ -23,14 +23,6 @@ export default function AyiaNapaChapter() {
       </div>
     </header>
 
-    <nav className={styles.dayNav} aria-label="Les moments de l’étape 05">
-      <a href="#etape-4-title">← Étape 04</a>
-      <a href="#saint-nicolas-des-chats-title">Le monastère</a>
-      <a href="#my-mall-title">Limassol</a>
-      <a href="#littoral-ayia-napa-title">Le littoral</a>
-      <a href="#ayia-napa-illuminations-title">Ayia Napa de nuit</a>
-    </nav>
-
     <div className={`${journal.prose} ${chapter.text}`}>
       <p>Il est temps pour nous de quitter Paphos et de prendre la direction d’Ayia Napa, où nous attend notre prochain hébergement. Mais avant de rejoindre l’autre côté de l’île, nous avons prévu quelques arrêts en chemin, dont un qui devrait tout particulièrement faire plaisir à notre fille.</p>
     </div>

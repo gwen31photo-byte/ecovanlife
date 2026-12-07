@@ -33,13 +33,6 @@ export default function KykkosChapter() {
       </div>
     </header>
 
-    <nav className={styles.dayNav} aria-label="Les moments de l’étape 04">
-      <a href="#etape-3-title">← Étape 03</a>
-      <a href="#kykkos-title">Le monastère</a>
-      <a href="#throni-title">Throni</a>
-      <a href="#retour-paphos-title">Retour à Paphos</a>
-    </nav>
-
     <section className={chapter.sequence} aria-labelledby="depart-kykkos-title">
       <div className={`${journal.prose} ${chapter.text}`}>
         <h3 id="depart-kykkos-title">Tout a commencé à Fonsorbes</h3>

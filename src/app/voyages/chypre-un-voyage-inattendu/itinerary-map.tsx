@@ -78,14 +78,14 @@ export default function ItineraryMap() {
           </li>)}
         </ol>
       </nav>
-      <div id="chypre-map-view">
+      <div id="chypre-map-view" className={local.mapView}>
         {view === "cyprus" ? <CyprusItinerary onNavigate={jumpToStep} /> : <div className={local.overview}>
           <div className={styles.frame} onKeyDown={(event) => {
             if (event.key === "Escape" && selection) { event.preventDefault(); closePanel(); }
           }}>
             <svg preserveAspectRatio="none" viewBox="250 100 1200 750" className={styles.svg} role="img" aria-labelledby="chypre-map-title chypre-map-description">
               <title id="chypre-map-title">De Toulouse à Paphos, en passant par Manchester</title>
-              <desc id="chypre-map-description">Liaisons aériennes indicatives de Toulouse à Manchester, puis à Paphos. Toulouse et Manchester ouvrent les liens vers le récit ; Paphos ouvre la carte détaillée de Chypre, avec Cape Aspro, le monastère de Kykkos et Throni.</desc>
+              <desc id="chypre-map-description">Liaisons aériennes indicatives de Toulouse à Manchester, puis à Paphos. Toulouse mène directement au récit et Manchester propose deux passages ; Paphos ouvre la carte détaillée de Chypre, avec Cape Aspro, le monastère de Kykkos et Throni.</desc>
               <defs>
                 <marker id="chypre-map-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
                   <path d="M2 2L7 5L2 8" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -107,9 +107,19 @@ export default function ItineraryMap() {
             </svg>
             {regions.map((region) => {
               const point = points.find((point) => point.key === region.point)!;
-              return <button key={region.name} type="button"
-                className={`${styles.landmark} ${region.side === "left" ? styles.labelLeft : styles.labelRight}`}
-                style={{ left: `${(point.x - 250) / 12}%`, top: `${(point.y - 100) / 7.5}%` }}
+              const className = `${styles.landmark} ${region.side === "left" ? styles.labelLeft : styles.labelRight}`;
+              const position = { left: `${(point.x - 250) / 12}%`, top: `${(point.y - 100) / 7.5}%` };
+              const links = stops.filter((stop) => region.keys.includes(stop.key));
+              const opensIsland = region.point === "paphos";
+              const marker = <><span className={styles.pin} aria-hidden="true" />
+                <span className={`${styles.landmarkLabel} ${opensIsland ? local.zoomLabel : ""}`}>
+                  {region.name}{opensIsland && <span className={local.zoomIcon} aria-hidden="true">🔎</span>}
+                </span></>;
+              if (!opensIsland && links.length === 1) {
+                return <a key={region.name} className={`${className} ${local.directMarker}`} style={position}
+                  href={`#${links[0].anchor}`} onClick={jumpToStep}>{marker}</a>;
+              }
+              return <button key={region.name} type="button" className={className} style={position}
                 aria-label={region.point === "paphos" ? "Paphos : explorer Chypre" : `${region.name} : voir les lieux et les étapes`}
                 aria-expanded={region.point === "paphos" ? undefined : selection === region}
                 aria-controls={region.point === "paphos" ? "chypre-map-view" : selection === region ? "chypre-place-panel" : undefined}
@@ -123,7 +133,7 @@ export default function ItineraryMap() {
                   returnFocus.current = event.currentTarget;
                   setSelection(region);
                   requestAnimationFrame(() => panel.current?.focus({ preventScroll: true }));
-                }}><span className={styles.pin} aria-hidden="true" /><span className={`${styles.landmarkLabel} ${region.point === "paphos" ? local.zoomLabel : ""}`}>{region.name}{region.point === "paphos" && <span className={local.zoomIcon} aria-hidden="true">🔎</span>}</span></button>;
+                }}>{marker}</button>;
             })}
             {selection && <div className={styles.overlay} onClick={(event) => { if (event.target === event.currentTarget) closePanel(); }}>
               <div id="chypre-place-panel" ref={panel} tabIndex={-1} role="dialog" aria-labelledby="chypre-place-title" className={styles.panel}>
@@ -146,9 +156,9 @@ export default function ItineraryMap() {
           <div className={styles.caption}>
             <a href="https://www.naturalearthdata.com/" className={styles.credit} target="_blank" rel="noreferrer">Fond : Natural Earth</a>
           </div>
-          <MobileItinerary onNavigate={jumpToStep} />
         </div>}
       </div>
+      <MobileItinerary onNavigate={jumpToStep} />
     </div>
   );
 }

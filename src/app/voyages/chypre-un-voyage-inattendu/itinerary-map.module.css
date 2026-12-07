@@ -25,8 +25,8 @@
   height: 22px;
   transform: none;
 }
-[data-place="kykkos"] .paphos { top: 0; right: -5px; }
-[data-place="throni"] .paphos { bottom: -4px; right: -5px; width: 56px; height: 16px; }
+[data-place="kykkos"] .paphos { top: -0.5px; left: -0.5px; }
+[data-place="throni"] .paphos { bottom: -4px; right: -0.5px; width: 56px; height: 16px; }
 :is([data-place="kykkos"], [data-place="throni"]) .pin {
   position: absolute;
   right: 0;
@@ -35,12 +35,12 @@
   border-width: 2px;
   pointer-events: none;
 }
-[data-place="kykkos"] .pin { top: -5px; }
-[data-place="throni"] .pin { bottom: -1px; }
-[data-place="kykkos"] .pinLabel { left: 9px; top: -15px; }
-[data-place="throni"] .pinLabel { left: 0; top: -40px; transform: translateX(-50%); }
+[data-place="kykkos"] .pin { top: -4.5px; left: -4.5px; right: auto; }
+[data-place="throni"] .pin { bottom: -1px; right: -4.5px; }
+[data-place="kykkos"] .pinLabel { left: 9.5px; top: -14.5px; }
+[data-place="throni"] .pinLabel { left: 55.5px; top: -28px; transform: translateX(-50%); }
 .paphos:focus-visible .pinLabel { outline: 2px solid var(--rust); outline-offset: 2px; }
-.paphos:hover .pinLabel, a.pinLabel:hover { background: #205c38; color: white; }
+.paphos:hover .pinLabel { background: #205c38; color: white; }
 .detailCaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 14px; color: var(--muted); font-size: 12px; }
 .detailCaption p { margin: 0; }
 .detailCaption a { color: inherit; font-size: 11px; }
@@ -48,24 +48,19 @@
 .zoomIcon { display: block; flex-shrink: 0; font-size: 16px; line-height: 1; }
 .detailOverlay { z-index: 1; }
 .stepPanel { max-height: 100%; overflow-y: auto; overscroll-behavior: contain; }
-.stepPanel .compactLinks:has(> li:only-child) { grid-template-columns: minmax(0, 1fr); }
+.map a.directRegion { display: flex; flex-direction: row; align-items: center; gap: 10px; min-height: 64px; padding: 12px 2px; color: #205c38; text-decoration: none; }
+.map :is(a.paphos, .directMarker) { text-decoration: none; }
 .mobileNavigation li a { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
 .map button:focus-visible, .map a:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; border-radius: 5px; }
 @keyframes reveal { from { opacity: .35; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
+@media (max-width: 800px) {
+  [data-place="cape-aspro"] .pinLabel { left: auto; right: 17px; top: 10px; }
+}
 @media (min-width: 601px) and (max-width: 800px) {
   .detailFrame { height: 460px; aspect-ratio: auto; }
 }
 @media (max-width: 600px) {
-  .toolbar { flex-wrap: wrap; }
-  .detailFrame { aspect-ratio: auto; min-height: 320px; }
-  .detailOverlay { padding: 12px; }
-  .stepPanel { padding: 14px 16px; }
-  .stepPanel .compactLinks { grid-template-columns: minmax(0, 1fr); }
-  .islandName { font-size: 27px; }
-  .sea { font-size: 25px; }
-  .pinLabel { font-size: 13px; }
-  [data-place="paphos"] .pinLabel { left: 0; top: -20px; }
-  [data-place="cape-aspro"] .pinLabel { left: 26px; top: 28px; }
+  .toolbar, .chapterIndex, .mapView { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .overview, .detail { animation: none; }

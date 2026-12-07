@@ -179,7 +179,6 @@ export const cyprusPanelLinks = [
   { key: "etape-05-depart", placeKey: "paphos", label: "05 · Des petits chats aux lumières d’Ayia Napa", anchor: "etape-5-header" },
   { key: "etape-05-monastere", placeKey: "saint-nicolas-des-chats", label: "05 · Le monastère Saint-Nicolas-des-Chats", anchor: "saint-nicolas-des-chats-title" },
   { key: "etape-05-limassol", placeKey: "my-mall", label: "05 · Le MY MALL de Limassol", anchor: "my-mall-title" },
-  { key: "etape-05-ayia-napa", placeKey: "carina-hotel", label: "05 · Des petits chats aux lumières d’Ayia Napa", anchor: "etape-5-header" },
   { key: "etape-05-littoral", placeKey: "carina-hotel", label: "05 · Nos premiers pas à Ayia Napa", anchor: "littoral-ayia-napa-title" },
   { key: "etape-05-nissi", placeKey: "carina-hotel", label: "05 · La promenade à pied jusqu’à Nissi Beach", anchor: "nissi-beach" },
   ...cyprusVisits.map((visit) => {

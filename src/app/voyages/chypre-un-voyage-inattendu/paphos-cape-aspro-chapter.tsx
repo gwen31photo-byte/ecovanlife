@@ -36,13 +36,6 @@ export default function PaphosCapeAsproChapter() {
       </div>
     </header>
 
-    <nav className={styles.dayNav} aria-label="Les moments de l’étape 03">
-      <a href="#paphos-chateau-title">Le château</a>
-      <a href="#nea-paphos-title">Les mosaïques</a>
-      <a href="#tombeaux-rois-title">Les tombeaux</a>
-      <a href="#cape-aspro-title">Cape Aspro</a>
-    </nav>
-
     <section className={chapter.sequence} aria-labelledby="artemis-matin-title">
       <div className={chapter.departure}>
         <Photo numero="001" />
@@ -171,8 +164,5 @@ export default function PaphosCapeAsproChapter() {
       </div>
       <div className={layout.single}><Photo numero="187" wide /></div>
     </section>
-    <nav className={styles.dayNav} aria-label="Étape suivante">
-      <a href="#etape-4-title">Étape 04 · Kykkos, un monastère aux mille couleurs →</a>
-    </nav>
   </section>;
 }

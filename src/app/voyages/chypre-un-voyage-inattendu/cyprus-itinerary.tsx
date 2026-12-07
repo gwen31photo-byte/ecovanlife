@@ -54,12 +54,16 @@ export default function CyprusItinerary({ onNavigate }: {
           </g>
         </svg>
         {cyprusPlaces.filter((place) => place.key !== "nissi-beach").map((place) => {
-          const directLink = place.key === "kykkos" || place.key === "throni"
-            ? cyprusPanelLinks.find((link) => link.placeKey === place.key)
-            : undefined;
+          const links = cyprusPanelLinks.filter((link) => link.placeKey === place.key);
+          const marker = <>
+            <span className={styles.pin} aria-hidden="true" />
+            <span className={styles.pinLabel}>{place.key === "carina-hotel" ? "Ayia Napa" : place.name}</span>
+          </>;
           return <div key={place.key} className={styles.place} data-place={place.key}
             style={{ left: `${place.position.x / 9}%`, top: `${place.position.y / 5.625}%` }}>
-            <button type="button" className={styles.paphos}
+            {links.length === 1 ? (
+              <a className={styles.paphos} href={`#${links[0].anchor}`} onClick={onNavigate}>{marker}</a>
+            ) : <button type="button" className={styles.paphos}
               aria-label={`${place.name} : voir les étapes`}
               aria-expanded={selectedPlace === place}
               aria-controls={selectedPlace === place ? "cyprus-step-panel" : undefined}
@@ -68,10 +72,8 @@ export default function CyprusItinerary({ onNavigate }: {
                 setSelectedPlace(place);
                 requestAnimationFrame(() => panel.current?.focus({ preventScroll: true }));
               }}>
-              <span className={styles.pin} aria-hidden="true" />
-              {!directLink && <span className={styles.pinLabel}>{place.key === "carina-hotel" ? "Ayia Napa" : place.name}</span>}
-            </button>
-            {directLink && <a className={styles.pinLabel} href={`#${directLink.anchor}`} onClick={onNavigate}>{place.name}</a>}
+              {marker}
+            </button>}
           </div>;
         })}
       </div>
