@@ -121,3 +121,12 @@
 @media (max-width: 700px) {
   .chapterIndex ol { display: grid; }
 }
+
+/* À l’est, les trois repères partagent un espace réduit. Les zones de clic
+   suivent les libellés, sur des lignes différentes à la largeur minimale. */
+:is([data-place="deryneia"], [data-place="famagouste-varosha"], [data-place="carina-hotel"]) .paphos {
+  height: 18px;
+}
+[data-place="deryneia"] .pinLabel { left: auto; right: 33px; top: -4px; }
+[data-place="famagouste-varosha"] .pinLabel { left: auto; right: 33px; top: auto; bottom: 3px; }
+[data-place="carina-hotel"] .pinLabel { top: 9px; }

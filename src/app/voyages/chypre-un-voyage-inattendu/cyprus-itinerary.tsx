@@ -31,7 +31,7 @@ export default function CyprusItinerary({ onNavigate }: {
       <div className={styles.islandCanvas}>
         <svg viewBox="0 0 900 562.5" className={styles.island} role="img" aria-labelledby="cyprus-detail-title cyprus-detail-description">
           <title id="cyprus-detail-title">Notre séjour à Chypre</title>
-          <desc id="cyprus-detail-description">Les repères ouvrent le récit. Les flèches indiquent les liaisons schématiques, dont les haltes entre Paphos et Ayia Napa. Le pointillé bleu indique la promenade à pied jusqu’à Nissi Beach.</desc>
+          <desc id="cyprus-detail-description">Les repères ouvrent le récit. Les traits et les flèches indiquent des liaisons schématiques. L’étape 06 représente l’aller-retour d’Ayia Napa à Famagouste et Varosha via Deryneia. Le pointillé bleu indique la promenade à pied de l’étape 05 jusqu’à Nissi Beach.</desc>
           <defs>
             <marker id="cyprus-transfer-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
               <path d="M2 2L7 5L2 8" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -45,7 +45,7 @@ export default function CyprusItinerary({ onNavigate }: {
               // Terminer la flèche avant le repère, pour garder le sens visible.
               return <path key={transfer.key} data-transfer={transfer.key} className={transfer.walking ? styles.walking : undefined}
                 d={`M${from.x},${from.y}L${from.x + (to.x - from.x) * 0.7},${from.y + (to.y - from.y) * 0.7}L${to.x},${to.y}`}
-                markerMid={transfer.walking ? undefined : "url(#cyprus-transfer-arrow)"} />;
+                markerMid={transfer.walking || transfer.roundTrip ? undefined : "url(#cyprus-transfer-arrow)"} />;
             })}
           </g>
           <g aria-hidden="true">
@@ -107,7 +107,8 @@ export default function CyprusItinerary({ onNavigate }: {
         </svg>
         <span>Carina Hotel Apartment → Nissi Beach</span>
       </div>
-      <p>Étape 05 · Flèches : liaisons en voiture. Pointillé bleu : promenade à pied jusqu’à Nissi Beach. Liaisons schématiques.</p>
+      <p>Étape 05 · Flèches pour les liaisons en voiture, pointillé bleu pour la promenade jusqu’à Nissi Beach.</p>
+      <p>Étape 06 · Aller-retour schématique Ayia Napa ↔ Deryneia ↔ Famagouste – Varosha, en voiture, en taxi et à pied.</p>
       <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Fond : Natural Earth · 1:10m</a>
     </div>
   </div>;

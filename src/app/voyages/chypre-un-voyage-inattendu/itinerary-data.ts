@@ -71,6 +71,15 @@ export const cyprusSteps: CyprusStep[] = [{
   additionalPlaceKeys: ["paphos", "saint-nicolas-des-chats", "my-mall"],
   title: "Des petits chats aux lumières d’Ayia Napa",
   anchor: "etape-5-header",
+}, {
+  key: "etape-06",
+  chapter: "06",
+  date: "2026-04-27",
+  dateLabel: "27 avril 2026",
+  placeKey: "carina-hotel",
+  additionalPlaceKeys: ["deryneia", "famagouste-varosha"],
+  title: "De la ville fantôme aux eaux turquoise de Nissi Beach",
+  anchor: "etape-6-header",
 }];
 // Aucun trajet routier ou sentier précis représenté sans tracé documenté.
 
@@ -88,6 +97,9 @@ export const cyprusPlaces = [
   { key: "my-mall", name: "MY MALL de Limassol", longitude: 32.99703, latitude: 34.65274, position: { x: 291.535, y: 464.711 }, source: "https://mapcarta.com/W24158409" },
   { key: "carina-hotel", name: "Carina Hotel Apartment", longitude: 33.982628, latitude: 34.988705, position: { x: 611.854, y: 331.706 }, source: "https://hotelcarinaapartmentsayianapa.cy-hotels.net/en/" },
   { key: "nissi-beach", name: "Nissi Beach", longitude: 33.9712, latitude: 34.98829, position: { x: 608.140, y: 331.871 }, source: "https://www.visitcyprus.com/discover-cyprus/sun-sea/beaches/nissi-beach-blue-flag/" },
+  { key: "deryneia", name: "Deryneia", longitude: 33.96037, latitude: 35.07207, position: { x: 604.620, y: 298.619 }, source: "https://mapcarta.com/N11533577126" },
+  // Repère entre Varosha et la vieille ville, regroupées à cette échelle.
+  { key: "famagouste-varosha", name: "Famagouste – Varosha", longitude: 33.95, latitude: 35.118, position: { x: 601.250, y: 280.375 } },
 ];
 
 // Visites regroupées dans les panneaux : les trois sites de Paphos ne sont séparés
@@ -148,6 +160,7 @@ type CyprusTransfer = {
   label: string;
   note: string;
   walking?: boolean;
+  roundTrip?: boolean;
 };
 
 export const cyprusTransfers: CyprusTransfer[] = [{
@@ -170,6 +183,12 @@ export const cyprusTransfers: CyprusTransfer[] = [{
 }, {
   key: "carina-hotel-nissi-beach", stepKey: "etape-05", from: "carina-hotel", to: "nissi-beach",
   label: "Carina Hotel Apartment → Nissi Beach", note: "Liaison piétonne schématique.", walking: true,
+}, {
+  key: "ayia-napa-deryneia", stepKey: "etape-06", from: "carina-hotel", to: "deryneia",
+  label: "Ayia Napa ↔ Deryneia", note: "Aller-retour schématique.", roundTrip: true,
+}, {
+  key: "deryneia-famagouste-varosha", stepKey: "etape-06", from: "deryneia", to: "famagouste-varosha",
+  label: "Deryneia ↔ Famagouste – Varosha", note: "Aller-retour schématique.", roundTrip: true,
 }];
 
 // Libellés compacts communs aux encadrés de l’île et aux rubriques mobiles.
@@ -181,6 +200,13 @@ export const cyprusPanelLinks = [
   { key: "etape-05-limassol", placeKey: "my-mall", label: "05 · Le MY MALL de Limassol", anchor: "my-mall-title" },
   { key: "etape-05-littoral", placeKey: "carina-hotel", label: "05 · Nos premiers pas à Ayia Napa", anchor: "littoral-ayia-napa-title" },
   { key: "etape-05-nissi", placeKey: "carina-hotel", label: "05 · La promenade à pied jusqu’à Nissi Beach", anchor: "nissi-beach" },
+  { key: "etape-06", placeKey: "carina-hotel", label: "06 · De la ville fantôme aux eaux turquoise de Nissi Beach", anchor: "etape-6-header" },
+  { key: "etape-06-nissi", placeKey: "carina-hotel", label: "06 · Une baignade à Nissi Beach", anchor: "nissi-beach-etape-6-title" },
+  { key: "etape-06-ayia-napa", placeKey: "carina-hotel", label: "06 · Une dernière balade dans les rues d’Ayia Napa", anchor: "ayia-napa-etape-6-title" },
+  { key: "etape-06-carina", placeKey: "carina-hotel", label: "06 · Deuxième nuit au Carina Hotel Apartment", anchor: "carina-etape-6" },
+  { key: "etape-06-deryneia", placeKey: "deryneia", label: "06 · Le point de passage de Deryneia", anchor: "deryneia-title" },
+  { key: "etape-06-varosha", placeKey: "famagouste-varosha", label: "06 · Varosha, une ville où le temps s’est arrêté", anchor: "varosha-title" },
+  { key: "etape-06-famagouste", placeKey: "famagouste-varosha", label: "06 · Une promenade dans les rues de Famagouste", anchor: "famagouste-title" },
   ...cyprusVisits.map((visit) => {
     const step = cyprusSteps.find((item) => item.key === visit.stepKey)!;
     return { key: visit.key, placeKey: visit.placeKey, label: `${step.chapter} · ${visit.mapLabel}`, anchor: visit.anchor };
