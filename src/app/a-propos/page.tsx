@@ -147,9 +147,9 @@ export default function Page() {
           <div className={styles.prose}>
             <h2 id="naissance">La naissance d’EcoVanLife</h2>
             <p>EcoVanLife n’est pas notre première aventure sur Internet. Nous avions déjà créé un site, voyagecampingcar.fr, ainsi qu’une chaîne YouTube baptisée « Les Simnan », avec cette même envie de partager nos escapades et nos découvertes.</p>
-            <p>Mais le manque de connaissances techniques rendait le développement de notre site difficile.</p>
-            <p>Cette envie de partager nos aventures, elle, ne nous a jamais quittés.</p>
-            <p>Aujourd’hui, grâce aux nouvelles possibilités offertes par l’intelligence artificielle, je peux enfin donner vie à ce projet qui me tient à cœur.</p>
+            <p>Au fil des années, le manque de temps nous a amenés à mettre de côté notre site et la réalisation de nos vidéos.</p>
+            <p>Mais cette envie de partager nos aventures, elle, ne nous a jamais quittés.</p>
+            <p>Aujourd’hui, nous avons choisi de reprendre cette belle aventure sous une nouvelle forme, en donnant naissance à EcoVanLife, un projet qui nous tient particulièrement à cœur.</p>
             <p>EcoVanLife est devenu cet espace où se rencontrent nos souvenirs de voyage, mes photographies, nos expériences et notre envie de partager.</p>
             <p>Que nous partions avec Merlou ou que nous voyagions autrement, le plaisir de découvrir reste le même.</p>
             <a className="text-link" href={channelUrl}>Retrouver nos premières aventures en vidéo →</a>
