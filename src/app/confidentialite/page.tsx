@@ -25,7 +25,9 @@ export default function ConfidentialitePage() {
         <h2>Navigation, cookies et mesure d’audience</h2>
         <p>
           Le site <strong>ecovanlife.fr</strong> n’intègre aucun outil
-          publicitaire ni traceur de mesure d’audience. Les polices et
+          publicitaire. Il utilise Umami, un outil de mesure d’audience anonyme
+          sans cookies, hébergé dans l’Union européenne, qui ne collecte aucune
+          donnée personnelle et ne nécessite pas de consentement. Les polices et
           photographies sont servies directement depuis le site. Les simulateurs
           de la page <Link href="/guides">/guides</Link> fonctionnent
           entièrement dans votre navigateur sans transmettre vos saisies.

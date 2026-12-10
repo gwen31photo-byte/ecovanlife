@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/ui";
 import { ImageProtection } from "@/components/image-protection";
 import { ScrollToTop } from "@/components/scroll-to-top";
+import { umamiDomains, umamiScriptSrc, umamiWebsiteId } from "@/content/analytics";
 import { siteUrl } from "@/content/site";
 import "./globals.css";
 export const metadata: Metadata = {
@@ -54,6 +56,14 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <Footer />
         <ScrollToTop />
+        {process.env.NODE_ENV === "production" && (
+          <Script
+            src={umamiScriptSrc}
+            strategy="afterInteractive"
+            data-website-id={umamiWebsiteId}
+            data-domains={umamiDomains}
+          />
+        )}
       </body>
     </html>
   );
