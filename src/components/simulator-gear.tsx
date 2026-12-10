@@ -25,9 +25,7 @@ export function SimulatorGearBox({ slug }: { slug: SimulatorSlug }) {
       </ul>
       <p className={styles.footer}>
         <Link href="/equipement">Voir tout l’équipement recommandé</Link>
-        <span className={styles.notice}>
-          Liens partenaires Amazon : le prix reste le même pour vous.
-        </span>
+        <span className={styles.notice}>Liens partenaires Amazon</span>
       </p>
     </aside>
   );
