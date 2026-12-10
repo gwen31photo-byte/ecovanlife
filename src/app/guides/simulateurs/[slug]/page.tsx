@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Electricity, Solar, Water, FuelCost, Weight, Night, Heating } from "../../guide-tools";
 import { simulators, type SimulatorSlug } from "../../simulators";
+import { SimulatorGearBox } from "@/components/simulator-gear";
 import styles from "../../simulators.module.css";
 
 const tools = {
@@ -62,6 +63,7 @@ export default async function SimulatorPage({ params }: Props) {
         />
       </h1>
       <Tool />
+      <SimulatorGearBox slug={slug} />
       <p className="tools-source">
         Méthode EcoVanLife : tables d’ensoleillement France, marge batterie ×
         1,3, prix carburant au 5 novembre 2026.
