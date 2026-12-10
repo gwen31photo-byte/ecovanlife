@@ -1,0 +1,29 @@
+.disclosure {
+  margin: 0 0 28px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  background: var(--sand);
+}
+
+.disclosure p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.body a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.list {
+  margin: 0 0 8px;
+  padding-left: 1.25em;
+}
+
+.list li {
+  margin: 0.35em 0;
+}
+
+.note {
+  font-size: 14px;
+}

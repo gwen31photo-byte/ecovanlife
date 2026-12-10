@@ -5,6 +5,7 @@ import { photographs } from "./photos/catalog";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...navigation.map(({ href }) => href).filter((href) => href.startsWith("/")),
+    "/equipement",
     "/voyages/de-toulouse-a-l-italie",
     "/voyages/la-grande-boucle-de-l-ouest",
     "/voyages/chypre-un-voyage-inattendu",
