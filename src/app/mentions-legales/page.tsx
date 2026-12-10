@@ -70,6 +70,14 @@ export default function MentionsLegalesPage() {
           La boutique EcoVanLife est accessible sur <Link href={shopUrl}>boutique.ecovanlife.fr</Link>.
         </p>
 
+        <h2>Liens d’affiliation</h2>
+        <p>
+          En tant que Partenaire Amazon, ecovanlife.fr réalise un bénéfice sur
+          les achats remplissant les conditions requises. Certains liens du
+          site, signalés comme tels, sont des liens partenaires : le prix reste
+          le même pour vous.
+        </p>
+
         <h2>Propriété intellectuelle</h2>
         <p>
           Les photographies, récits de voyage, textes, simulateurs et guides PDF

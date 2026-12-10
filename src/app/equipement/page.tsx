@@ -6,9 +6,6 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Équipement recommandé",
   alternates: { canonical: "/equipement" },
-  // Page absente de src/app/sitemap.ts tant que le tag est provisoire.
-  // Retirer le noindex une fois l'identifiant Partenaires Amazon réel en place.
-  robots: { index: false, follow: true },
 };
 
 export default function EquipementPage() {
