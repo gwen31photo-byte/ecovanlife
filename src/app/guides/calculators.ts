@@ -184,20 +184,109 @@ const temperatureFactors = [0.97, 0.97, 0.94, 0.93, 0.9, 0.88, 0.87, 0.88, 0.92,
 
 export const panelPresets = [110, 180, 200, 300, 400];
 
-export const dayMonths = [
-  { label: "Janvier · ~17:20", sunset: "17:20" },
-  { label: "Février · ~18:10", sunset: "18:10" },
-  { label: "Mars · ~19:00", sunset: "19:00" },
-  { label: "Avril · ~20:30", sunset: "20:30" },
-  { label: "Mai · ~21:20", sunset: "21:20" },
-  { label: "Juin · ~21:50", sunset: "21:50" },
-  { label: "Juillet · ~21:35", sunset: "21:35" },
-  { label: "Août · ~20:50", sunset: "20:50" },
-  { label: "Septembre · ~19:50", sunset: "19:50" },
-  { label: "Octobre · ~18:50", sunset: "18:50" },
-  { label: "Novembre · ~17:15", sunset: "17:15" },
-  { label: "Décembre · ~16:55", sunset: "16:55" },
+export type DayRegionId =
+  | "france"
+  | "danemark"
+  | "norvege-sud"
+  | "norvege-nord"
+  | "suede-sud"
+  | "suede-nord"
+  | "finlande-sud"
+  | "finlande-nord"
+  | "islande";
+
+export type DayRegion = {
+  id: DayRegionId;
+  label: string;
+  timezoneNote: string;
+  /** Coucher de soleil moyen en heure locale (mi-mois, janv. → déc.), ou "midnight-sun" / "polar-night". */
+  sunsets: readonly string[];
+};
+
+export const dayRegionGroups: readonly { label: string; regions: readonly DayRegion[] }[] = [
+  {
+    label: "France",
+    regions: [
+      {
+        id: "france",
+        label: "France métropolitaine",
+        timezoneNote: "Heure locale (France métropolitaine).",
+        sunsets: ["17:20", "18:10", "19:00", "20:30", "21:20", "21:50", "21:35", "20:50", "19:50", "18:50", "17:15", "16:55"],
+      },
+    ],
+  },
+  {
+    label: "Pays nordiques",
+    regions: [
+      {
+        id: "danemark",
+        label: "Danemark · Copenhague / Jutland",
+        timezoneNote: "Heure locale du Danemark (même fuseau que la France).",
+        sunsets: ["16:05", "17:10", "18:10", "20:10", "21:10", "21:55", "21:45", "20:50", "19:30", "18:10", "16:05", "15:35"],
+      },
+      {
+        id: "norvege-sud",
+        label: "Norvège — Sud · Oslo / Bergen / Fjords",
+        timezoneNote: "Heure locale de Norvège (même fuseau que la France).",
+        sunsets: ["15:55", "17:15", "18:25", "20:40", "21:55", "22:55", "22:40", "21:25", "19:55", "18:20", "16:00", "15:20"],
+      },
+      {
+        id: "norvege-nord",
+        label: "Norvège — Nord · Lofoten / Tromsø / Cap Nord",
+        timezoneNote: "Heure locale de Norvège (même fuseau que la France). Soleil de minuit en été, nuit polaire en décembre.",
+        sunsets: ["12:50", "15:40", "17:35", "20:40", "23:10", "midnight-sun", "midnight-sun", "21:50", "19:25", "17:10", "13:50", "polar-night"],
+      },
+      {
+        id: "suede-sud",
+        label: "Suède — Sud · Stockholm / Göteborg",
+        timezoneNote: "Heure locale de Suède (même fuseau que la France).",
+        sunsets: ["15:20", "16:35", "17:45", "20:00", "21:10", "22:05", "21:50", "20:40", "19:10", "17:45", "15:25", "14:45"],
+      },
+      {
+        id: "suede-nord",
+        label: "Suède — Nord · Laponie / Kiruna",
+        timezoneNote: "Heure locale de Suède (même fuseau que la France). Soleil de minuit en été, nuit polaire en décembre.",
+        sunsets: ["13:20", "15:45", "17:35", "20:25", "22:35", "midnight-sun", "midnight-sun", "21:30", "19:15", "17:10", "14:00", "polar-night"],
+      },
+      {
+        id: "finlande-sud",
+        label: "Finlande — Sud · Helsinki / Lacs",
+        timezoneNote: "Heure locale de Finlande (+1 h par rapport à la France).",
+        sunsets: ["15:45", "17:05", "18:20", "20:35", "21:50", "22:45", "22:30", "21:20", "19:45", "18:15", "15:50", "15:10"],
+      },
+      {
+        id: "finlande-nord",
+        label: "Finlande — Nord · Laponie / Rovaniemi",
+        timezoneNote: "Heure locale de Finlande (+1 h par rapport à la France). Soleil de minuit en juin, nuits blanches en juillet.",
+        sunsets: ["14:30", "16:35", "18:10", "20:55", "22:50", "midnight-sun", "23:55", "21:55", "19:50", "17:55", "14:55", "13:25"],
+      },
+      {
+        id: "islande",
+        label: "Islande · Reykjavík / Route 1",
+        timezoneNote: "Heure locale d’Islande (UTC toute l’année : −1 h en hiver, −2 h en été par rapport à la France).",
+        sunsets: ["16:15", "17:55", "19:25", "20:55", "22:30", "23:55", "23:30", "21:50", "20:00", "18:10", "16:30", "15:30"],
+      },
+    ],
+  },
 ];
+
+export const dayRegions: readonly DayRegion[] = dayRegionGroups.flatMap((group) => group.regions);
+
+export function findDayRegion(id: string): DayRegion {
+  return dayRegions.find((region) => region.id === id) ?? dayRegions[0];
+}
+
+export function formatDayMonthLabel(monthIndex: number, sunset: string): string {
+  const monthName = solarMonths[monthIndex] ?? solarMonths[0];
+  if (sunset === "midnight-sun") return `${monthName} · Soleil de minuit`;
+  if (sunset === "polar-night") return `${monthName} · Nuit polaire`;
+  return `${monthName} · ~${sunset}`;
+}
+
+export const dayMonths = dayRegions[0].sunsets.map((sunset, index) => ({
+  label: formatDayMonthLabel(index, sunset),
+  sunset,
+}));
 
 export function parseAmount(value: string, fallback = 0): number {
   const n = parseFloat(String(value).replace(",", "."));
@@ -422,9 +511,33 @@ export function computeWeight(input: {
 }
 
 export function computeDay(sunset: string, departure: string, driveHours: number, marginMinutes: number) {
-  const arrival = minutesToHm(hmToMinutes(departure) + driveHours * 60);
-  const latest = minutesToHm(hmToMinutes(sunset) - marginMinutes);
-  const late = hmToMinutes(arrival) > hmToMinutes(latest);
+  const safeDriveHours = Math.max(driveHours, 0);
+  const safeMargin = Math.max(marginMinutes, 0);
+  const arrivalMinutes = hmToMinutes(departure) + Math.round(safeDriveHours * 60);
+  const arrival =
+    arrivalMinutes >= 1440 ? `${minutesToHm(arrivalMinutes)} (+1 j)` : minutesToHm(arrivalMinutes);
+
+  if (sunset === "midnight-sun") {
+    return {
+      arrival,
+      latest: "Soleil de minuit",
+      late: false,
+      note: "Soleil de minuit : il fait jour toute la nuit. Gardez quand même de la marge pour trouver un bivouac calme (et un masque de nuit).",
+    };
+  }
+
+  if (sunset === "polar-night") {
+    return {
+      arrival,
+      latest: "Nuit polaire",
+      late: true,
+      note: "Nuit polaire : le soleil ne se lève pas. Seule une courte lueur apparaît vers midi (~11 h–13 h) ; prévoyez de vous poser tôt ou à la frontale.",
+    };
+  }
+
+  const latestMinutes = hmToMinutes(sunset) - safeMargin;
+  const latest = latestMinutes < 0 ? "00:00" : minutesToHm(latestMinutes);
+  const late = arrivalMinutes > latestMinutes;
   const note = late
     ? "Vous arrivez dans le noir, ou à le chercher. Couper l’étape, ou partir plus tôt."
     : `Coucher vers ${sunset}. La marge, c’est le parking.`;

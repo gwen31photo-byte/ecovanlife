@@ -12,9 +12,11 @@ import {
   computeWater,
   computeWatts,
   computeWeight,
-  dayMonths,
+  dayRegionGroups,
   devices,
+  findDayRegion,
   findVehicle,
+  formatDayMonthLabel,
   formatEuro,
   formatEuroPerLiter,
   formatLiters,
@@ -27,6 +29,7 @@ import {
   solarMonths,
   stationLabels,
   vehicleGroups,
+  type DayRegionId,
   type Fuel,
   type GasBottle,
   type HeatInsulation,
@@ -472,30 +475,45 @@ export function Weight() {
 }
 
 export function Night() {
-  const [sunset, setSunset] = useState("16:55");
+  const [regionId, setRegionId] = useState<DayRegionId>("france");
+  const [monthIndex, setMonthIndex] = useState(11);
   const [departure, setDeparture] = useState("10:00");
   const [driveHours, setDriveHours] = useState("6");
   const [margin, setMargin] = useState("45");
-  const daylight = useMemo(
-    () => computeDay(sunset, departure, parseAmount(driveHours), parseAmount(margin)),
-    [sunset, departure, driveHours, margin],
-  );
+  const region = findDayRegion(regionId);
+  const sunset = region.sunsets[monthIndex] ?? region.sunsets[11];
+  const daylight = computeDay(sunset, departure, parseAmount(driveHours), parseAmount(margin));
   return (
     <article className="tool-card" id="eco-jour">
-      <p className="eyebrow">HIVER</p>
+      <p className="eyebrow">JOUR &amp; NUIT</p>
       <h2>Arriver à sa destination avec le jour</h2>
-      <p>Heures de coucher de soleil, France métropolitaine, ordre de grandeur.</p>
+      <p>
+        Heures de coucher de soleil, France et pays nordiques, ordre de grandeur.{" "}
+        {region.timezoneNote}
+      </p>
       <div className="tool-fields">
-        <label className="tool-field">
-          <span>Mois</span>
-          <select value={sunset} onChange={(event) => setSunset(event.target.value)}>
-            {dayMonths.map((item) => (
-              <option key={item.sunset} value={item.sunset}>{item.label}</option>
+        <label className="tool-field tool-field-wide">
+          <span>Pays / zone</span>
+          <select value={regionId} onChange={(event) => setRegionId(event.target.value as DayRegionId)}>
+            {dayRegionGroups.map((group) => (
+              <optgroup key={group.label} label={group.label}>
+                {group.regions.map((item) => (
+                  <option key={item.id} value={item.id}>{item.label}</option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </label>
         <label className="tool-field">
-          <span>Départ</span>
+          <span>Mois</span>
+          <select value={String(monthIndex)} onChange={(event) => setMonthIndex(Number(event.target.value))}>
+            {region.sunsets.map((value, index) => (
+              <option key={index} value={String(index)}>{formatDayMonthLabel(index, value)}</option>
+            ))}
+          </select>
+        </label>
+        <label className="tool-field">
+          <span>Départ (heure locale)</span>
           <input type="time" value={departure} onChange={(event) => setDeparture(event.target.value)} />
         </label>
         <Field label="Heures de route" value={driveHours} onChange={setDriveHours} min={0} step={0.5} />
