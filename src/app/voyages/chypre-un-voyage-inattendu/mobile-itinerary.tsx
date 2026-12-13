@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, type MouseEventHandler } from "react";
-import { mobileRegions } from "./itinerary-data";
+import { mobileRegions, opensPlacePanel } from "./itinerary-data";
 import styles from "../la-grande-boucle-de-l-ouest/itinerary-map.module.css";
 import local from "./itinerary-map.module.css";
 
@@ -22,7 +22,8 @@ export default function MobileItinerary({ onNavigate }: {
 
   return <nav ref={nav} className={`${styles.mobileItinerary} ${local.mobileNavigation}`} aria-labelledby="mobile-itinerary-title">
     <h2 id="mobile-itinerary-title">Les étapes du voyage</h2>
-    {mobileRegions.map((region) => region.links.length === 1 ? (
+    <p className={local.mobileStageRoute}>Étape 07 · En voiture : Ayia Napa → Protaras → Lefkara → Ayia Napa. En bateau : sortie en mer au départ de Protaras.</p>
+    {mobileRegions.map((region) => !opensPlacePanel(region.key, region.links.length) ? (
       <a key={region.name} className={`${styles.mobileRegion} ${local.directRegion}`}
         href={`#${region.links[0].anchor}`} onClick={navigate}>
         <span className={styles.regionTitle}>{region.name}</span><span aria-hidden="true">↗</span>

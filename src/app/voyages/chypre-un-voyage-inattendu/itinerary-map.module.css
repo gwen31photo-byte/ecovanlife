@@ -130,3 +130,44 @@
 [data-place="deryneia"] .pinLabel { left: auto; right: 33px; top: -4px; }
 [data-place="famagouste-varosha"] .pinLabel { left: auto; right: 33px; top: auto; bottom: 3px; }
 [data-place="carina-hotel"] .pinLabel { top: 9px; }
+
+.island .boating {
+  stroke: #713e88;
+  stroke-width: 3;
+  stroke-dasharray: 4 2;
+}
+
+[data-place="protaras"] .paphos {
+  transform: translate(-12px, -32px);
+}
+
+[data-place="protaras"] .pin {
+  position: absolute;
+  left: 4.5px;
+  top: 24.5px;
+}
+
+[data-place="protaras"] .pinLabel {
+  top: 0;
+  left: 22px;
+}
+
+[data-place="cape-greco"] .paphos {
+  transform: translate(-12px, -8px);
+}
+
+[data-place="cape-greco"] .pin {
+  position: absolute;
+  left: 4.5px;
+  top: .5px;
+}
+
+[data-place="cape-greco"] .pinLabel {
+  top: 22px;
+  left: 22px;
+}
+
+.mobileStageRoute {
+  color: var(--muted);
+  font-size: 13px;
+}

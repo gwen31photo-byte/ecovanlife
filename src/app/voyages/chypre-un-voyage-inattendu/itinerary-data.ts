@@ -80,6 +80,15 @@ export const cyprusSteps: CyprusStep[] = [{
   additionalPlaceKeys: ["deryneia", "famagouste-varosha"],
   title: "De la ville fantôme aux eaux turquoise de Nissi Beach",
   anchor: "etape-6-header",
+}, {
+  key: "etape-07",
+  chapter: "07",
+  date: "2026-04-28",
+  dateLabel: "28 avril 2026",
+  placeKey: "carina-hotel",
+  additionalPlaceKeys: ["protaras", "lefkara", "cape-greco"],
+  title: "Des grottes marines aux ruelles de Lefkara",
+  anchor: "etape-7-header",
 }];
 // Aucun trajet routier ou sentier précis représenté sans tracé documenté.
 
@@ -100,6 +109,9 @@ export const cyprusPlaces = [
   { key: "deryneia", name: "Deryneia", longitude: 33.96037, latitude: 35.07207, position: { x: 604.620, y: 298.619 }, source: "https://mapcarta.com/N11533577126" },
   // Repère entre Varosha et la vieille ville, regroupées à cette échelle.
   { key: "famagouste-varosha", name: "Famagouste – Varosha", longitude: 33.95, latitude: 35.118, position: { x: 601.250, y: 280.375 } },
+  { key: "protaras", name: "Protaras", longitude: 34.057, latitude: 35.019, position: { x: 636.025, y: 319.686 } },
+  { key: "lefkara", name: "Lefkara", longitude: 33.306, latitude: 34.868, position: { x: 391.950, y: 379.554 } },
+  { key: "cape-greco", name: "Cape Greco", longitude: 34.07315, latitude: 34.96357, position: { x: 641.274, y: 341.676 }, source: "https://www.visitcyprus.com/discover-cyprus/sports-training/sports-diving/caves/" },
 ];
 
 // Visites regroupées dans les panneaux : les trois sites de Paphos ne sont séparés
@@ -160,6 +172,7 @@ type CyprusTransfer = {
   label: string;
   note: string;
   walking?: boolean;
+  boating?: boolean;
   roundTrip?: boolean;
 };
 
@@ -189,6 +202,18 @@ export const cyprusTransfers: CyprusTransfer[] = [{
 }, {
   key: "deryneia-famagouste-varosha", stepKey: "etape-06", from: "deryneia", to: "famagouste-varosha",
   label: "Deryneia ↔ Famagouste – Varosha", note: "Aller-retour schématique.", roundTrip: true,
+}, {
+  key: "ayia-napa-protaras", stepKey: "etape-07", from: "carina-hotel", to: "protaras",
+  label: "Ayia Napa → Protaras", note: "Liaison automobile schématique.",
+}, {
+  key: "protaras-sea-caves", stepKey: "etape-07", from: "protaras", to: "cape-greco",
+  label: "Protaras ↔ secteur des Sea Caves", note: "Sortie en bateau, tracé schématique.", boating: true, roundTrip: true,
+}, {
+  key: "protaras-lefkara", stepKey: "etape-07", from: "protaras", to: "lefkara",
+  label: "Protaras → Lefkara", note: "Liaison automobile schématique.",
+}, {
+  key: "lefkara-ayia-napa", stepKey: "etape-07", from: "lefkara", to: "carina-hotel",
+  label: "Lefkara → Ayia Napa", note: "Liaison automobile schématique.",
 }];
 
 // Libellés compacts communs aux encadrés de l’île et aux rubriques mobiles.
@@ -207,15 +232,26 @@ export const cyprusPanelLinks = [
   { key: "etape-06-deryneia", placeKey: "deryneia", label: "06 · Le point de passage de Deryneia", anchor: "deryneia-title" },
   { key: "etape-06-varosha", placeKey: "famagouste-varosha", label: "06 · Varosha, une ville où le temps s’est arrêté", anchor: "varosha-title" },
   { key: "etape-06-famagouste", placeKey: "famagouste-varosha", label: "06 · Une promenade dans les rues de Famagouste", anchor: "famagouste-title" },
+  { key: "etape-07", placeKey: "carina-hotel", label: "07 · Des grottes marines aux ruelles de Lefkara", anchor: "etape-7-header" },
+  { key: "etape-07-carina", placeKey: "carina-hotel", label: "07 · Une dernière nuit à Ayia Napa", anchor: "ayia-napa-etape-7-title" },
+  { key: "etape-07-protaras", placeKey: "protaras", label: "07 · Une sortie en mer à Protaras", anchor: "protaras-title" },
+  { key: "etape-07-sea-caves", placeKey: "cape-greco", label: "07 · Les Sea Caves vues du bateau", anchor: "protaras-title" },
+  { key: "etape-07-lefkara", placeKey: "lefkara", label: "07 · Lefkara, le plaisir de retrouver un village authentique", anchor: "lefkara-title" },
   ...cyprusVisits.map((visit) => {
     const step = cyprusSteps.find((item) => item.key === visit.stepKey)!;
     return { key: visit.key, placeKey: visit.placeKey, label: `${step.chapter} · ${visit.mapLabel}`, anchor: visit.anchor };
   }),
 ];
+// Keep the navigation panels at both main stops of stage 07.
+export function opensPlacePanel(placeKey: string, linkCount: number) {
+  return linkCount !== 1 || placeKey === "protaras" || placeKey === "lefkara";
+}
+
 export const mobileRegions = [
   ...regions.filter((region) => region.point !== "paphos").map((region) => ({
+    key: region.point,
     name: region.name,
     links: stops.filter((stop) => region.keys.includes(stop.key)).map((stop) => ({ key: stop.key, label: `${stop.chapter} · ${stop.name}`, anchor: stop.anchor })),
   })),
-  ...cyprusPlaces.filter((place) => place.key !== "nissi-beach").map((place) => ({ name: place.name, links: cyprusPanelLinks.filter((link) => link.placeKey === place.key) })),
+  ...cyprusPlaces.filter((place) => place.key !== "nissi-beach").map((place) => ({ key: place.key, name: place.name, links: cyprusPanelLinks.filter((link) => link.placeKey === place.key) })),
 ];
