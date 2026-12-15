@@ -9,6 +9,7 @@ import KykkosChapter from "./kykkos-chapter";
 import AyiaNapaChapter from "./ayia-napa-chapter";
 import FamagousteChapter from "./famagouste-chapter";
 import ProtarasLefkaraChapter from "./protaras-lefkara-chapter";
+import NicosieChapter from "./nicosie-chapter";
 import styles from "../la-grande-boucle-de-l-ouest/page.module.css";
 
 export const metadata: Metadata = {
@@ -36,6 +37,6 @@ export default function ChyprePage() {
       <h2 id="itinerary-title">L’itinéraire</h2>
       <ItineraryMap />
     </section>
-    <div className={styles.journal}><ManchesterChapter /><PaphosChapter /><PaphosCapeAsproChapter /><KykkosChapter /><AyiaNapaChapter /><FamagousteChapter /><ProtarasLefkaraChapter /></div>
+    <div className={styles.journal}><ManchesterChapter /><PaphosChapter /><PaphosCapeAsproChapter /><KykkosChapter /><AyiaNapaChapter /><FamagousteChapter /><ProtarasLefkaraChapter /><NicosieChapter /></div>
   </article>;
 }

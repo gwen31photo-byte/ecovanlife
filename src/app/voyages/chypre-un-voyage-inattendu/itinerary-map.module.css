@@ -171,3 +171,13 @@
   color: var(--muted);
   font-size: 13px;
 }
+
+[data-place="nicosie"] .pinLabel { left: auto; right: 34px; }
+
+@media (min-width: 601px) and (max-width: 1000px) {
+  [data-place="famagouste-varosha"] .pinLabel {
+    right: 50%;
+    bottom: 34px;
+    transform: translateX(50%);
+  }
+}

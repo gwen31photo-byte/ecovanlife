@@ -89,6 +89,15 @@ export const cyprusSteps: CyprusStep[] = [{
   additionalPlaceKeys: ["protaras", "lefkara", "cape-greco"],
   title: "Des grottes marines aux ruelles de Lefkara",
   anchor: "etape-7-header",
+}, {
+  key: "etape-08",
+  chapter: "08",
+  date: "2026-04-29",
+  dateLabel: "29 avril 2026",
+  placeKey: "nicosie",
+  additionalPlaceKeys: ["carina-hotel"],
+  title: "Nicosie, une ville, deux mondes",
+  anchor: "etape-8-header",
 }];
 // Aucun trajet routier ou sentier précis représenté sans tracé documenté.
 
@@ -112,6 +121,7 @@ export const cyprusPlaces = [
   { key: "protaras", name: "Protaras", longitude: 34.057, latitude: 35.019, position: { x: 636.025, y: 319.686 } },
   { key: "lefkara", name: "Lefkara", longitude: 33.306, latitude: 34.868, position: { x: 391.950, y: 379.554 } },
   { key: "cape-greco", name: "Cape Greco", longitude: 34.07315, latitude: 34.96357, position: { x: 641.274, y: 341.676 }, source: "https://www.visitcyprus.com/discover-cyprus/sports-training/sports-diving/caves/" },
+  { key: "nicosie", name: "Nicosie", longitude: 33.36, latitude: 35.17, position: { x: 409.5, y: 259.707 } },
 ];
 
 // Visites regroupées dans les panneaux : les trois sites de Paphos ne sont séparés
@@ -214,6 +224,9 @@ export const cyprusTransfers: CyprusTransfer[] = [{
 }, {
   key: "lefkara-ayia-napa", stepKey: "etape-07", from: "lefkara", to: "carina-hotel",
   label: "Lefkara → Ayia Napa", note: "Liaison automobile schématique.",
+}, {
+  key: "ayia-napa-nicosie", stepKey: "etape-08", from: "carina-hotel", to: "nicosie",
+  label: "Ayia Napa → Nicosie", note: "Liaison automobile schématique.",
 }];
 
 // Libellés compacts communs aux encadrés de l’île et aux rubriques mobiles.
@@ -237,6 +250,7 @@ export const cyprusPanelLinks = [
   { key: "etape-07-protaras", placeKey: "protaras", label: "07 · Une sortie en mer à Protaras", anchor: "protaras-title" },
   { key: "etape-07-sea-caves", placeKey: "cape-greco", label: "07 · Les Sea Caves vues du bateau", anchor: "protaras-title" },
   { key: "etape-07-lefkara", placeKey: "lefkara", label: "07 · Lefkara, le plaisir de retrouver un village authentique", anchor: "lefkara-title" },
+  { key: "etape-08", placeKey: "nicosie", label: "08 · Nicosie, une ville, deux mondes", anchor: "etape-8-header" },
   ...cyprusVisits.map((visit) => {
     const step = cyprusSteps.find((item) => item.key === visit.stepKey)!;
     return { key: visit.key, placeKey: visit.placeKey, label: `${step.chapter} · ${visit.mapLabel}`, anchor: visit.anchor };
