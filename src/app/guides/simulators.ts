@@ -40,7 +40,7 @@ export const simulators = {
     name: "Nuit",
     anchor: "eco-jour",
     href: "/guides/simulateurs/nuit",
-    description: "Trouvez l’heure de départ pour arriver avant la nuit.",
+    description: "Trouvez l’heure de départ pour arriver avant la nuit (France et pays nordiques).",
     icon: Moon,
   },
   chauffage: {
