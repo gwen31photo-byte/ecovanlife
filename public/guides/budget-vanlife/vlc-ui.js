@@ -208,6 +208,7 @@ window.VLC_bootBudgetVanlife = function () {
     all.innerHTML = (veh ? veh + ' · ' : '') + (x.full ? 'Tout compris par mois (voyage + ' + nn + (F.life ? ' + vie à l’année' : '') + ')' + ppx + ' ≈ <strong>' + eurA(F.totMonth) + '</strong> <small>(' + eur(F.totY) + '/an ÷ 12)</small>'
       : 'Total sur l’année (voyage + ' + nn + ')' + ppx + ' ≈ <strong>' + eurA(F.totY) + '</strong> <small>soit ≈ ' + eurA(F.totMonth) + '/mois lissé sur 12 mois (vous roulez ' + x.days + ' jours)</small>');
     $('views').hidden = x.rent;
+    if ($('viewnote')) $('viewnote').hidden = x.rent;
     document.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-view') === 'trip') === tv); });
     var ex = V.extraVsHome(res, ui.mode);
     var lt = loanTxt(), ln = res.x.loan; $('loanl').hidden = need || ui.mode !== 'cash' || !ln;
