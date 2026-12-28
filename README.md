@@ -50,7 +50,7 @@ Toutes les données narratives, durées et étapes sont des exemples, pas des it
 
 ## Newsletter et commerce
 
-Le formulaire envoie l’adresse à `POST /api/newsletter` lorsque la case de consentement est cochée. La route lit `BREVO_API_KEY` et `BREVO_LIST_ID` (6 par défaut) uniquement côté serveur, crée ou met à jour le contact Brevo, puis renvoie le lien vers `/ebooks/checklist-depart-van-hiver-ecovanlife.pdf`. Ce PDF est ajouté à part. Un champ caché ignore les envois automatiques ; une adresse déjà inscrite reçoit à nouveau le lien.
+Le formulaire envoie l’adresse à `POST /api/newsletter` lorsque la case de consentement est cochée. La route lit `BREVO_API_KEY` et `BREVO_LIST_ID` (6 par défaut) uniquement côté serveur, crée ou met à jour le contact Brevo, puis renvoie le lien vers `/ebooks/checklist-depart-van-hiver-ecovanlife.pdf`. Le PDF est publié dans `public/ebooks/`. Un champ caché ignore les envois automatiques ; une adresse déjà inscrite reçoit à nouveau le lien.
 
 La [boutique EcoVanLife](https://boutique.ecovanlife.fr/) présente les quatre ebooks payants et les deux packs. Les anciennes URL du catalogue et des fiches sont redirigées vers la boutique. Les trois ebooks gratuits restent téléchargeables depuis `/guides`.
 
