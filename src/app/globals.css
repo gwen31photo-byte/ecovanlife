@@ -702,6 +702,53 @@ input {
 .form-status {
   margin: 10px 0 0;
 }
+.newsletter form {
+  position: relative;
+}
+.newsletter-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.newsletter-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+}
+.newsletter-consent input {
+  margin-top: 3px;
+  flex: none;
+  accent-color: #d7deca;
+}
+.newsletter-consent p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.newsletter-consent a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.newsletter-download {
+  display: inline-block;
+  margin-top: 12px;
+  color: #fff;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.email-row button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
 .footer-main {
   padding: 60px 7.5% 50px;
   display: grid;
