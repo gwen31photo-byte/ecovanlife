@@ -180,6 +180,28 @@ export default function Home() {
           href="/guides"
           link="Découvrir les guides"
         />
+        <article className={styles.budgetHighlight}>
+          <Image
+            className={styles.simulatorThumbnail}
+            src="/images/illustrations-simulateurs/carburant.webp"
+            alt=""
+            width={112}
+            height={63}
+            sizes="(max-width: 480px) 100px, 112px"
+          />
+          <div className={styles.simulatorCopy}>
+            <p className={styles.budgetEyebrow}>NOUVEAU · GRATUIT</p>
+            <h2>Calculateur Budget Vanlife</h2>
+            <p>
+              Estimez votre voyage en 5 questions. À deux en VW T4, le budget de
+              route observé reste sous 40 €/jour.
+            </p>
+          </div>
+          <Link className={styles.simulatorButton} href="/guides/budget-vanlife">
+            Ouvrir le calculateur
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </article>
         <article className={styles.simulators}>
           <Image
             className={styles.simulatorThumbnail}

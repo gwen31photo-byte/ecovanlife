@@ -8,6 +8,7 @@ import { PageIntro, SectionHeading } from "@/components/ui";
 import { Newsletter } from "@/components/newsletter";
 import { newsletterEnabled } from "@/content/features";
 import { freeEbooks } from "@/content/free-ebooks";
+import { practicalGuides } from "@/content/guides-pratiques";
 import { simulators, type SimulatorSlug } from "./simulators";
 import styles from "./simulators.module.css";
 
@@ -110,6 +111,29 @@ export default function Page() {
             );
           })}
         </ul>
+      </section>
+      <section className="section listing" id="budget-vanlife" aria-labelledby="practical-guides-title">
+        <SectionHeading eyebrow="NOUVEAU · GRATUIT" title="Application Budget Vanlife & guides pratiques" />
+        <p>
+          <Link href="/guides/budget-vanlife" className="free-guide-download" style={{ fontWeight: 600 }}>
+            Ouvrir le calculateur interactif « Budget Vanlife » (5 questions)
+          </Link>
+        </p>
+        <div className="free-guides">
+          {practicalGuides.map((guide) => (
+            <article key={guide.href}>
+              <p className="eyebrow">{guide.eyebrow}</p>
+              <h2 id={guide.slug === "budget-vanlife" ? "practical-guides-title" : undefined}>
+                <Link href={guide.href}>{guide.title}</Link>
+              </h2>
+              <p>{guide.description}</p>
+              <p className="demo-note">Lecture : {guide.readingTime}</p>
+              <Link className="free-guide-download" href={guide.href}>
+                {guide.slug === "budget-vanlife" ? "Lancer le calculateur" : "Lire le guide"}
+              </Link>
+            </article>
+          ))}
+        </div>
       </section>
       <section className="section listing">
         <SectionHeading eyebrow="À EMPORTER" title="Ebooks gratuits" />

@@ -5,6 +5,7 @@ export const navigation = [
   { href: "/voyages", label: "Voyages" },
   { href: "/photos", label: "Photos" },
   { href: "/guides", label: "Guides & Ebooks" },
+  { href: "/guides/budget-vanlife", label: "Budget Vanlife" },
   { href: shopUrl, label: "Boutique" },
   { href: "/a-propos", label: "À propos" },
 ];
