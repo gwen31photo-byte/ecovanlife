@@ -12,9 +12,9 @@ export const practicalGuides: PracticalGuide[] = [
     slug: "budget-vanlife",
     href: "/guides/budget-vanlife",
     eyebrow: "CALCULATEUR INTERACTIF · BUDGET",
-    title: "Calculateur Budget Vanlife : voyager à deux pour moins de 40 €/jour",
+    title: "Budget Vanlife : combien coûte vraiment votre van, fourgon ou profilé ?",
     description:
-      "Chiffres réels d’un VW T4 aménagé à deux, repères datés poste par poste (carburant, nuits, repas, entretien).",
+      "Cinq questions, vos chiffres, sources datées. Comparez le coût réel d’une vie en van à un logement, poste par poste.",
     readingTime: "6 min",
   },
   {

@@ -193,8 +193,8 @@ export default function Home() {
             <p className={styles.budgetEyebrow}>NOUVEAU · GRATUIT</p>
             <h2>Calculateur Budget Vanlife</h2>
             <p>
-              Estimez votre voyage en 5 questions. À deux en VW T4, le budget de
-              route observé reste sous 40 €/jour.
+              Cinq questions, vos chiffres, sources datées. Voyez le coût réel
+              du van face à un logement.
             </p>
           </div>
           <Link className={styles.simulatorButton} href="/guides/budget-vanlife">

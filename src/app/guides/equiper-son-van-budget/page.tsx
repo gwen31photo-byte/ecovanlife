@@ -157,7 +157,7 @@ export default function EquiperSonVanBudgetPage() {
           <li><Link href="/guides/simulateurs/solaire">Simulateur Solaire</Link></li>
           <li><Link href="/guides/simulateurs/poids">Simulateur Poids &amp; PTAC</Link></li>
           <li><Link href="/guides/simulateurs/chauffage">Simulateur Chauffage hiver</Link></li>
-          <li><Link href="/guides/budget-vanlife">Guide Budget Vanlife (&lt; 40 €/jour à deux)</Link></li>
+          <li><Link href="/guides/budget-vanlife">Application Budget Vanlife</Link></li>
           <li><Link href="/equipement">Toutes nos sélections Équipement</Link></li>
         </ul>
       </article>
