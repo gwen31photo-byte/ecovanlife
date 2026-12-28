@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { shopUrl } from "@/content/ebooks";
+import { siteUrl } from "@/content/site";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -8,6 +10,7 @@ import { newsletterEnabled } from "@/content/features";
 import { freeEbooks } from "@/content/free-ebooks";
 import { simulators, type SimulatorSlug } from "./simulators";
 import styles from "./simulators.module.css";
+
 const illustrationAlts = {
   electricite: "Batterie et tableau électrique dans un van aménagé.",
   solaire: "Panneaux solaires sur le toit d’un van face aux montagnes.",
@@ -18,15 +21,64 @@ const illustrationAlts = {
   chauffage: "Chauffage installé au pied du lit dans un van.",
 } satisfies Record<SimulatorSlug, string>;
 
-export const metadata = {
-  title: "Guides & Ebooks",
+export const metadata: Metadata = {
+  title: "7 simulateurs vanlife gratuits & 3 guides PDF",
   description:
-    "Sept simulateurs EcoVanLife et trois guides gratuits : chaleurs, choix durables et respect des lieux.",
+    "Calculez électricité, solaire, eau, carburant, poids, chauffage et heure d'arrivée en van. 7 simulateurs gratuits et 3 guides PDF sans inscription.",
   alternates: { canonical: "/guides" },
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    siteName: "EcoVanLife",
+    url: "/guides",
+    title: "7 simulateurs vanlife gratuits & 3 guides PDF | EcoVanLife",
+    description:
+      "Calculez électricité, solaire, eau, carburant, poids, chauffage et heure d'arrivée en van. 7 simulateurs gratuits et 3 guides PDF sans inscription.",
+    images: [
+      {
+        url: "/images/social/accueil-ecovanlife.png",
+        width: 1200,
+        height: 630,
+        alt: "7 simulateurs vanlife gratuits et 3 guides PDF EcoVanLife.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "7 simulateurs vanlife gratuits & 3 guides PDF | EcoVanLife",
+    description:
+      "7 simulateurs vanlife gratuits et 3 guides PDF illustrés sans inscription.",
+    images: ["/images/social/accueil-ecovanlife.png"],
+  },
 };
+
 export default function Page() {
+  const simulatorSlugs = Object.keys(simulators) as SimulatorSlug[];
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "7 simulateurs vanlife gratuits & 3 guides PDF — EcoVanLife",
+    description:
+      "Sept simulateurs gratuits pour préparer son départ en van (électricité, solaire, eau, carburant, poids, nuit, chauffage) et trois guides PDF gratuits sans inscription.",
+    url: `${siteUrl}/guides`,
+    inLanguage: "fr-FR",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: simulatorSlugs.map((slug, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: `Simulateur ${simulators[slug].name}`,
+        url: `${siteUrl}${simulators[slug].href}`,
+      })),
+    },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageIntro
         eyebrow="GUIDES & EBOOKS"
         title="Calculer avant de partir."
@@ -36,7 +88,7 @@ export default function Page() {
       <section className={`section ${styles.directory}`} id="simulateurs" aria-labelledby="simulators-title">
         <h2 id="simulators-title">7 simulateurs gratuits</h2>
         <ul className={styles.cards}>
-          {(Object.keys(simulators) as SimulatorSlug[]).map((slug) => {
+          {simulatorSlugs.map((slug) => {
             const { name, anchor, href, description } = simulators[slug];
 
             return (
