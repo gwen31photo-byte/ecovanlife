@@ -4,7 +4,9 @@ import { AmazonLink } from "@/components/amazon-link";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Équipement recommandé",
+  title: "Équipement vanlife recommandé",
+  description:
+    "Sélection sobre d'équipements vérifiés pour van aménagé (sécurité hiver, autonomie 12 V, solaire et eau), reliée aux 7 simulateurs gratuits EcoVanLife.",
   alternates: { canonical: "/equipement" },
 };
 
@@ -17,17 +19,18 @@ export default function EquipementPage() {
       <div className={`article-body ${styles.body}`}>
         <blockquote className={styles.disclosure}>
           <p>
-            En tant que Partenaire Amazon, je réalise un bénéfice sur les achats
-            remplissant les conditions requises. Les liens de cette page sont des
-            liens partenaires : le prix reste le même pour vous, et la petite
-            commission finance nos simulateurs et guides gratuits.
+            En tant que Partenaire Amazon, EcoVanLife réalise un bénéfice sur
+            les achats remplissant les conditions requises. Les liens de cette
+            page sont des liens partenaires : le prix reste le même pour vous,
+            et la petite commission finance nos simulateurs et guides gratuits.
           </p>
         </blockquote>
         <p>
           Calculez d&apos;abord, achetez ensuite. Chaque catégorie ci-dessous
-          renvoie au simulateur qui vous donne le bon dimensionnement. Les liens
-          ouvrent une recherche Amazon.fr : comparez les fiches techniques avant
-          de commander.
+          renvoie au simulateur qui vous donne le bon dimensionnement. Les prix
+          et disponibilités pouvant évoluer sur Amazon.fr, vérifiez toujours la
+          fiche technique et la compatibilité avec votre véhicule avant de
+          commander.
         </p>
 
         <h2>1. Électricité : batterie de service</h2>
@@ -39,15 +42,18 @@ export default function EquipementPage() {
         <ul className={styles.list}>
           <li>
             <AmazonLink
-              query="batterie LiFePO4 12V 100Ah"
-              label="Batterie LiFePO4 12 V 100 Ah"
-            />
+              asin="B0D5GQX52F"
+              label="ECO-WORTHY Batterie LiFePO4 12 V 100 Ah Bluetooth Basse Température"
+            />{" "}
+            — 1 280 Wh avec protection charge sous 0 °C (utile en bivouac
+            d&apos;hiver).
           </li>
           <li>
             <AmazonLink
-              query="station energie portable LiFePO4"
-              label="Station d'énergie portable LiFePO4"
-            />
+              asin="B0BFQD5RMJ"
+              label="EcoFlow RIVER 2 Pro (768 Wh, LiFePO4)"
+            />{" "}
+            — station d&apos;énergie portable tout-en-un sans câblage fixe.
           </li>
           <li>
             <AmazonLink
@@ -77,15 +83,18 @@ export default function EquipementPage() {
         <ul className={styles.list}>
           <li>
             <AmazonLink
-              query="panneau solaire pliable 200W ETFE"
-              label="Panneau solaire pliable 100 à 200 W"
-            />
+              asin="B0F8B8YPJ2"
+              label="ECO-WORTHY Panneau solaire portable pliable 200 W ETFE"
+            />{" "}
+            — 8,09 kg, pliable (vérifier l&apos;adaptateur MC4 en cas de raccord
+            sur un régulateur MPPT fixe).
           </li>
           <li>
             <AmazonLink
-              query="regulateur MPPT 75 15 100 20"
-              label="Régulateur MPPT"
-            />
+              asin="B075NQQRPD"
+              label="Victron Energy SmartSolar MPPT 75/15 (Bluetooth)"
+            />{" "}
+            — régulateur MPPT 12/24 V 15 A (jusqu&apos;à ~220 Wc en 12 V).
           </li>
           <li>
             <AmazonLink
@@ -99,11 +108,11 @@ export default function EquipementPage() {
         <ul className={styles.list}>
           <li>
             <AmazonLink
-              query="chargeur DC-DC 12V 30A"
-              label="Chargeur DC-DC 12 V 30 A"
+              asin="B086Q8YNJZ"
+              label="Victron Energy Orion-Tr Smart 12/12 V 30 A (Non Isolé)"
             />{" "}
-            (vérifiez la compatibilité avec l&apos;alternateur de votre véhicule,
-            notamment en Euro 6 : à vérifier)
+            — chargeur DC-DC Bluetooth adapté aux alternateurs récents Euro 6
+            (compatibilité véhicule et section de câbles à vérifier).
           </li>
         </ul>
 
@@ -127,7 +136,7 @@ export default function EquipementPage() {
           </li>
         </ul>
 
-        <h2>5. Chauffage et sécurité</h2>
+        <h2>5. Bivouac d&apos;hiver, chauffage et sécurité</h2>
         <p>
           Le{" "}
           <Link href="/guides/simulateurs/chauffage">simulateur Chauffage</Link>{" "}
@@ -137,20 +146,29 @@ export default function EquipementPage() {
         <ul className={styles.list}>
           <li>
             <AmazonLink
-              query="detecteur monoxyde de carbone EN 50291 camping car"
-              label="Détecteur de monoxyde de carbone (norme EN 50291)"
-            />
+              asin="B0FDL31LVR"
+              label="FireAngel FA6812-EUX10 — Détecteur de CO LCD (EN 50291-1 & EN 50291-2)"
+            />{" "}
+            — capteur 10 ans certifié pour les véhicules de loisirs.
+          </li>
+          <li>
+            <AmazonLink
+              asin="B0DVCDCX1D"
+              label="Smartwares FEX-18116 — Extincteur poudre 1 kg ABC + support véhicule"
+            />{" "}
+            (vérifier la norme EN 3 sur la fiche avant achat).
+          </li>
+          <li>
+            <AmazonLink
+              asin="B01N7RVVEE"
+              label="Pingi 350 g (Lot de 2) — Déshumidificateurs réutilisables anti-condensation"
+            />{" "}
+            — 100 % passif, 0 Wh sur la batterie auxiliaire.
           </li>
           <li>
             <AmazonLink
               query="Armaflex AF 19mm autocollant rouleau"
               label="Isolant Armaflex autocollant"
-            />
-          </li>
-          <li>
-            <AmazonLink
-              query="extincteur 1kg poudre ABC NF voiture support"
-              label="Extincteur 1 kg à poudre ABC"
             />
           </li>
         </ul>
@@ -199,8 +217,8 @@ export default function EquipementPage() {
 
         <p className={styles.note}>
           <em>
-            Les recherches proposées sont des pistes de catégories, pas des
-            recommandations de produits précis. Vérifiez la compatibilité avec
+            Les références listées sont des pistes d&apos;équipement sobres
+            vérifiées, sans prix figés. Vérifiez toujours la compatibilité avec
             votre véhicule et votre installation avant d&apos;acheter.
           </em>
         </p>
