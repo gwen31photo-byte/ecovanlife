@@ -116,7 +116,7 @@ export default function Page() {
         <SectionHeading eyebrow="NOUVEAU · GRATUIT" title="Application Budget Vanlife & guides pratiques" />
         <p>
           <Link href="/guides/budget-vanlife" className="free-guide-download" style={{ fontWeight: 600 }}>
-            Ouvrir le calculateur interactif « Budget Vanlife » (5 questions)
+            Ouvrir l’application Budget Vanlife (cinq questions, vos chiffres)
           </Link>
         </p>
         <div className="free-guides">
