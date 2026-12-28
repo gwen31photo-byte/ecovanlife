@@ -30,6 +30,19 @@ test("les anciennes URL de la boutique redirigent chacune vers leur page WordPre
 
 test("le menu pointe directement vers la boutique et conserve les destinations éditoriales", () => {
   assert.deepEqual(navigation.map(({ href }) => href), [
-    "/", "/voyages", "/photos", "/guides", shop, "/a-propos",
+    "/", "/voyages", "/photos", "/guides", "/guides/budget-vanlife", shop, "/a-propos",
   ]);
+});
+
+test("l’URL courte /budget-vanlife redirige en permanent vers le calculateur", async () => {
+  const redirects = await config.redirects?.();
+
+  assert.deepEqual(
+    redirects?.find(({ source }) => source === "/budget-vanlife"),
+    {
+      source: "/budget-vanlife",
+      destination: "/guides/budget-vanlife",
+      permanent: true,
+    },
+  );
 });

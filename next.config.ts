@@ -7,6 +7,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
+      { source: "/budget-vanlife", destination: "/guides/budget-vanlife", permanent: true },
       { source: "/boutique", destination: shopUrl, permanent: true },
       ...shopProducts.map(({ slug, href }) => ({
         source: `/boutique/${slug}`,
