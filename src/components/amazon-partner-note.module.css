@@ -1,0 +1,22 @@
+.note {
+  max-width: 790px;
+  margin: 0 auto;
+  padding: 8px 7.5% 28px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .note {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+}
+
+@media (max-width: 540px) {
+  .note {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+}

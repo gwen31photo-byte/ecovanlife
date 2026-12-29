@@ -1,0 +1,93 @@
+.article {
+  max-width: 790px;
+  padding-top: 20px;
+  padding-bottom: 85px;
+}
+
+.article h2 {
+  font-size: 30px;
+  margin-top: 40px;
+}
+
+.article h3 {
+  font-size: 21px;
+  margin-top: 28px;
+}
+
+.article p,
+.article li {
+  line-height: 1.65;
+}
+
+.article a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.paidLinks {
+  margin: 20px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  margin: 20px 0 12px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.table th,
+.table td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 540px) {
+  .table {
+    font-size: 12px;
+  }
+
+  .table th,
+  .table td {
+    padding: 6px 5px;
+  }
+}
+
+.table th {
+  background: var(--sand);
+  font-weight: 600;
+}
+
+.note {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.sources {
+  margin-top: 12px;
+}
+
+.sources li {
+  margin: 0.4em 0;
+}

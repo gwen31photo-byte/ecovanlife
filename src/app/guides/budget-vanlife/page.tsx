@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/content/site";
 import { BudgetVanlifeApp } from "@/components/budget-vanlife/budget-vanlife-app";
+import { BudgetVanlifeGear } from "@/components/budget-vanlife/budget-vanlife-gear";
+import { BudgetVanlifeGearPlacement } from "@/components/budget-vanlife/budget-vanlife-gear-placement";
+import { AmazonPartnerNote } from "@/components/amazon-partner-note";
+import gearStyles from "@/components/budget-vanlife/budget-vanlife-gear.module.css";
 
 const PAGE_PATH = "/guides/budget-vanlife";
 const TITLE = "Combien coûte vraiment votre vanlife ?";
@@ -26,10 +30,10 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: [
       {
-        url: "/images/social/accueil-ecovanlife.png",
+        url: "/images/social/budget-vanlife.png",
         width: 1200,
         height: 630,
-        alt: "Budget Vanlife — EcoVanLife.",
+        alt: "Budget Vanlife : combien coûte vraiment votre vanlife ? Van rouge et blanc garé dans un paysage verdoyant.",
       },
     ],
   },
@@ -37,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${TITLE} | EcoVanLife`,
     description: DESCRIPTION,
-    images: ["/images/social/accueil-ecovanlife.png"],
+    images: ["/images/social/budget-vanlife.png"],
   },
 };
 
@@ -116,6 +120,11 @@ export default function BudgetVanlifeGuidePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <BudgetVanlifeApp />
+      <div id="budget-vanlife-gear-slot" className={`section ${gearStyles.wrap}`}>
+        <BudgetVanlifeGear />
+      </div>
+      <BudgetVanlifeGearPlacement />
+      <AmazonPartnerNote />
     </>
   );
 }
