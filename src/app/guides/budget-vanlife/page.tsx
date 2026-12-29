@@ -26,10 +26,10 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: [
       {
-        url: "/images/social/accueil-ecovanlife.png",
+        url: "/images/social/budget-vanlife.png",
         width: 1200,
         height: 630,
-        alt: "Budget Vanlife — EcoVanLife.",
+        alt: "Budget Vanlife : combien coûte vraiment votre vanlife ? Van rouge et blanc garé dans un paysage verdoyant.",
       },
     ],
   },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${TITLE} | EcoVanLife`,
     description: DESCRIPTION,
-    images: ["/images/social/accueil-ecovanlife.png"],
+    images: ["/images/social/budget-vanlife.png"],
   },
 };
 
