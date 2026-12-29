@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AmazonLink } from "@/components/amazon-link";
+import { AmazonPartnerNote } from "@/components/amazon-partner-note";
+import { paidLinksLabel } from "@/content/amazon-disclosure";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -17,14 +19,7 @@ export default function EquipementPage() {
         <h1>Équipement recommandé</h1>
       </section>
       <div className={`article-body ${styles.body}`}>
-        <blockquote className={styles.disclosure}>
-          <p>
-            En tant que Partenaire Amazon, EcoVanLife réalise un bénéfice sur
-            les achats remplissant les conditions requises. Les liens de cette
-            page sont des liens partenaires : le prix reste le même pour vous,
-            et la petite commission finance nos simulateurs et guides gratuits.
-          </p>
-        </blockquote>
+        <p className={styles.paidLinks}>{paidLinksLabel}</p>
         <p>
           Calculez d&apos;abord, achetez ensuite. Chaque catégorie ci-dessous
           renvoie au simulateur qui vous donne le bon dimensionnement. Les prix
@@ -223,6 +218,7 @@ export default function EquipementPage() {
           </em>
         </p>
       </div>
+      <AmazonPartnerNote />
     </>
   );
 }

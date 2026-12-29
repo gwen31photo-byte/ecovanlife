@@ -3,7 +3,10 @@ import Link from "next/link";
 import { siteUrl } from "@/content/site";
 import { PageIntro } from "@/components/ui";
 import { Newsletter } from "@/components/newsletter";
+import { AmazonPartnerNote } from "@/components/amazon-partner-note";
 import { newsletterEnabled } from "@/content/features";
+import { paidLinksLabel } from "@/content/amazon-disclosure";
+import articleStyles from "../guide-article.module.css";
 
 const PAGE_PATH = "/guides/equiper-son-van-budget";
 
@@ -97,19 +100,14 @@ export default function EquiperSonVanBudgetPage() {
       />
 
       <article className="section">
-        <p>
-          <em>
-            Mention transparence : Liens affiliés Amazon — en tant que Partenaire Amazon, EcoVanLife
-            réalise un bénéfice sur les achats remplissant les conditions requises, sans aucun surcoût pour
-            vous. Aucun prix produit n’est figé sur cette page.
-          </em>
-        </p>
-
         <h2>Setup 1 — Van minimaliste 100 % amovible (week-ends &amp; courts séjours)</h2>
         <ul>
           <li><strong>Ordre de grandeur matériel (fin 2026)</strong> : ~580 à 760 € (hors glacière).</li>
           <li><strong>Poids estimé</strong> : ~14 kg à vide — zéro perçage carrosserie, démontable en 5 minutes.</li>
           <li><strong>Autonomie visée</strong> : ~350 à 500 Wh/jour (station portable ~768 Wh, panneau pliable 100–200 W, jerrican 20 L sans BPA).</li>
+        </ul>
+        <p className={articleStyles.paidLinks}>{paidLinksLabel}</p>
+        <ul>
           <li>
             <strong>Référence vérifiée</strong> :{" "}
             <a href="https://www.amazon.fr/dp/B0BFQD5RMJ?tag=gwen02a-21" target="_blank" rel="sponsored nofollow noopener">
@@ -124,6 +122,9 @@ export default function EquiperSonVanBudgetPage() {
           <li><strong>Ordre de grandeur matériel (fin 2026)</strong> : ~1 380 à 1 680 €.</li>
           <li><strong>Poids estimé</strong> : ~46 à 48 kg à vide.</li>
           <li><strong>Autonomie visée</strong> : ~750 à 1 000 Wh/jour (LiFePO4 100 Ah = 1 280 Wh, DC-DC 30 A rechargeant ~650–700 Wh en 2 h de route, solaire 150–200 Wc + MPPT, glacière compression 12 V, 2 jerricans 20 L, sécurité bord).</li>
+        </ul>
+        <p className={articleStyles.paidLinks}>{paidLinksLabel}</p>
+        <ul>
           <li>
             <strong>Références vérifiées</strong> :{" "}
             <a href="https://www.amazon.fr/dp/B0D5GQX52F?tag=gwen02a-21" target="_blank" rel="sponsored nofollow noopener">
@@ -142,6 +143,9 @@ export default function EquiperSonVanBudgetPage() {
           <li><strong>Ordre de grandeur matériel (fin 2026)</strong> : ~2 600 à 3 150 € (hors convertisseur 230 V).</li>
           <li><strong>Poids estimé</strong> : ~82 kg à vide (à surveiller de près vis-à-vis du PTAC).</li>
           <li><strong>Autonomie visée</strong> : ~1 400 à 1 900 Wh/jour (LiFePO4 200 Ah = 2 560 Wh protégée sous 0 °C, DC-DC 30–50 A, 300 Wc solaire + MPPT, chauffage diesel 2 kW, réfrigérateur compression 45–50 L).</li>
+        </ul>
+        <p className={articleStyles.paidLinks}>{paidLinksLabel}</p>
+        <ul>
           <li>
             <strong>Référence sécurité vérifiée (Setups 2 &amp; 3)</strong> :{" "}
             <a href="https://www.amazon.fr/dp/B0FDL31LVR?tag=gwen02a-21" target="_blank" rel="sponsored nofollow noopener">
@@ -163,6 +167,7 @@ export default function EquiperSonVanBudgetPage() {
       </article>
 
       {newsletterEnabled && <Newsletter />}
+      <AmazonPartnerNote />
     </>
   );
 }
