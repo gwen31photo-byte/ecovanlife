@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/content/site";
 import { BudgetVanlifeApp } from "@/components/budget-vanlife/budget-vanlife-app";
+import { BudgetVanlifeGear } from "@/components/budget-vanlife/budget-vanlife-gear";
+import { BudgetVanlifeGearPlacement } from "@/components/budget-vanlife/budget-vanlife-gear-placement";
+import gearStyles from "@/components/budget-vanlife/budget-vanlife-gear.module.css";
 
 const PAGE_PATH = "/guides/budget-vanlife";
 const TITLE = "Combien coûte vraiment votre vanlife ?";
@@ -116,6 +119,10 @@ export default function BudgetVanlifeGuidePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <BudgetVanlifeApp />
+      <div id="budget-vanlife-gear-slot" className={`section ${gearStyles.wrap}`}>
+        <BudgetVanlifeGear />
+      </div>
+      <BudgetVanlifeGearPlacement />
     </>
   );
 }
