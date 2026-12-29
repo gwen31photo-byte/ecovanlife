@@ -58,6 +58,19 @@ test("les fichiers Budget Vanlife ne mentionnent plus Economade ni Avant la Nuit
   }
 });
 
+test("la carte d’affichage explique les deux bascules sans changer les libellés", () => {
+  const markup = readFileSync("src/components/budget-vanlife/markup.ts", "utf8");
+  assert.match(markup, /Véhicule à part/);
+  assert.match(markup, /Véhicule réparti sur les nuits/);
+  assert.match(markup, /Ce qui sort du compte/);
+  assert.match(markup, /Coût réel/);
+  assert.match(markup, /id=\\"viewnote\\"/);
+  assert.match(markup, /id=\\"modenote\\"/);
+  assert.match(markup, /nuits de voyage/);
+  assert.match(markup, /assurance, entretien/);
+  assert.match(markup, /ajoute la décote/);
+});
+
 test("l’URL /guides/simulateurs redirige vers l’annuaire des outils", async () => {
   const redirects = await config.redirects?.();
   assert.deepEqual(redirects?.find(({ source }) => source === "/guides/simulateurs"), {
