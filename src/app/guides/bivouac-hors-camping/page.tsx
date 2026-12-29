@@ -7,6 +7,7 @@ import { newsletterEnabled } from "@/content/features";
 import styles from "../guide-article.module.css";
 
 const PAGE_PATH = "/guides/bivouac-hors-camping";
+const OG_IMAGE = "/images/social/accueil-ecovanlife.png";
 
 export const metadata: Metadata = {
   title: "Dormir hors camping : autonomie et stationnement responsable",
@@ -23,10 +24,10 @@ export const metadata: Metadata = {
       "Repères pour stationner un van, choisir un lieu de nuit autorisé, et rester autonome sans transformer l’arrêt en campement.",
     images: [
       {
-        url: "/images/social/simulateur-nuit.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Dormir hors camping en van — autonomie et stationnement responsable EcoVanLife.",
+        alt: "Logo EcoVanLife représentant un van rouge devant un paysage de montagnes et de sapins.",
       },
     ],
   },
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     title: "Dormir hors camping : autonomie et stationnement responsable | EcoVanLife",
     description:
       "Stationnement, lieux de nuit, eau, électricité et sécurité à bord, pour un van autonome.",
-    images: ["/images/social/simulateur-nuit.png"],
+    images: [OG_IMAGE],
   },
 };
 
@@ -75,7 +76,7 @@ export default function BivouacHorsCampingPage() {
           name: "Un van peut-il stationner sur la voie publique ?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Les textes officiels parlent de camping-cars et d’autocaravanes. En tant que véhicules automobiles, ils ne sauraient être privés du droit de stationner sur le domaine public dès lors que le stationnement n’est ni dangereux, ni gênant, ni abusif. Un arrêté municipal motivé peut réglementer l’arrêt et le stationnement. Respectez la signalisation.",
+            text: "Une réponse ministérielle de juillet 2025 rappelle que les camping-cars, en tant que véhicules automobiles, ne sauraient être privés du droit de stationner sur le domaine public dès lors que le stationnement n’est ni dangereux, ni gênant, ni abusif. Un arrêté municipal motivé peut réglementer l’arrêt et le stationnement. Respectez la signalisation.",
           },
         },
         {
@@ -83,7 +84,7 @@ export default function BivouacHorsCampingPage() {
           name: "Stationner un van, est-ce la même chose que camper ?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Non. Aucun texte national unique consulté ne dresse la liste des équipements. Par prudence, sur la voie publique, gardez le van en configuration de route et ne sortez ni table, ni chaises, ni store : une installation extérieure peut être regardée comme du camping.",
+            text: "Non. Par prudence, sur la voie publique, gardez le van en configuration de route et ne sortez ni table, ni chaises, ni store : une installation extérieure peut être regardée comme du camping.",
           },
         },
         {
@@ -113,17 +114,17 @@ export default function BivouacHorsCampingPage() {
 
       <article className={`section ${styles.article}`}>
         <p>
-          Passer la nuit hors d’un camping demande deux choses distinctes : un
-          stationnement licite, et assez d’autonomie pour ne rien laisser derrière
-          soi. Ce guide s’adresse à un van ou un fourgon. Il ne remplace ni un
-          arrêté local, ni le règlement d’un parc, ni l’accord de la personne qui
-          occupe un terrain.
+          Passer la nuit hors d’un camping, c’est d’abord trouver un
+          stationnement licite, puis tenir la nuit sans rien laisser derrière
+          soi. Ce guide s’adresse à un van ou un fourgon. Un arrêté local, le
+          règlement d’un parc ou l’accord de la personne qui occupe un terrain
+          restent prioritaires.
         </p>
         <p>
-          Pour le respect des lieux, des déchets et du voisinage, le PDF gratuit{" "}
-          <a href="/ebooks/respecter-les-lieux.pdf">Respecter les lieux</a> reste
-          la référence à emporter. Les pages qui suivent se concentrent sur la
-          nuit, l’eau et la sécurité à bord.
+          Pour les déchets, le voisinage et la sortie propre, emportez le PDF
+          gratuit{" "}
+          <a href="/ebooks/respecter-les-lieux.pdf">Respecter les lieux</a>. Ici,
+          nous parlons surtout de la nuit, de l’eau et de la sécurité à bord.
         </p>
 
         <p className={styles.disclosure}>
@@ -136,19 +137,21 @@ export default function BivouacHorsCampingPage() {
 
         <h2>Stationner n’est pas camper</h2>
         <p>
-          En France, un véhicule habitable peut s’arrêter sur la voie publique
-          comme un autre véhicule, sous conditions. Les textes officiels parlent
-          de « camping-cars » ou d’« autocaravanes ». En tant que véhicules
-          automobiles, ils ne sauraient être privés du droit de stationner sur le
-          domaine public dès lors que leur stationnement n’est ni dangereux, ni
-          gênant, ni abusif (Code de la route, art. R. 417-9 à R. 417-13).
+          En juillet 2025, une{" "}
+          <a href="https://www.senat.fr/questions/base/2025/qSEQ250504932.html">
+            réponse ministérielle
+          </a>{" "}
+          a rappelé que les camping-cars, en tant que véhicules automobiles, ne
+          sauraient être privés du droit de stationner sur le domaine public dès
+          lors que leur stationnement n’est ni dangereux, ni gênant, ni abusif
+          (Code de la route, art. R. 417-9 à R. 417-13).
         </p>
         <p>
           Le maire peut réglementer l’arrêt et le stationnement, ou interdire
           l’accès de certaines voies ou secteurs, par arrêté motivé (Code général
           des collectivités territoriales, art. L. 2213-2 et L. 2213-4). La mesure
           ne peut pas être générale et absolue et doit être proportionnée. Le
-          conseil pratique tient en une phrase : respectez la signalisation.
+          plus simple reste de respecter la signalisation.
         </p>
         <p>
           Un stationnement ininterrompu au même point de la voie publique ou de
@@ -158,17 +161,9 @@ export default function BivouacHorsCampingPage() {
           fourrière est possible, dans les conditions de cet article.
         </p>
         <p>
-          Aucun texte national unique consulté ne dresse la liste des équipements
-          qui feraient basculer un arrêt vers du camping. Par prudence, sur la
-          voie publique, gardez le van en configuration de route et ne sortez ni
-          table, ni chaises, ni store, car une installation extérieure peut être
-          regardée comme du camping.
-        </p>
-        <p>
-          Les règles d’urbanisme visent l’installation d’un véhicule habitable,
-          pas le simple stationnement routier sur la voie publique. Elles
-          n’interdisent pas, à elles seules, de se garer sur un parking public
-          près d’un monument.
+          Par prudence, sur la voie publique, gardez le van en configuration de
+          route et ne sortez ni table, ni chaises, ni store : une installation
+          extérieure peut être regardée comme du camping.
         </p>
         <p className={styles.note}>
           Règles applicables en France, vérifiées le 29 décembre 2026. En cas de
@@ -220,8 +215,14 @@ export default function BivouacHorsCampingPage() {
           loisirs, qui conservent leurs moyens de mobilité et peuvent circuler
           (art. R. 111-47). Leur installation, quelle qu’en soit la durée, est
           interdite dans les secteurs de l’article R. 111-33, dans les bois,
-          forêts et parcs classés espaces boisés à conserver par un PLU (sous
-          réserve éventuelle) et dans les forêts de protection (art. R. 111-48).
+          forêts et parcs classés espaces boisés à conserver par un PLU et dans
+          les forêts de protection (art. R. 111-48).
+        </p>
+        <p>
+          Ces règles d’urbanisme visent l’installation d’un véhicule habitable,
+          pas le simple stationnement routier sur la voie publique. Elles
+          n’interdisent pas, à elles seules, de se garer sur un parking public
+          près d’un monument.
         </p>
         <p>
           Hors des voies classées du domaine public routier, des chemins ruraux
@@ -239,34 +240,35 @@ export default function BivouacHorsCampingPage() {
 
         <h2>Un rythme proposé : 3 nuits autonomes + 1 halte</h2>
         <p>
-          Pour un voyage de plusieurs jours, certaines personnes trouvent utile
-          d’alterner trois nuits autonomes et une halte dédiée aux services :
-          remplir l’eau, vider les eaux grises et les toilettes, recharger,
-          souffler. C’est une suggestion d’organisation, pas une règle. Votre
-          rythme dépend de la météo, des lieux autorisés, de la taille des
-          réserves et du nombre de voyageurs.
+          Sur plusieurs jours, vous pouvez alterner trois nuits autonomes et une
+          halte dédiée aux services : remplir l’eau, vider les eaux grises et
+          les toilettes, recharger, souffler. C’est une suggestion
+          d’organisation, pas une règle. Adaptez-la à la météo, aux lieux
+          autorisés, à la taille des réserves et au nombre de voyageurs.
         </p>
         <p>
-          Les nuits, payantes ou non, pèsent aussi dans le budget. L’application{" "}
-          <Link href="/guides/budget-vanlife">Budget Vanlife</Link> estime le
-          coût d’un van, d’un fourgon ou d’un profilé en cinq questions (quatre
-          si vous louez), avec vos chiffres. Elle compare notamment ce budget à
-          un logement, et vous pouvez décocher les postes que vous ne voulez pas
-          compter. C’est un ordre de grandeur, pas un devis.
+          Les nuits, payantes ou non, pèsent aussi dans le budget du voyage.
+          Pour voir où part l’argent, ouvrez l’application{" "}
+          <Link href="/guides/budget-vanlife">Budget Vanlife</Link> : elle pose
+          cinq questions, ou quatre si vous louez, et vous laisse remplacer les
+          montants par vos chiffres.
         </p>
 
         <h2>Eau potable</h2>
         <p>
-          L’eau se prévoit avant le départ. Un litre pèse un kilo : la réserve
-          compte autant pour l’autonomie que pour la charge utile. Le{" "}
+          Prévoyez de l’eau potable avant le départ, et remplissez aux points
+          prévus pour cela. Un litre pèse un kilo : la réserve compte autant
+          pour l’autonomie que pour la charge utile. Le{" "}
           <Link href="/guides/simulateurs/eau">simulateur Eau</Link> calcule le
           besoin selon le nombre de personnes, les jours et le volume de la
           cuve. Le <Link href="/guides/simulateurs/poids">simulateur Poids</Link>{" "}
           rappelle la marge avant le PTAC.
         </p>
         <p>
-          Remplissez aux points prévus. Si la source est douteuse, un filtre
-          d’appoint peut aider, sans tout résoudre : lisez toujours la notice.
+          Un filtre peut servir d’appoint, par exemple pour améliorer le goût.
+          Il ne transforme pas une eau douteuse en eau potable. En cas de
+          doute, suivez la notice et privilégiez une source prévue pour l’eau
+          potable.
         </p>
 
         <div className={styles.disclosure}>
@@ -321,11 +323,6 @@ export default function BivouacHorsCampingPage() {
           van, ni dans un fossé, ni dans un regard d’eaux pluviales. Si vous
           n’avez pas encore de point de vidange, gardez les eaux à bord.
         </p>
-        <p>
-          Le PDF <a href="/ebooks/respecter-les-lieux.pdf">Respecter les lieux</a>{" "}
-          détaille aussi les déchets, le voisinage et la sortie propre. Inutile
-          de le recopier ici : téléchargez-le avant de partir.
-        </p>
 
         <h2>Électricité</h2>
         <p>
@@ -342,13 +339,11 @@ export default function BivouacHorsCampingPage() {
             Solaire en van : la production réelle, été comme hiver
           </Link>{" "}
           explique pourquoi un panneau de 100 W donne rarement 100 W, et ce que
-          change un toit fixe ou un panneau mobile. Pour comparer des
-          configurations d’équipement, voir aussi{" "}
+          change un panneau fixe sur le toit ou un panneau mobile. Pour comparer
+          des configurations d’équipement, voir aussi{" "}
           <Link href="/guides/equiper-son-van-budget">3 setups van chiffrés</Link>{" "}
-          et la page <Link href="/equipement">Équipement</Link>. Aucun de ces
-          outils ne remplace la notice d’un appareil, ni un dimensionnement
-          réalisé par une personne compétente. Ce guide ne donne pas de schéma
-          de câblage.
+          et la page <Link href="/equipement">Équipement</Link>. Suivez toujours
+          la notice de vos appareils.
         </p>
 
         <h2>Sécurité : le monoxyde de carbone</h2>
@@ -397,7 +392,7 @@ export default function BivouacHorsCampingPage() {
           <li>Lire la signalisation et, en cas de doute, se renseigner en mairie.</li>
           <li>Garder le van en configuration de route sur la voie publique.</li>
           <li>
-            Savoir où remplir l’eau, et estimer la réserve avec le{" "}
+            Savoir où remplir l’eau potable, et estimer la réserve avec le{" "}
             <Link href="/guides/simulateurs/eau">simulateur Eau</Link>.
           </li>
           <li>Prévoir où vider eaux grises et toilettes, uniquement aux points prévus.</li>
@@ -407,10 +402,6 @@ export default function BivouacHorsCampingPage() {
             <Link href="/guides/simulateurs/solaire">Solaire</Link>.
           </li>
           <li>Vérifier aérations, consignes des appareils à combustion, et détecteur de CO s’il y en a un.</li>
-          <li>
-            Télécharger le PDF{" "}
-            <a href="/ebooks/respecter-les-lieux.pdf">Respecter les lieux</a>.
-          </li>
           <li>
             Estimer l’heure d’arrivée avec le{" "}
             <Link href="/guides/simulateurs/nuit">simulateur Nuit</Link>.
@@ -479,9 +470,6 @@ export default function BivouacHorsCampingPage() {
             <a href="https://www.paca.ars.sante.fr/intoxications-au-monoxyde-de-carbone-des-gestes-pour-les-eviter-5">
               ARS Paca — gestes en cas d’intoxication au monoxyde de carbone
             </a>
-          </li>
-          <li>
-            <a href="/ebooks/respecter-les-lieux.pdf">PDF EcoVanLife — Respecter les lieux</a>
           </li>
         </ul>
       </article>

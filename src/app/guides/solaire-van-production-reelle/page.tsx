@@ -7,11 +7,12 @@ import { newsletterEnabled } from "@/content/features";
 import styles from "../guide-article.module.css";
 
 const PAGE_PATH = "/guides/solaire-van-production-reelle";
+const OG_IMAGE = "/images/social/accueil-ecovanlife.png";
 
 export const metadata: Metadata = {
   title: "Solaire en van : la production réelle, été comme hiver",
   description:
-    "Pourquoi un panneau de 100 W donne rarement 100 W, un tableau de potentiel théorique par saison, toit fixe ou panneau mobile, et la recharge en roulant l’hiver.",
+    "Pourquoi un panneau de 100 W donne rarement 100 W, un tableau de potentiel théorique par saison, panneau fixe sur le toit ou panneau mobile, et la recharge en roulant l’hiver.",
   alternates: { canonical: PAGE_PATH },
   openGraph: {
     type: "article",
@@ -20,13 +21,13 @@ export const metadata: Metadata = {
     url: PAGE_PATH,
     title: "Solaire en van : la production réelle, été comme hiver | EcoVanLife",
     description:
-      "Puissance crête, saisons, pose du panneau et recharge en roulant : des repères pour un van, sans dupliquer le simulateur solaire.",
+      "Puissance crête, saisons, pose du panneau et recharge en roulant : des repères pour un van, à lire avec le simulateur solaire.",
     images: [
       {
-        url: "/images/social/simulateur-solaire.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Solaire en van — production réelle été comme hiver EcoVanLife.",
+        alt: "Logo EcoVanLife représentant un van rouge devant un paysage de montagnes et de sapins.",
       },
     ],
   },
@@ -34,8 +35,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Solaire en van : la production réelle, été comme hiver | EcoVanLife",
     description:
-      "Pourquoi 100 W donnent rarement 100 W, et comment lire la production selon la saison.",
-    images: ["/images/social/simulateur-solaire.png"],
+      "Pourquoi 100 W donnent rarement 100 W, et comment lire l’énergie produite selon la saison.",
+    images: [OG_IMAGE],
   },
 };
 
@@ -80,10 +81,10 @@ export default function SolaireVanProductionReellePage() {
         },
         {
           "@type": "Question",
-          name: "Le tableau de ce guide donne-t-il la production réelle du panneau ?",
+          name: "Le tableau de ce guide donne-t-il l’énergie réellement produite par le panneau ?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Non. Il indique un potentiel théorique avant pertes pour 100 Wc à plat. La production réelle est inférieure. Pour une estimation tenant compte des pertes, utilisez le simulateur solaire EcoVanLife.",
+            text: "Non. Il indique un potentiel théorique avant pertes, en wattheures par jour, pour 100 Wc à plat. La production réelle est inférieure. Pour une estimation tenant compte des pertes, utilisez le simulateur solaire EcoVanLife.",
           },
         },
       ],
@@ -99,27 +100,26 @@ export default function SolaireVanProductionReellePage() {
       <PageIntro
         eyebrow="GUIDE PRATIQUE · SOLAIRE"
         title="Solaire en van : la production réelle, été comme hiver."
-        description="La plaque du panneau n’est pas la production du jour. Des repères de saison, de pose et de recharge en roulant, à lire avec le simulateur solaire."
+        description="La puissance inscrite sur le panneau n’est pas l’énergie récupérée dans la journée. Des repères de saison, de pose et de recharge en roulant, à lire avec le simulateur solaire."
         showDemoNote={false}
       />
 
       <article className={`section ${styles.article}`}>
         <p>
           Un panneau solaire aide un van à rester autonome, surtout lorsque le
-          véhicule est à l’arrêt. Il ne produit pourtant presque jamais, sur une
-          journée réelle, ce que promet l’étiquette. Ce guide pose les écarts
-          utiles à connaître. Pour une estimation mois par mois, ville par
-          ville, le{" "}
-          <Link href="/guides/simulateurs/solaire">simulateur Solaire</Link>{" "}
-          reste l’outil de calcul : les pages ci-dessous ne le recopient pas.
+          véhicule est à l’arrêt. La puissance crête de l’étiquette, elle, ne
+          dit pas combien de wattheures vous récupérerez vraiment dans la
+          journée. Pour une estimation mois par mois, ville par ville, ouvrez
+          le{" "}
+          <Link href="/guides/simulateurs/solaire">simulateur Solaire</Link>.
         </p>
         <p>
           Avant d’acheter, estimez d’abord votre besoin avec le{" "}
           <Link href="/guides/simulateurs/electricite">simulateur Électricité</Link>
-          . Pour le coût global du véhicule et du voyage, l’application{" "}
-          <Link href="/guides/budget-vanlife">Budget Vanlife</Link> donne un
-          ordre de grandeur en cinq questions (quatre si vous louez), avec vos
-          chiffres, et compare notamment ce budget à un logement.
+          . Si vous voulez aussi situer le coût du véhicule et du voyage, le
+          calculateur{" "}
+          <Link href="/guides/budget-vanlife">Budget Vanlife</Link> compare ce
+          budget à un logement, à partir de montants que vous pouvez modifier.
         </p>
 
         <p className={styles.disclosure}>
@@ -133,37 +133,23 @@ export default function SolaireVanProductionReellePage() {
         <h2>Pourquoi un panneau de 100 W donne rarement 100 W</h2>
         <p>
           La puissance crête, notée Wc, est mesurée en laboratoire à
-          1 000 W/m² et 25 °C. Ce n’est pas une promesse de production continue
-          sur le toit d’un van. En France, la puissance dépasse rarement 80 % de
-          la puissance crête.
+          1 000 W/m² et 25 °C. Sur le toit d’un van, le panneau n’est presque
+          jamais dans ces conditions. En France, la puissance dépasse rarement
+          80 % de la puissance crête.
         </p>
         <p>
           D’autres pertes s’ajoutent ensuite : l’ombre, les salissures, les
           câbles, le stockage, et l’énergie non utilisée quand la batterie est
-          déjà pleine. Nous n’appliquons ici aucun coefficient de pertes
-          inventé. Le tableau plus bas s’arrête au potentiel théorique. Pour
-          une estimation qui tient compte des pertes, ouvrez le{" "}
+          déjà pleine. Le tableau plus bas s’arrête au potentiel théorique,
+          avant ces pertes. Pour une estimation qui en tient compte, ouvrez le{" "}
           <Link href="/guides/simulateurs/solaire">simulateur Solaire</Link>.
         </p>
 
         <h2>Potentiel théorique avant pertes, selon la saison</h2>
-        <p>
-          Les valeurs ci-dessous viennent d’une moyenne journalière de
-          l’irradiation solaire horizontale, réanalyse ERA5 (Copernicus),
-          obtenue via l’API d’archives Open-Meteo, période 2016–2025. Données
-          météo : Open-Meteo.com (CC BY 4.0), réanalyse ERA5 Copernicus.
-        </p>
-        <p>
-          Conversion : Wh/j théoriques avant pertes = Wc × irradiation
-          (kWh/m²/j). Les résultats sont arrondis à 10 Wh. Exemple pour Lille
-          en juillet : 100 × 5,43 = 543 Wh, arrondi à 540 Wh. Pour 200 Wc,
-          doublez simplement les wattheures du tableau.
-        </p>
         <div className={styles.tableWrap}>
           <table className={styles.table}>
             <caption>
-              Potentiel théorique avant pertes — panneau de 100 Wc à plat
-              (irradiation en kWh/m²/j, puis Wh/j)
+              Potentiel théorique avant pertes — panneau de 100 Wc à plat, en Wh/j
             </caption>
             <thead>
               <tr>
@@ -176,54 +162,54 @@ export default function SolaireVanProductionReellePage() {
             </thead>
             <tbody>
               <tr>
-                <th scope="row">
-                  Lille
-                  <span className={styles.coords}>50,63 ; 3,06</span>
-                </th>
-                <td>4,66 → 470</td>
-                <td>5,43 → 540</td>
-                <td>1,90 → 190</td>
-                <td>0,63 → 60</td>
+                <th scope="row">Lille</th>
+                <td>470</td>
+                <td>540</td>
+                <td>190</td>
+                <td>60</td>
               </tr>
               <tr>
-                <th scope="row">
-                  Bourges
-                  <span className={styles.coords}>47,08 ; 2,40</span>
-                </th>
-                <td>4,85 → 490</td>
-                <td>5,98 → 600</td>
-                <td>2,35 → 240</td>
-                <td>0,94 → 90</td>
+                <th scope="row">Bourges</th>
+                <td>490</td>
+                <td>600</td>
+                <td>240</td>
+                <td>90</td>
               </tr>
               <tr>
-                <th scope="row">
-                  Marseille
-                  <span className={styles.coords}>43,30 ; 5,37</span>
-                </th>
-                <td>5,67 → 570</td>
-                <td>7,43 → 740</td>
-                <td>3,24 → 320</td>
-                <td>1,62 → 160</td>
+                <th scope="row">Marseille</th>
+                <td>570</td>
+                <td>740</td>
+                <td>320</td>
+                <td>160</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p className={styles.note}>
-          La production réelle est inférieure à ce potentiel théorique. Pour
-          200 Wc à plat, doublez les Wh/j. Ce tableau ne remplace pas le
-          simulateur, qui estime une production tenant compte des pertes.
+          Méthode : moyenne journalière de l’irradiation solaire horizontale,
+          réanalyse ERA5 (Copernicus), période 2016–2025, via l’
+          <a href="https://open-meteo.com/en/docs/historical-weather-api">
+            API d’archives Open-Meteo
+          </a>
+          . Données météo : Open-Meteo.com (CC BY 4.0), réanalyse ERA5
+          Copernicus. Conversion : Wh/j théoriques avant pertes = Wc ×
+          irradiation (kWh/m²/j), arrondis à 10 Wh. Exemple pour Lille en
+          juillet : 100 × 5,43 = 543 Wh, arrondi à 540 Wh. La production réelle
+          est inférieure. Pour 200 Wc à plat, doublez les Wh/j. Pour une
+          estimation tenant compte des pertes, utilisez le{" "}
+          <Link href="/guides/simulateurs/solaire">simulateur Solaire</Link>.
         </p>
         <p>
           L’écart entre juillet et décembre se lit tout de suite : à Lille,
           l’exemple passe de 540 Wh/j théoriques à 60 Wh/j. Un même panneau ne
-          « tient » donc pas la même consommation toute l’année. Comparez
-          ensuite ce besoin réel dans le simulateur, plutôt que de dimensionner
-          sur le seul mois d’été.
+          fournit donc pas la même énergie toute l’année. Comparez ensuite
+          votre besoin dans le simulateur, plutôt que de dimensionner sur le
+          seul mois d’été.
         </p>
 
-        <h2>Toit fixe ou panneau mobile</h2>
+        <h2>Panneau fixe sur le toit ou panneau mobile</h2>
         <p>
-          Un panneau fixé sur le toit travaille sans manipulation, y compris
+          Un panneau fixe sur le toit travaille sans manipulation, y compris
           lorsque le van roule ou reste garé. Il reste en général à plat, donc
           moins bien orienté qu’un panneau que l’on peut tourner vers le
           soleil. Un panneau mobile, lui, se range pendant la route et se
@@ -242,9 +228,8 @@ export default function SolaireVanProductionReellePage() {
         </p>
         <p>
           Le simulateur distingue notamment un toit plat, une pose légèrement
-          inclinée et un pliable calé au soleil. Utilisez-le pour comparer ces
-          poses sur votre mois de voyage, sans reprendre ici ses hypothèses
-          chiffrées.
+          inclinée et un pliable calé au soleil. Vous pouvez y comparer ces
+          poses sur votre mois de voyage.
         </p>
 
         <h2>Recharge en roulant l’hiver</h2>
@@ -258,13 +243,8 @@ export default function SolaireVanProductionReellePage() {
         </p>
         <p>
           Un chargeur DC-DC limite le courant prélevé et recharge la batterie
-          auxiliaire pendant la route. Victron indique, pour l’Orion-Tr Smart
-          12/12-30 A non isolé, 30 A et 360 W en continu à 40 °C. Exemple : tant
-          que le chargeur fournit son plein courant, 30 A × 2 h = 60 Ah en deux
-          heures de route. La recharge réelle baisse si le chargeur chauffe
-          au-delà de 40 °C ou quand la batterie approche de sa pleine charge.
-          Ce guide ne décrit pas le câblage : suivez la notice et, si besoin,
-          faites installer le matériel par une personne compétente.
+          auxiliaire pendant la route. Suivez la notice du matériel et, si
+          besoin, faites-le installer par une personne compétente.
         </p>
 
         <div className={styles.disclosure}>
@@ -411,9 +391,6 @@ export default function SolaireVanProductionReellePage() {
             <a href="https://www.victronenergy.fr/upload/documents/Datasheet-Orion-Tr-Smart-DC-DC-chargers-non-isolated-360-400W-FR.pdf">
               Fiche Victron Orion-Tr Smart DC-DC non isolé
             </a>
-          </li>
-          <li>
-            <Link href="/guides/simulateurs/solaire">Simulateur solaire EcoVanLife</Link>
           </li>
         </ul>
       </article>

@@ -63,11 +63,9 @@
   vertical-align: top;
 }
 
-.coords {
-  display: block;
-  font-weight: 400;
-  font-size: 12px;
-  color: var(--muted);
+.table td {
+  text-align: right;
+  white-space: nowrap;
 }
 
 @media (max-width: 540px) {
