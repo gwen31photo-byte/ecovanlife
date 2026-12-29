@@ -6,7 +6,11 @@ export function BudgetVanlifeGear() {
   const titleId = "budget-vanlife-gear-title";
 
   return (
-    <aside className={styles.box} aria-labelledby={titleId}>
+    <aside
+      id="budget-vanlife-gear"
+      className={styles.box}
+      aria-labelledby={titleId}
+    >
       <h2 id={titleId} className={styles.title}>
         {budgetVanlifeGear.title}
       </h2>

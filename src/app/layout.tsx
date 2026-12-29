@@ -64,6 +64,7 @@ export default function RootLayout({
             strategy="afterInteractive"
             data-website-id={umamiWebsiteId}
             data-domains={umamiDomains}
+            data-exclude-hash="true"
           />
         )}
       </body>

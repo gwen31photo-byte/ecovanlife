@@ -135,10 +135,11 @@ export default function Page() {
           ))}
         </div>
         <p className="demo-note">
-          Matériel :{" "}
+          Vous cherchez du matériel ?{" "}
           <Link href="/equipement" style={{ textDecoration: "underline" }}>
-            équipement recommandé
+            Voir notre sélection d&apos;équipement
           </Link>
+          .
         </p>
       </section>
       <section className="section listing">

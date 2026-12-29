@@ -12,6 +12,46 @@
   background: var(--sand);
 }
 
+:global(#budget-vanlife-root #budget-vanlife-gear-slot) {
+  padding: 0;
+  margin: 0;
+  max-width: none;
+}
+
+:global(.budget-vanlife-app) .box {
+  max-width: none;
+  margin: 0 0 12px;
+  border-radius: 14px;
+}
+
+:global(.budget-vanlife-app) .title {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+:global(.budget-vanlife-app) .heading {
+  font-size: 16px;
+  margin: 0 0 6px;
+  letter-spacing: -0.2px;
+  text-transform: none;
+}
+
+:global(.budget-vanlife-app) .intro,
+:global(.budget-vanlife-app) .body,
+:global(.budget-vanlife-app) .disclosure {
+  color: var(--muted);
+}
+
+:global(.budget-vanlife-app) .action a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+:global(.budget-vanlife-app) .more a {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
 .title {
   margin: 0 0 8px;
   font-size: 20px;
