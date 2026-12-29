@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/ui";
+import { AmazonClickTracker } from "@/components/amazon-click-tracker";
 import { ImageProtection } from "@/components/image-protection";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { umamiDomains, umamiScriptSrc, umamiWebsiteId } from "@/content/analytics";
@@ -56,6 +57,7 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <Footer />
         <ScrollToTop />
+        <AmazonClickTracker />
         {process.env.NODE_ENV === "production" && (
           <Script
             src={umamiScriptSrc}

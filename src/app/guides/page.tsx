@@ -134,6 +134,12 @@ export default function Page() {
             </article>
           ))}
         </div>
+        <p className="demo-note">
+          Matériel :{" "}
+          <Link href="/equipement" style={{ textDecoration: "underline" }}>
+            équipement recommandé
+          </Link>
+        </p>
       </section>
       <section className="section listing">
         <SectionHeading eyebrow="À EMPORTER" title="Ebooks gratuits" />
