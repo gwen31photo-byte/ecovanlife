@@ -3,7 +3,9 @@ import Link from "next/link";
 import { siteUrl } from "@/content/site";
 import { PageIntro } from "@/components/ui";
 import { Newsletter } from "@/components/newsletter";
+import { AmazonPartnerNote } from "@/components/amazon-partner-note";
 import { newsletterEnabled } from "@/content/features";
+import { paidLinksLabel } from "@/content/amazon-disclosure";
 import styles from "../guide-article.module.css";
 
 const PAGE_PATH = "/guides/bivouac-hors-camping";
@@ -125,14 +127,6 @@ export default function BivouacHorsCampingPage() {
           gratuit{" "}
           <a href="/ebooks/respecter-les-lieux.pdf">Respecter les lieux</a>. Ici,
           nous parlons surtout de la nuit, de l’eau et de la sécurité à bord.
-        </p>
-
-        <p className={styles.disclosure}>
-          <em>
-            Mention transparence : Liens affiliés Amazon — en tant que Partenaire Amazon, EcoVanLife
-            réalise un bénéfice sur les achats remplissant les conditions requises, sans aucun surcoût pour
-            vous. Aucun prix produit n’est figé sur cette page.
-          </em>
         </p>
 
         <h2>Stationner n’est pas camper</h2>
@@ -271,15 +265,7 @@ export default function BivouacHorsCampingPage() {
           potable.
         </p>
 
-        <div className={styles.disclosure}>
-          <p>
-            <em>
-              Mention transparence : Liens affiliés Amazon — en tant que Partenaire Amazon, EcoVanLife
-              réalise un bénéfice sur les achats remplissant les conditions requises, sans aucun surcoût pour
-              vous.
-            </em>
-          </p>
-        </div>
+        <p className={styles.paidLinks}>{paidLinksLabel}</p>
         <h3>Stocker son eau sans pompe</h3>
         <p>
           <a
@@ -359,15 +345,7 @@ export default function BivouacHorsCampingPage() {
           En cas de soupçon d’intoxication : aérez, arrêtez si possible
           l’appareil, évacuez, et appelez le 15, le 18 ou le 112.
         </p>
-        <div className={styles.disclosure}>
-          <p>
-            <em>
-              Mention transparence : Liens affiliés Amazon — en tant que Partenaire Amazon, EcoVanLife
-              réalise un bénéfice sur les achats remplissant les conditions requises, sans aucun surcoût pour
-              vous.
-            </em>
-          </p>
-        </div>
+        <p className={styles.paidLinks}>{paidLinksLabel}</p>
         <h3>Surveiller le monoxyde de carbone</h3>
         <p>
           <a
@@ -475,6 +453,7 @@ export default function BivouacHorsCampingPage() {
       </article>
 
       {newsletterEnabled && <Newsletter />}
+      <AmazonPartnerNote />
     </>
   );
 }

@@ -1,3 +1,5 @@
+import { paidLinksLabel } from "./amazon-disclosure";
+
 export const budgetVanlifeGear = {
   title: "Du matériel simple pour garder un petit budget",
   intro:
@@ -28,6 +30,5 @@ export const budgetVanlifeGear = {
   ],
   moreHref: "/equipement",
   moreLabel: "Voir tout notre équipement",
-  disclosure:
-    "Liens affiliés. En tant que Partenaire Amazon, EcoVanLife réalise un bénéfice sur les achats remplissant les conditions requises.",
+  disclosure: paidLinksLabel,
 } as const;

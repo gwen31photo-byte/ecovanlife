@@ -3,7 +3,9 @@ import Link from "next/link";
 import { siteUrl } from "@/content/site";
 import { PageIntro } from "@/components/ui";
 import { Newsletter } from "@/components/newsletter";
+import { AmazonPartnerNote } from "@/components/amazon-partner-note";
 import { newsletterEnabled } from "@/content/features";
+import { paidLinksLabel } from "@/content/amazon-disclosure";
 import styles from "../guide-article.module.css";
 
 const PAGE_PATH = "/guides/solaire-van-production-reelle";
@@ -120,14 +122,6 @@ export default function SolaireVanProductionReellePage() {
           calculateur{" "}
           <Link href="/guides/budget-vanlife">Budget Vanlife</Link> compare ce
           budget à un logement, à partir de montants que vous pouvez modifier.
-        </p>
-
-        <p className={styles.disclosure}>
-          <em>
-            Mention transparence : Liens affiliés Amazon — en tant que Partenaire Amazon, EcoVanLife
-            réalise un bénéfice sur les achats remplissant les conditions requises, sans aucun surcoût pour
-            vous. Aucun prix produit n’est figé sur cette page.
-          </em>
         </p>
 
         <h2>Pourquoi un panneau de 100 W donne rarement 100 W</h2>
@@ -247,15 +241,7 @@ export default function SolaireVanProductionReellePage() {
           besoin, faites-le installer par une personne compétente.
         </p>
 
-        <div className={styles.disclosure}>
-          <p>
-            <em>
-              Mention transparence : Liens affiliés Amazon — en tant que Partenaire Amazon, EcoVanLife
-              réalise un bénéfice sur les achats remplissant les conditions requises, sans aucun surcoût pour
-              vous.
-            </em>
-          </p>
-        </div>
+        <p className={styles.paidLinks}>{paidLinksLabel}</p>
 
         <h3>Un panneau pliable à orienter vers le soleil</h3>
         <p>
@@ -396,6 +382,7 @@ export default function SolaireVanProductionReellePage() {
       </article>
 
       {newsletterEnabled && <Newsletter />}
+      <AmazonPartnerNote />
     </>
   );
 }

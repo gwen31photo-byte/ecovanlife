@@ -24,16 +24,11 @@
   text-underline-offset: 0.18em;
 }
 
-.disclosure {
-  margin: 0 0 28px;
-  padding: 18px 22px;
-  border: 1px solid var(--line);
-  background: var(--sand);
-}
-
-.disclosure p {
-  margin: 0;
-  color: var(--ink);
+.paidLinks {
+  margin: 20px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .tableWrap {

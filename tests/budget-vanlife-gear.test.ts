@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { budgetVanlifeGear } from "../src/content/budget-vanlife-gear";
+import {
+  amazonPartnerNote,
+  paidLinksLabel,
+} from "../src/content/amazon-disclosure";
 
 test("l’encart Budget Vanlife reprend le texte d’affiliation sans prix ni note", () => {
   const page = readFileSync("src/app/guides/budget-vanlife/page.tsx", "utf8");
@@ -54,9 +58,17 @@ test("l’encart Budget Vanlife reprend le texte d’affiliation sans prix ni no
   );
   assert.equal(/^\d+\./.test(budgetVanlifeGear.items[0].heading), false);
   assert.equal(budgetVanlifeGear.moreHref, "/equipement");
+  assert.equal(budgetVanlifeGear.disclosure, "Liens rémunérés");
+  assert.equal(budgetVanlifeGear.disclosure, paidLinksLabel);
   assert.equal(
-    budgetVanlifeGear.disclosure,
-    "Liens affiliés. En tant que Partenaire Amazon, EcoVanLife réalise un bénéfice sur les achats remplissant les conditions requises.",
+    amazonPartnerNote,
+    "En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises.",
+  );
+  assert.match(page, /<AmazonPartnerNote \/>/);
+  assert.equal(page.includes("Liens affiliés"), false);
+  assert.equal(
+    JSON.stringify(budgetVanlifeGear).includes("Partenaire Amazon"),
+    false,
   );
 
   for (const item of budgetVanlifeGear.items) {
@@ -70,8 +82,9 @@ test("l’encart Budget Vanlife reprend le texte d’affiliation sans prix ni no
   assert.match(gear, /rel="sponsored nofollow noopener"/);
   assert.equal(/\d+[,.]?\d*\s*€/.test(gear + JSON.stringify(budgetVanlifeGear)), false);
   assert.equal(/\/5|avis|étoiles/i.test(JSON.stringify(budgetVanlifeGear)), false);
-  assert.match(sw, /ecovanlife-vlt-20261229c/);
-  assert.equal(sw.includes("ecovanlife-vlt-20261229b"), false);
+  assert.match(sw, /ecovanlife-vlt-20261229d/);
+  assert.equal(sw.includes("ecovanlife-vlt-20261229c"), false);
+  assert.equal(sw.includes("ecovanlife-vlt-20261228"), false);
 });
 
 test("la page /guides propose un accès discret vers /equipement", () => {

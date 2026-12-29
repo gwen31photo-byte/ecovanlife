@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { practicalGuides } from "../src/content/guides-pratiques";
+import {
+  amazonPartnerNote,
+  paidLinksLabel,
+} from "../src/content/amazon-disclosure";
 
 const newGuideFiles = [
   "src/app/guides/bivouac-hors-camping/page.tsx",
@@ -28,9 +32,18 @@ test("les nouveaux guides reprennent les blocs d’affiliation sans prix Amazon"
   for (const file of newGuideFiles) {
     const text = readFileSync(file, "utf8");
     assert.match(text, /rel="sponsored nofollow noopener"/);
-    assert.match(text, /Partenaire Amazon/);
+    assert.match(text, /paidLinksLabel/);
+    assert.match(text, /<AmazonPartnerNote \/>/);
+    assert.equal(text.includes("Mention transparence"), false, file);
+    assert.equal(text.includes("Liens affiliés Amazon"), false, file);
     assert.equal(/\d+[,.]?\d*\s*€/.test(text), false, file);
   }
+
+  assert.equal(paidLinksLabel, "Liens rémunérés");
+  assert.equal(
+    amazonPartnerNote,
+    "En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises.",
+  );
 });
 
 test("Budget Vanlife utilise l’image de partage dédiée et un cache SW incrémenté", () => {
@@ -43,6 +56,7 @@ test("Budget Vanlife utilise l’image de partage dédiée et un cache SW incré
   );
   assert.match(page, /Combien coûte vraiment votre vanlife \?/);
   assert.equal(page.includes("/images/social/accueil-ecovanlife.png"), false);
-  assert.match(sw, /ecovanlife-vlt-20261229/);
+  assert.match(sw, /ecovanlife-vlt-20261229d/);
   assert.equal(sw.includes("ecovanlife-vlt-20261228"), false);
+  assert.equal(sw.includes("ecovanlife-vlt-20261229c"), false);
 });
