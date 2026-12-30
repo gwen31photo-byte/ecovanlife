@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { PhotoFigure } from "../photo-compositions";
+import { TravelGear } from "../travel-gear";
 import journal from "./page.module.css";
 import chapter from "./ile-oleron-chapter.module.css";
 import styles from "./la-rochelle-chapter.module.css";
@@ -59,6 +61,31 @@ export default function LaRochelleChapter() {
           className={chapter.smallPortrait}
         />
       </div>
+
+      <TravelGear
+        id="protection-t4"
+        title="Dormir à l'abri des regards dans notre van"
+        photo={
+          <PhotoFigure
+            number="florence-van-reveil"
+            sizes="(max-width: 460px) 80vw, (max-width: 700px) 360px, 290px"
+            photo={{
+              src: "/images/voyages/de-toulouse-a-litalie/florence-van-reveil.jpg",
+              width: 3072,
+              height: 4080,
+              alt: "Protection noire recouvrant le pare-brise et les vitres avant de notre T4 rouge et blanc",
+              caption: "Notre Volkswagen T4 équipé de sa protection extérieure occultante, au réveil à Florence.",
+            }}
+          />
+        }
+        amazonUrl="https://www.amazon.fr/dp/B09HKRDFW4?th=1&linkCode=ll2&tag=gwen02a-21&linkId=97054cb5df26851b92a793c5d181169a&gaOptInStatus=true&ref_=as_li_ss_tl"
+        linkLabel="Voir notre protection occultante sur Amazon"
+      >
+        <p>Plutôt que d&apos;acheter trois rideaux différents pour le pare-brise et les deux vitres avant de notre T4, j&apos;ai découvert cette protection extérieure en faisant quelques recherches. Nous nous sommes dit : pourquoi ne pas essayer ?</p>
+        <p>Finalement, nous sommes très contents de notre choix. Elle est occultante, facile et rapide à installer, et se range dans un petit sac qui ne prend quasiment pas de place dans le van.</p>
+        <p>Lorsque le vent souffle fort, un peu de lumière peut passer sur les côtés, mais la protection reste bien en place.</p>
+        <p>Petit conseil d&apos;expérience : comme elle se fixe au niveau des portières avant, mieux vaut penser à l&apos;installer avant la tombée de la nuit ! C&apos;est quand même plus pratique que de ressortir du van une fois bien installés pour dormir !</p>
+      </TravelGear>
 
       <section className={`${chapter.sequence} ${styles.firstSequence}`} aria-labelledby="rochelle-port-title">
         <div className={`${journal.prose} ${chapter.text}`}>
