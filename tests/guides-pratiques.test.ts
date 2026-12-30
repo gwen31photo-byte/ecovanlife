@@ -56,7 +56,8 @@ test("Budget Vanlife utilise l’image de partage dédiée et un cache SW incré
   );
   assert.match(page, /Combien coûte vraiment votre vanlife \?/);
   assert.equal(page.includes("/images/social/accueil-ecovanlife.png"), false);
-  assert.match(sw, /ecovanlife-vlt-20261229d/);
+  assert.match(sw, /ecovanlife-vlt-20261230a/);
   assert.equal(sw.includes("ecovanlife-vlt-20261228"), false);
   assert.equal(sw.includes("ecovanlife-vlt-20261229c"), false);
+  assert.equal(sw.includes("ecovanlife-vlt-20261229d"), false);
 });

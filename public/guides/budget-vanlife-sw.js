@@ -1,4 +1,4 @@
-var V = "ecovanlife-vlt-20261229d";
+var V = "ecovanlife-vlt-20261230a";
 var B = "/guides/budget-vanlife";
 var SHELL = [
   B,

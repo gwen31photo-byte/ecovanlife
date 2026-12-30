@@ -82,7 +82,8 @@ test("l’encart Budget Vanlife reprend le texte d’affiliation sans prix ni no
   assert.match(gear, /rel="sponsored nofollow noopener"/);
   assert.equal(/\d+[,.]?\d*\s*€/.test(gear + JSON.stringify(budgetVanlifeGear)), false);
   assert.equal(/\/5|avis|étoiles/i.test(JSON.stringify(budgetVanlifeGear)), false);
-  assert.match(sw, /ecovanlife-vlt-20261229d/);
+  assert.match(sw, /ecovanlife-vlt-20261230a/);
+  assert.equal(sw.includes("ecovanlife-vlt-20261229d"), false);
   assert.equal(sw.includes("ecovanlife-vlt-20261229c"), false);
   assert.equal(sw.includes("ecovanlife-vlt-20261228"), false);
 });

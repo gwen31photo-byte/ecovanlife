@@ -21,10 +21,11 @@ window.VLC_bootBudgetVanlife = function () {
       if (d) {
         var pm = hs.match(/[#&]p=(night|week|month|year|stay)/), mm = hs.match(/[#&]m=(real|cash)/), qm = hs.match(/[#&]pp=([01])/), vm = hs.match(/[#&]v=(trip|full)/);
         ui.period = pm ? pm[1] : null; ui.mode = mm ? mm[1] : 'real'; ui.pp = qm ? qm[1] === '1' : false; ui.view = vm ? vm[1] : 'trip'; ui.answered = true;
+        d.fuelPrice = V.ownFuelPrice(d.fuelPrice);
         return d;
       }
     }
-    try { var j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.s) { if (j.ui) { ui.mode = j.ui.mode || 'real'; ui.period = j.ui.period || null; ui.pp = !!j.ui.pp; ui.answered = !!j.ui.answered; ui.view = j.ui.view === 'full' ? 'full' : 'trip'; ui.done = !!j.ui.done; } return Object.assign(V.defaultState(), j.s); } } catch (e) {}
+    try { var j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.s) { if (j.ui) { ui.mode = j.ui.mode || 'real'; ui.period = j.ui.period || null; ui.pp = !!j.ui.pp; ui.answered = !!j.ui.answered; ui.view = j.ui.view === 'full' ? 'full' : 'trip'; ui.done = !!j.ui.done; } var st = Object.assign(V.defaultState(), j.s); st.fuelPrice = V.ownFuelPrice(st.fuelPrice); return st; } } catch (e) {}
     return V.defaultState();
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ s: s, ui: { mode: ui.mode, period: ui.period, pp: ui.pp, answered: ui.answered, view: ui.view, done: !!ui.done }, t: Date.now() })); } catch (e) {} }
@@ -404,6 +405,7 @@ window.VLC_bootBudgetVanlife = function () {
     ['loanRate', 'Taux du crédit (%)', 'n', 'of_occasion', function () { return V.loanTerms(res.x.age, D).rate; }, 'loan'],
     ['loanMonths', 'Durée du crédit (mois, âge + durée ≤ 25 ans)', 'n', 'of_occasion', function () { return V.loanTerms(res.x.age, D).months; }, 'loan'],
     ['fuel', 'Carburant', ['diesel:Gazole', 'e10:Essence E10'], 'dgec', null, ''],
+    ['fuelPrice', 'Prix du carburant (€/L)', 'n', 'dgec', function () { return V.defaultFuelPrice(s, D); }, ''],
     ['l100', 'Consommation (L/100 km)', 'n', 'conso', function () { return res.x.l100; }, ''],
     ['days', 'Jours sur la route par an', 'n', 'unvdl63', function () { return res.x.days; }, ''],
     ['kmYear', 'Kilomètres par an', 'n', 'unvdl', function () { return Math.round(res.x.km); }, ''],
@@ -449,8 +451,9 @@ window.VLC_bootBudgetVanlife = function () {
       if (Array.isArray(t)) return '<label>' + lab + '<select data-f="' + k + '">' + t.map(function (o) { var p = o.split(':'); return '<option value="' + p[0] + '"' + ((String(s[k]) === p[0] || (s[k] == null && p[0] === 'auto')) ? ' selected' : '') + '>' + p[1] + '</option>'; }).join('') + '</select></label>';
       if (t === '%') return '<label>' + lab + '<input type="text" inputmode="numeric" autocomplete="off" step="1" min="0" max="100" data-f="' + k + '" data-pct="1" placeholder="' + Math.round(f[4]() * 100) + '" value="' + (s[k] != null ? Math.round(s[k] * 100) : '') + '"></label>';
       var ph = f[4] ? f[4]() : '';
-      return '<label>' + lab + '<input type="text" inputmode="decimal" autocomplete="off" step="any" min="0" data-f="' + k + '" placeholder="' + esc(frp(ph)) + '" value="' + (s[k] != null && !(k in { dog: 1, cat: 1, ferry: 1, fines: 1, conv: 1, savings: 1, income: 1, storeMonths: 1 } && !s[k]) ? frv(s[k]) : '') + '"></label>';
-    }).join('') + '<p class="lead" style="grid-column:1/-1">Case vide = valeur par défaut sourcée (en gris). <button class="btn o" id="fdef" type="button">Remettre les valeurs par défaut</button></p>';
+      var extra = k === 'fuelPrice' ? ' min="1" max="4"' : ' min="0"';
+      return '<label>' + lab + '<input type="text" inputmode="decimal" autocomplete="off" step="any"' + extra + ' data-f="' + k + '" placeholder="' + esc(frp(ph)) + '" value="' + (s[k] != null && !(k in { dog: 1, cat: 1, ferry: 1, fines: 1, conv: 1, savings: 1, income: 1, storeMonths: 1 } && !s[k]) ? frv(s[k]) : '') + '"></label>';
+    }).join('') + '<p class="lead" style="grid-column:1/-1">Case vide = valeur par défaut sourcée (en gris). Le prix du litre suit le carburant choisi (gazole ou E10) et reste modifiable, entre 1 et 4&nbsp;€/L. <button class="btn o" id="fdef" type="button">Remettre les valeurs par défaut</button></p>';
     $('fdef').onclick = function () { var d = V.defaultState(); F.forEach(function (f) { s[f[0]] = d[f[0]]; }); update(true); };
   }
   /* Saisie : la valeur est appliquée tout de suite, le rendu est différé (~300 ms) et ne reconstruit
@@ -465,6 +468,7 @@ window.VLC_bootBudgetVanlife = function () {
   }
   function applyField(el) {
     var k = el.getAttribute('data-f'), v = readField(el);
+    if (k === 'fuelPrice') v = V.ownFuelPrice(v);
     if (k === 'storage' && v !== 'none' && !s.storeMonths) s.storeMonths = 6;
     if (k === 'age' || k === 'value' || k === 'price') ui.answered = true;
     if (k === 'leisure' && v != null) s.incLeisure = v > 0;
@@ -477,6 +481,7 @@ window.VLC_bootBudgetVanlife = function () {
     var changed = applyField(el);
     if (el.type === 'checkbox' || el.tagName === 'SELECT') { if (changed) update(true, true); }
     else if (changed || tmr) later();
+    if (el.getAttribute('data-f') === 'fuelPrice' && document.activeElement !== el) el.value = frv(s.fuelPrice);
   });
 
 
@@ -599,9 +604,9 @@ window.VLC_bootBudgetVanlife = function () {
   };
 
   function renderSrc() {
-    $('srcs').innerHTML = '<p class="lead">Chaque valeur vient d’une source publique datée, sauf celles marquées «&nbsp;estimation&nbsp;». Prix des carburants&nbsp;: ' + (CFG.fuel && CFG.fuel.label ? 'relevé officiel du ' + CFG.fuel.label : 'valeurs de secours') + '. Décote = valeur × taux selon l’âge. Crédit&nbsp;: seuls les intérêts sont un coût réel ; le capital remboursé se retrouve dans la valeur du véhicule, moins la décote. En-tête par défaut&nbsp;: dépenses du voyage par jour ; le véhicule est compté à part, à l’année («&nbsp;coût complet par nuit&nbsp;» sur option). Décote&nbsp;: moyenne par an sur la durée où vous gardez le véhicule. Km par jour (estimation, réglable à la question 5)&nbsp;: «&nbsp;selon la durée&nbsp;», le niveau économe compte 80&nbsp;km par jour jusqu’à 63&nbsp;jours puis de moins en moins jusqu’à ≈ 1&nbsp;500&nbsp;km par mois à l’année (Limouzine Van) ; moyen 100&nbsp;km/jour (LMDCC) → 1&nbsp;600&nbsp;km/mois (Vanzon) ; confort 141&nbsp;km/jour (UNI VDL) → 2&nbsp;500&nbsp;km/mois. «&nbsp;Je connais mes chiffres&nbsp;»&nbsp;: vos montants remplacent ceux du scénario dans tout le calcul. Assurance par défaut selon l’âge (Giva).</p><ul class="src">' +
+    $('srcs').innerHTML = '<p class="lead">Chaque valeur vient d’une source publique datée, sauf celles marquées «&nbsp;estimation&nbsp;». Prix des carburants par défaut&nbsp;: ' + (CFG.fuel && CFG.fuel.label ? 'relevé officiel du ' + CFG.fuel.label : 'valeurs de secours') + ' (gazole ' + frp(D.params.fuelDiesel.v) + '&nbsp;€/L, E10 ' + frp(D.params.fuelE10.v) + '&nbsp;€/L). Vous pouvez indiquer votre propre prix du litre dans «&nbsp;Affiner mes chiffres&nbsp;». Décote = valeur × taux selon l’âge. Crédit&nbsp;: seuls les intérêts sont un coût réel ; le capital remboursé se retrouve dans la valeur du véhicule, moins la décote. En-tête par défaut&nbsp;: dépenses du voyage par jour ; le véhicule est compté à part, à l’année («&nbsp;coût complet par nuit&nbsp;» sur option). Décote&nbsp;: moyenne par an sur la durée où vous gardez le véhicule. Km par jour (estimation, réglable à la question 5)&nbsp;: «&nbsp;selon la durée&nbsp;», le niveau économe compte 80&nbsp;km par jour jusqu’à 63&nbsp;jours puis de moins en moins jusqu’à ≈ 1&nbsp;500&nbsp;km par mois à l’année (Limouzine Van) ; moyen 100&nbsp;km/jour (LMDCC) → 1&nbsp;600&nbsp;km/mois (Vanzon) ; confort 141&nbsp;km/jour (UNI VDL) → 2&nbsp;500&nbsp;km/mois. «&nbsp;Je connais mes chiffres&nbsp;»&nbsp;: vos montants remplacent ceux du scénario dans tout le calcul. Assurance par défaut selon l’âge (Giva).</p><ul class="src">' +
       Object.keys(D.sources).filter(function (k) { return D.sources[k].u; }).map(function (k) { return '<li>' + srcLink(k) + '</li>'; }).join('') + '</ul>';
-    $('upd').innerHTML = 'Valeurs mises à jour le ' + esc(D.updated) + (CFG.fuel && CFG.fuel.label ? ' · carburants au ' + CFG.fuel.label : '') + '.';
+    $('upd').innerHTML = 'Valeurs mises à jour le ' + esc(D.updated) + (CFG.fuel && CFG.fuel.label ? ' · carburants au ' + CFG.fuel.label + ' (prix par défaut, modifiable)' : '') + '.';
   }
 
   /* Installation : appli sur l’écran d’accueil (pas une boutique). */
@@ -724,10 +729,16 @@ window.VLC_bootBudgetVanlife = function () {
     }
     tot.innerHTML = h;
   }
+  function syncFuelPriceField() {
+    var inp = document.querySelector('#form [data-f="fuelPrice"]');
+    if (!inp) return;
+    inp.placeholder = frp(V.defaultFuelPrice(s, D));
+    if (document.activeElement !== inp) inp.value = frv(s.fuelPrice);
+  }
   function update(changed, keepForm) {
     res = V.compute(s, D);
     renderTop(); renderTiles(); renderBars(); renderLevers(); renderCmp(); renderInc(); renderKnown(); renderHome();
-    if (!keepForm) { renderQ(); renderForm(); renderAge(); } else { renderQ(); renderAge(); }
+    if (!keepForm) { renderQ(); renderForm(); renderAge(); } else { renderQ(); renderAge(); syncFuelPriceField(); }
     if (typeof reserve === 'function' && stw) reserve();
     save();
     if (changed) {

@@ -8,6 +8,14 @@
   function P(D, k) { return D.params[k].v; }
   function num(x, d) { x = parseFloat(x); return isFinite(x) ? x : d; }
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  var FUEL_PRICE_MIN = 1, FUEL_PRICE_MAX = 4;
+  function defaultFuelPrice(s, D) { return s.fuel === 'e10' ? P(D, 'fuelE10') : P(D, 'fuelDiesel'); }
+  /** Prix saisi : vide ou invalide = défaut ; sinon borné à 1–4 €/L. */
+  function ownFuelPrice(v) {
+    if (v == null || v === '') return null;
+    var n = parseFloat(v);
+    return isFinite(n) ? clamp(n, FUEL_PRICE_MIN, FUEL_PRICE_MAX) : null;
+  }
 
   function defaultState() {
     return {
@@ -23,6 +31,7 @@
       price: null,      // prix d’achat (achat comptant / crédit)
       loanAmt: null, loanRate: null, loanMonths: null,
       fuel: 'diesel',
+      fuelPrice: null,  // €/L saisi (null = prix sourcé du carburant choisi)
       free: null, aire: null,          // parts de nuits (camping = reste)
       high: null, winter: null,        // part haute saison, part hiver
       storage: 'none', storeMonths: 0,
@@ -145,6 +154,7 @@
     var aire = s.aire != null ? clamp(num(s.aire, 0), 0, 1 - free) : (1 - free) * apS;
     var age = Math.max(0, num(s.age, 5));
     var buy = s.acq === 'cash' || s.acq === 'loan';
+    var fuelOwn = ownFuelPrice(s.fuelPrice);
     var value = s.value != null ? num(s.value, 0)
       : buy && s.price != null ? num(s.price, 0) : defaultValue(s.veh in D.vehicles ? s.veh : 'fourgon', age, D);
     if (buy && s.price != null) value = num(s.price, value);
@@ -154,7 +164,8 @@
       high: s.high != null ? clamp(num(s.high, 0), 0, 1) : r.highShare,
       winter: s.winter != null ? clamp(num(s.winter, 0), 0, 1) : r.winterShare,
       age: age, value: value, pers: Math.max(1, Math.round(num(s.pers, 2))),
-      fuelPrice: s.fuel === 'e10' ? P(D, 'fuelE10') : P(D, 'fuelDiesel'),
+      fuelPrice: fuelOwn != null ? fuelOwn : defaultFuelPrice(s, D),
+      fuelPriceDefault: fuelOwn == null,
       l100: s.l100 != null ? num(s.l100, v.l100) : v.l100,
       rent: s.acq === 'rent', buy: buy, kmDefault: s.kmYear == null, valueDefault: s.value == null && !(buy && s.price != null),
       needPrice: buy && s.price == null && age >= 10,
@@ -360,7 +371,7 @@
 
     var liters = x.km * x.l100 / 100, fuel = liters * x.fuelPrice;
     L.push(line('fuel', 'Carburant', 'variable', fuel, fuel, { src: 'dgec',
-      est: x.kmDefault, f: fr(x.km) + '\u00a0km' + (x.kmDefault ? ' (estimés selon la durée)' : '') + ' × ' + fr(x.l100, 1) + ' L/100 × ' + fr(x.fuelPrice, 2) + ' €/L', link: C.fuel, tip: '90 au lieu de 110 km/h : jusqu’à 15 % de carburant en moins.' }));
+      est: x.kmDefault, f: fr(x.km) + '\u00a0km' + (x.kmDefault ? ' (estimés selon la durée)' : '') + ' × ' + fr(x.l100, 1) + ' L/100 × ' + fr(x.fuelPrice, 2) + ' €/L' + (x.fuelPriceDefault ? '' : ' (prix saisi)'), link: C.fuel, tip: x.fuelPriceDefault ? '90 au lieu de 110 km/h : jusqu’à 15 % de carburant en moins. Vous pouvez indiquer votre prix du litre dans « Affiner mes chiffres ».' : '90 au lieu de 110 km/h : jusqu’à 15 % de carburant en moins.' }));
     var tsh = s.tollShare != null ? clamp(num(s.tollShare, 0.25), 0, 1) : (s.pace === 'long' ? P(D, 'tollShareLong') : x.st.toll);
     var TC = P(D, 'tollClassMult'), tcm = TC[String(v.tollClass || 1)] || 1, toll = x.km * tsh * P(D, 'tollPerKmC1') * tcm;
     var vig = (s.ch ? P(D, 'vignetteCH_CHF') / P(D, 'eurChf') : 0) + (s.at === 1 ? P(D, 'vignetteATyear') : s.at === 10 ? P(D, 'vignetteAT10') : 0);
@@ -414,7 +425,7 @@
     L.forEach(function (l) {
       if (l.group !== 'variable') { l.fy = (l.inLabel ? '' : l.f + ' ') + '= ' + fr(l.real || l.cash) + '\u00a0€/an'; return; }
       var pd = l.real / Math.max(1, x.days), t = '';
-      if (l.id === 'fuel') t = fr(kd) + '\u00a0km/j × ' + fr(x.l100, 1) + '\u00a0L/100 × ' + fr(x.fuelPrice, 2) + '\u00a0€';
+      if (l.id === 'fuel') t = fr(kd) + '\u00a0km/j × ' + fr(x.l100, 1) + '\u00a0L/100 × ' + fr(x.fuelPrice, 2) + '\u00a0€' + (x.fuelPriceDefault ? '' : ' (prix saisi)');
       else if (l.id === 'nights') t = (x.aire + x.camp > 0 ? [x.aire > 0 ? fr(x.aire * 100) + '\u00a0% × ' + fr(P(D, 'aireNight'), 2) + '\u00a0€ (aire)' : '', x.camp > 0 ? fr(x.camp * 100) + '\u00a0% × ' + fr(campPrice, 2) + '\u00a0€ (camping)' : ''].filter(Boolean).join(' + ') : '100\u00a0% × 0\u00a0€') + ', ' + fr(x.free * 100) + '\u00a0% de nuits gratuites';
       else if (l.id === 'food') t = fr(l.real / x.days / x.pers, 2) + '\u00a0€/pers. × ' + x.pers + ' pers.';
       else if (l.id === 'leisure') t = fr(leiM) + '\u00a0€/pers./mois × ' + x.pers + ' pers. ÷ 30,4\u00a0j';
@@ -623,11 +634,12 @@
       var j = typeof atob === 'function' ? decodeURIComponent(escape(atob(b))) : Buffer.from(b, 'base64').toString('utf8');
       var o = JSON.parse(j), s = defaultState();
       for (var k in o) if (k in s) s[k] = o[k];
+      s.fuelPrice = ownFuelPrice(s.fuelPrice);
       return s;
     } catch (e) { return null; }
   }
 
-  var api = { figures: figures, knownOn: knownOn, periodFactor: periodFactor, monthDays: monthDays, knownBudget: knownBudget, kmPerDayFor: kmPerDayFor, loanTerms: loanTerms, extraBreakdown: extraBreakdown, valueInfo: valueInfo, defaultValue: defaultValue, extraVsHome: extraVsHome, vsHome: vsHome, homeLines: homeLines, oneMoreNight: oneMoreNight, kmForDays: kmForDays, insFor: insFor, avgDepr: avgDepr, ageTxt: ageTxt, defaultState: defaultState, compute: compute, resolve: resolve, breakEven: breakEven,
+  var api = { figures: figures, knownOn: knownOn, periodFactor: periodFactor, monthDays: monthDays, knownBudget: knownBudget, kmPerDayFor: kmPerDayFor, loanTerms: loanTerms, extraBreakdown: extraBreakdown, valueInfo: valueInfo, defaultValue: defaultValue, extraVsHome: extraVsHome, vsHome: vsHome, homeLines: homeLines, oneMoreNight: oneMoreNight, kmForDays: kmForDays, insFor: insFor, avgDepr: avgDepr, ageTxt: ageTxt, defaultState: defaultState, compute: compute, resolve: resolve, defaultFuelPrice: defaultFuelPrice, ownFuelPrice: ownFuelPrice, breakEven: breakEven,
     alternative: alternative, comparableVan: comparableVan, runway: runway, encode: encode, decode: decode,
     valueAtAge: valueAtAge, deprRate: deprRate, loan: loan };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.VLC = api;
