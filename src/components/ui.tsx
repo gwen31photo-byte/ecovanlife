@@ -136,6 +136,7 @@ export function Footer() {
           <Link href="/guides">Guides & Ebooks</Link>
           <Link href={shopUrl}>La boutique</Link>
           <Link href="/a-propos">À propos</Link>
+          <Link href="/partenaires">Partenaires</Link>
         </div>
         <div>
           <p className="eyebrow">RESTONS EN ROUTE</p>
