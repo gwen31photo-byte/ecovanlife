@@ -4,6 +4,7 @@ export const navigation = [
   { href: "/", label: "Accueil" },
   { href: "/voyages", label: "Voyages" },
   { href: "/photos", label: "Photos" },
+  { href: "https://gwenaelle-photo.fr/", label: "Gwénaëlle Photo" },
   { href: "/guides", label: "Guides & Ebooks" },
   { href: "/guides/budget-vanlife", label: "Budget Vanlife" },
   { href: shopUrl, label: "Boutique" },
