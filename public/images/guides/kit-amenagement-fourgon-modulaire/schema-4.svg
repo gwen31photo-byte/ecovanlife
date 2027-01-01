@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Plan coté du caisson toilettes sèches 450 x 450 x 450 mm et schéma de douche extérieure entre les portes arrière" role="img" style="display:block;width:100%;height:auto;font-family:system-ui,-apple-system,sans-serif;" viewBox="0 0 820 350" width="100%">
+<rect fill="#F6F8F6" height="350" rx="12" width="820"></rect>
+<text fill="#143828" font-size="15" font-weight="700" x="20" y="28">CAISSON TOILETTES SÈCHES (450 × 450 × 450 mm) &amp; DOUCHE EXTÉRIEURE</text>
+<!-- GAUCHE : Caisson toilettes sèches 450x450x450 coupe profil + dessus -->
+<g transform="translate(36,68)">
+<text fill="#4E6256" font-size="11.5" font-weight="700" text-anchor="middle" x="105" y="-12">CAISSON INTÉRIEUR (COUPE)</text>
+<!-- Couvercle plein sur charnières (fermé = siège) -->
+<rect fill="#D5BC94" height="10" rx="2" stroke="#143828" stroke-width="1.8" width="170" x="20" y="20"></rect>
+<!-- Plateau lunette dessous (ouverture 240x280) -->
+<rect fill="#E8D8BE" height="10" stroke="#143828" stroke-width="1.6" width="170" x="20" y="32"></rect>
+<rect fill="#FFFFFF" height="10" stroke="#A65D1C" stroke-width="1.5" width="82" x="64" y="32"></rect>
+<!-- Joues 435 mm -->
+<rect fill="#E8D8BE" height="158" stroke="#143828" stroke-width="1.8" width="10" x="20" y="42"></rect>
+<rect fill="#E8D8BE" height="158" stroke="#143828" stroke-width="1.8" width="10" x="180" y="42"></rect>
+<!-- Fond 420x420 -->
+<rect fill="#D5BC94" height="10" stroke="#143828" stroke-width="1.6" width="150" x="30" y="190"></rect>
+<!-- Seau 15-20L + bidon séparation optionnel -->
+<rect fill="#4E6256" height="112" opacity="0.22" rx="4" stroke="#143828" stroke-width="1.4" width="68" x="46" y="76"></rect>
+<text fill="#143828" font-size="10" font-weight="700" text-anchor="middle" x="80" y="135">Seau 15–20 L</text>
+<rect fill="#DCE8DF" height="86" rx="4" stroke="#2F5D3A" stroke-width="1.4" width="46" x="122" y="102"></rect>
+<text fill="#2F5D3A" font-size="9" font-weight="700" text-anchor="middle" x="145" y="146">Bidon</text>
+<text fill="#2F5D3A" font-size="8.5" text-anchor="middle" x="145" y="158">(option)</text>
+<!-- Annotations -->
+<line stroke="#143828" stroke-width="1.2" x1="105" x2="105" y1="20" y2="2"></line>
+<text fill="#143828" font-size="10.5" font-weight="700" text-anchor="middle" x="105" y="2">Couvercle plein = siège fermé</text>
+<!-- Cotes 450x450 -->
+<line stroke="#143828" stroke-width="1.3" x1="20" x2="190" y1="216" y2="216"></line>
+<text fill="#143828" font-size="12" font-weight="700" text-anchor="middle" x="105" y="232">450 mm (int. 420)</text>
+<line stroke="#143828" stroke-width="1.3" x1="4" x2="4" y1="20" y2="200"></line>
+<text fill="#143828" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-90 -8 112)" x="-8" y="112">450 mm</text>
+<text fill="#4E6256" font-size="10.5" text-anchor="middle" x="105" y="252">Peuplier 15 mm · 7 à 9 kg à vide</text>
+<text fill="#4E6256" font-size="10.5" text-anchor="middle" x="105" y="266">Ouverture lunette : 240 × 280 mm</text>
+</g>
+<!-- Séparateur vertical -->
+<line stroke="#D4DFD5" stroke-dasharray="4 4" stroke-width="1.5" x1="295" x2="295" y1="54" y2="330"></line>
+<!-- DROITE : Schéma Douche Extérieure (portes arrière ouvertes, vue de dessus) -->
+<g transform="translate(335,68)">
+<text fill="#2F5D3A" font-size="11.5" font-weight="700" text-anchor="middle" x="220" y="-12">DOUCHE EXTÉRIEURE — PORTES ARRIÈRE OUVERTES (VUE DE DESSUS)</text>
+<!-- Arrière du fourgon -->
+<rect fill="#E8D8BE" height="62" rx="6" stroke="#143828" stroke-width="2" width="300" x="70" y="18"></rect>
+<text fill="#143828" font-size="11.5" font-weight="700" text-anchor="middle" x="220" y="44">ARRIÈRE DU FOURGON (sec · zéro eau dedans)</text>
+<!-- Jerrican 20L + pompe 12V à l'intérieur près de la porte -->
+<rect fill="#DCE8DF" height="22" rx="4" stroke="#2F5D3A" stroke-width="1.3" width="96" x="92" y="52"></rect>
+<text fill="#143828" font-size="9.5" font-weight="700" text-anchor="middle" x="140" y="67">Jerrican 20 L + 12 V</text>
+<!-- Caisson WC sec rangé -->
+<rect fill="#D5BC94" height="22" rx="4" stroke="#143828" stroke-width="1.2" width="84" x="268" y="52"></rect>
+<text fill="#143828" font-size="9.5" font-weight="700" text-anchor="middle" x="310" y="67">WC sec 45×45</text>
+<!-- Deux portes arrière ouvertes à 90° -->
+<rect fill="#6B7872" height="128" rx="3" stroke="#143828" stroke-width="1.6" width="12" x="70" y="80"></rect>
+<rect fill="#6B7872" height="128" rx="3" stroke="#143828" stroke-width="1.6" width="12" x="358" y="80"></rect>
+<text fill="#4E6256" font-size="10" font-weight="700" text-anchor="middle" transform="rotate(-90 52 145)" x="52" y="145">Porte gauche</text>
+<text fill="#4E6256" font-size="10" font-weight="700" text-anchor="middle" transform="rotate(90 388 145)" x="388" y="145">Porte droite</text>
+<!-- Rideau tendu entre les 2 portes arrière -->
+<line stroke="#2F5D3A" stroke-dasharray="10 5" stroke-width="4" x1="82" x2="358" y1="204" y2="204"></line>
+<text fill="#2F5D3A" font-size="11" font-weight="700" text-anchor="middle" x="220" y="224">Rideau opaque tendu entre les portes (tringle télescopique ou sandow)</text>
+<!-- Caillebotis au sol dehors -->
+<rect fill="#F5F1E8" height="72" rx="6" stroke="#A65D1C" stroke-width="1.8" width="110" x="165" y="108"></rect>
+<line stroke="#A65D1C" stroke-width="1.2" x1="175" x2="265" y1="122" y2="122"></line>
+<line stroke="#A65D1C" stroke-width="1.2" x1="175" x2="265" y1="136" y2="136"></line>
+<line stroke="#A65D1C" stroke-width="1.2" x1="175" x2="265" y1="150" y2="150"></line>
+<line stroke="#A65D1C" stroke-width="1.2" x1="175" x2="265" y1="164" y2="164"></line>
+<text fill="#A65D1C" font-size="10" font-weight="700" text-anchor="middle" x="220" y="195">Caillebotis / tapis dehors</text>
+<!-- Tuyau douchette sortant du jerrican vers la porte -->
+<path d="M 140,74 Q 130,115 92,135" fill="none" stroke="#143828" stroke-width="2.5"></path>
+<circle cx="92" cy="135" fill="#143828" r="5"></circle>
+<text fill="#143828" font-size="9.5" font-weight="700" x="102" y="128">Douchette</text>
+<!-- Règle terrain -->
+<text fill="#4E6256" font-size="10.5" text-anchor="middle" x="220" y="252">Zéro condensation dans le van · Zéro bac qui pourrit · 5 à 8 L/douche</text>
+<text fill="#4E6256" font-size="10.5" text-anchor="middle" x="220" y="266">Savon neutre biodégradable à bonne distance des cours d’eau.</text>
+</g>
+</svg>

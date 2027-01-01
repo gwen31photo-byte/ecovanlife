@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Plan coté du caisson cuisine 800 x 400 x 900 mm en peuplier 15 mm" role="img" style="display:block;width:100%;height:auto;font-family:system-ui,-apple-system,sans-serif;" viewBox="0 0 820 345" width="100%">
+<rect fill="#F6F8F6" height="345" rx="12" width="820"></rect>
+<text fill="#143828" font-size="15" font-weight="700" x="20" y="28">CAISSON CUISINE — 800 × 400 × 900 mm (Peuplier 15 mm · dessus coiffant)</text>
+<!-- Vue de face (échelle 1px = 3.6mm -> 800=222px, 900=250px) -->
+<g transform="translate(55,60)">
+<text fill="#4E6256" font-size="11.5" font-weight="700" text-anchor="middle" x="111" y="-8">VUE DE FACE</text>
+<!-- Dessus coiffant 800x15 -->
+<rect fill="#D5BC94" height="7" stroke="#143828" stroke-width="1.6" width="222" x="0" y="0"></rect>
+<!-- Joue gauche 885x15 & droite 885x15 -->
+<rect fill="#E8D8BE" height="243" stroke="#143828" stroke-width="1.6" width="7" x="0" y="7"></rect>
+<rect fill="#E8D8BE" height="243" stroke="#143828" stroke-width="1.6" width="7" x="215" y="7"></rect>
+<!-- Fond 770x15 -->
+<rect fill="#D5BC94" height="7" stroke="#143828" stroke-width="1.6" width="208" x="7" y="243"></rect>
+<!-- Bandeau haut fixe 200 mm (cache cuve évier) -->
+<rect fill="#EDE0CA" height="55" stroke="#143828" stroke-width="1.2" width="208" x="7" y="7"></rect>
+<text fill="#4E6256" font-size="10" text-anchor="middle" x="111" y="38">Bandeau haut 770 × 200 (cuve évier)</text>
+<!-- Tablette intermédiaire à 400 mm du fond (jerrican 20L en bas) -->
+<rect fill="#A65D1C" height="6" opacity="0.85" width="208" x="7" y="132"></rect>
+<text fill="#A65D1C" font-size="10" font-weight="700" text-anchor="middle" x="111" y="126">Tablette 770 × 380 (à 400 mm du fond)</text>
+<!-- Porte basse ou 2 battants -->
+<rect fill="none" height="175" stroke="#2F5D3A" stroke-dasharray="5 3" stroke-width="1.5" width="202" x="10" y="65"></rect>
+<text fill="#143828" font-size="10.5" font-weight="700" text-anchor="middle" x="111" y="192">Niche jerricans 20 L propre + gris</text>
+<text fill="#2F5D3A" font-size="10" text-anchor="middle" x="111" y="207">2 battants 382 × 665 mm (ou 1 porte)</text>
+<!-- Cote 800 mm -->
+<line stroke="#143828" stroke-width="1.3" x1="0" x2="222" y1="264" y2="264"></line>
+<text fill="#143828" font-size="12" font-weight="700" text-anchor="middle" x="111" y="278">800 mm (int. 770 mm)</text>
+<!-- Cote 900 mm -->
+<line stroke="#143828" stroke-width="1.3" x1="-18" x2="-18" y1="0" y2="250"></line>
+<text fill="#143828" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-90 -28 125)" x="-28" y="125">900 mm (H1 : 720–750)</text>
+</g>
+<!-- Vue de profil (400x900 -> 111x250) -->
+<g transform="translate(345,60)">
+<text fill="#4E6256" font-size="11.5" font-weight="700" text-anchor="middle" x="55" y="-8">COUPE PROFIL</text>
+<rect fill="#D5BC94" height="7" stroke="#143828" stroke-width="1.6" width="111" x="0" y="0"></rect>
+<rect fill="#D5BC94" height="243" stroke="#143828" stroke-width="1.6" width="7" x="0" y="7"></rect>
+<rect fill="#D5BC94" height="7" stroke="#143828" stroke-width="1.6" width="104" x="7" y="243"></rect>
+<rect fill="#A65D1C" height="6" width="100" x="7" y="132"></rect>
+<!-- Jerrican 20L esquissé (h~380mm -> 105px) -->
+<rect fill="#DCE8DF" height="94" rx="5" stroke="#2F5D3A" stroke-width="1.5" width="72" x="16" y="148"></rect>
+<text fill="#143828" font-size="10" font-weight="700" text-anchor="middle" x="52" y="198">Jerrican 20 L</text>
+<text fill="#4E6256" font-size="9" text-anchor="middle" x="52" y="211">H ≈ 380 mm</text>
+<!-- Cote 400 mm -->
+<line stroke="#143828" stroke-width="1.3" x1="0" x2="111" y1="264" y2="264"></line>
+<text fill="#143828" font-size="12" font-weight="700" text-anchor="middle" x="55" y="278">400 mm</text>
+</g>
+<!-- Vue de dessus du plan de travail (800x400 -> 240x120) -->
+<g transform="translate(530,72)">
+<text fill="#4E6256" font-size="11.5" font-weight="700" text-anchor="middle" x="120" y="-14">PLAN DE TRAVAIL (DESSUS 800 × 400)</text>
+<rect fill="#E8D8BE" height="120" rx="4" stroke="#143828" stroke-width="2" width="240" x="0" y="0"></rect>
+<!-- Évier 320x280 -->
+<rect fill="#DCE6E0" height="84" rx="8" stroke="#143828" stroke-width="1.6" width="96" x="18" y="18"></rect>
+<circle cx="66" cy="60" fill="#4E6256" r="6"></circle>
+<text fill="#143828" font-size="10" font-weight="700" text-anchor="middle" x="66" y="45">Évier</text>
+<text fill="#4E6256" font-size="9" text-anchor="middle" x="66" y="84">~320 × 280</text>
+<!-- Réchaud 1 feu 300x300 -->
+<rect fill="#FFFFFF" height="88" rx="6" stroke="#143828" stroke-width="1.6" width="88" x="134" y="16"></rect>
+<circle cx="178" cy="60" fill="none" r="24" stroke="#A65D1C" stroke-width="2"></circle>
+<circle cx="178" cy="60" fill="#A65D1C" r="8"></circle>
+<text fill="#143828" font-size="9.5" font-weight="700" text-anchor="middle" x="178" y="96">1 feu ~300×300</text>
+<text fill="#143828" font-size="11" font-weight="700" text-anchor="middle" x="120" y="142">800 × 400 mm (découpes selon vos appareils)</text>
+<text fill="#4E6256" font-size="10.5" text-anchor="middle" x="120" y="166">Toutes pièces en peuplier 15 mm · Poids ~16 à 20 kg</text>
+<text fill="#4E6256" font-size="10.5" text-anchor="middle" x="120" y="184">2 battants recommandés (moins d’encombrement couloir)</text>
+</g>
+</svg>
