@@ -24,7 +24,7 @@ export default function MobileItinerary({ onNavigate }: {
     <h2 id="mobile-itinerary-title">Les étapes du voyage</h2>
     <p className={local.mobileStageRoute}>Étape 07 · En voiture : Ayia Napa → Protaras → Lefkara → Ayia Napa. En bateau : sortie en mer au départ de Protaras.</p>
     <p className={local.mobileStageRoute}>Étape 08 · En voiture : Ayia Napa → Nicosie.</p>
-    {mobileRegions.map((region) => !opensPlacePanel(region.key, region.links.length) ? (
+    {mobileRegions.map((region) => !opensPlacePanel(region.links.length) ? (
       <a key={region.name} className={`${styles.mobileRegion} ${local.directRegion}`}
         href={`#${region.links[0].anchor}`} onClick={navigate}>
         <span className={styles.regionTitle}>{region.name}</span><span aria-hidden="true">↗</span>

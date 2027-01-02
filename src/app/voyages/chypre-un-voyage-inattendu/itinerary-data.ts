@@ -256,9 +256,9 @@ export const cyprusPanelLinks = [
     return { key: visit.key, placeKey: visit.placeKey, label: `${step.chapter} · ${visit.mapLabel}`, anchor: visit.anchor };
   }),
 ];
-// Keep the navigation panels at both main stops of stage 07.
-export function opensPlacePanel(placeKey: string, linkCount: number) {
-  return linkCount !== 1 || placeKey === "protaras" || placeKey === "lefkara";
+// Un seul lien ouvre directement le passage correspondant du récit.
+export function opensPlacePanel(linkCount: number) {
+  return linkCount !== 1;
 }
 
 export const mobileRegions = [

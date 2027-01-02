@@ -71,7 +71,7 @@ export default function CyprusItinerary({ onNavigate }: {
           </>;
           return <div key={place.key} className={styles.place} data-place={place.key}
             style={{ left: `${place.position.x / 9}%`, top: `${place.position.y / 5.625}%` }}>
-            {!opensPlacePanel(place.key, links.length) ? (
+            {!opensPlacePanel(links.length) ? (
               <a className={styles.paphos} href={`#${links[0].anchor}`} onClick={onNavigate}>{marker}</a>
             ) : <button type="button" className={styles.paphos}
               aria-label={`${place.name} : voir les étapes`}
