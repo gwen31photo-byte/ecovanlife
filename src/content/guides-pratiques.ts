@@ -44,4 +44,40 @@ export const practicalGuides: PracticalGuide[] = [
       "Pourquoi 100 W donnent rarement 100 W, un tableau théorique par saison, panneau fixe sur le toit ou panneau mobile, et la recharge en roulant l’hiver.",
     readingTime: "6 min",
   },
+  {
+    slug: "kit-amenagement-fourgon-modulaire",
+    href: "/guides/kit-amenagement-fourgon-modulaire",
+    eyebrow: "GUIDE PRATIQUE · AMÉNAGEMENT",
+    title: "Kit d'aménagement modulaire fourgon : un plancher, cinq caissons",
+    description:
+      "Un plancher débité à votre fourgon et cinq caissons à cotes fixes (cuisine, 12 V, toilettes sèches, rangement, lit peigne), boulonnés et sanglés sans percer le châssis.",
+    readingTime: "12 min",
+  },
+  {
+    slug: "prix-gasoil-cout-voyage-van",
+    href: "/guides/prix-gasoil-cout-voyage-van",
+    eyebrow: "GUIDE PRATIQUE · BUDGET",
+    title: "Prix du gasoil : combien coûte un voyage en van ?",
+    description:
+      "Ce que coûte le carburant pour 100 km, 3 000 km ou 20 000 km par an, avec des sources datées et les leviers pour payer moins.",
+    readingTime: "9 min",
+  },
+  {
+    slug: "chargeur-dc-dc-van-euro-6",
+    href: "/guides/chargeur-dc-dc-van-euro-6",
+    eyebrow: "GUIDE PRATIQUE · ÉLECTRICITÉ 12 V",
+    title: "Chargeur DC-DC en van Euro 6 : recharger sans fatiguer l'alternateur",
+    description:
+      "Pourquoi le coupleur ne suffit plus, comment choisir un DC-DC 30 ou 50 A, et où placer fusibles et sections de câble.",
+    readingTime: "7 min",
+  },
+  {
+    slug: "lit-peigne-coulissant-120x190",
+    href: "/guides/lit-peigne-coulissant-120x190",
+    eyebrow: "GUIDE PRATIQUE · AMÉNAGEMENT",
+    title: "Lit peigne coulissant 120 × 190 : plan de débit et montage",
+    description:
+      "Banquette de 65 cm le jour, lit double de 120 × 190 cm la nuit : débit en peuplier 15 mm, quincaillerie et montage sans percer le châssis.",
+    readingTime: "6 min",
+  },
 ];

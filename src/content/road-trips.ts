@@ -36,4 +36,16 @@ export const roadTrips = [
     image: "/images/coast.jpg",
     alt: "Photographie d’illustration temporaire : océan et côte",
   },
+  {
+    title: "Circuit de 3 jours en Haute-Corrèze",
+    href: "/voyages/circuit-3-jours-correze-cledat-suc-au-may",
+    region: "Corrèze",
+    category: "Circuit vanlife",
+    duration: "3 jours",
+    country: "France",
+    description:
+      "De Treignac au village abandonné de Clédat, puis le Suc au May dans les Monédières et les cascades de Gimel.",
+    image: "/images/voyages/circuit-3-jours-correze-cledat-suc-au-may/cledat-village.jpg",
+    alt: "Une petite construction ronde en pierre au toit de chaume et une maison, dans une clairière",
+  },
 ];

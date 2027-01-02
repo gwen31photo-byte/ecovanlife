@@ -1,0 +1,91 @@
+.figure {
+  margin: 24px 0 8px;
+}
+
+.figure img,
+.schema {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  margin: 20px 0 12px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.table th,
+.table td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  background: var(--sand);
+  font-weight: 600;
+}
+
+.numeric td:not(:first-child),
+.numeric th:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.callout {
+  margin: 20px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: var(--sand);
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 540px) {
+  .table {
+    font-size: 12px;
+  }
+
+  .table th,
+  .table td {
+    padding: 6px 5px;
+  }
+}

@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/voyages/de-toulouse-a-l-italie",
     "/voyages/la-grande-boucle-de-l-ouest",
     "/voyages/chypre-un-voyage-inattendu",
+    "/voyages/circuit-3-jours-correze-cledat-suc-au-may",
     ...Object.values(simulators).map(({ href }) => href),
     ...practicalGuides.map(({ href }) => href),
   ]
